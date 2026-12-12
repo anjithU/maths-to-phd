@@ -1,0 +1,55 @@
+<!-- @meta {
+"title": "Step 2, Lesson 5: Continuity and differentiability",
+"search": "An interactive maths lesson on continuity and differentiability: left and right limits, continuous functions, corners and jumps, the chain rule, derivatives of inverse trigonometric functions, implicit differentiation, exponential and logarithmic functions, logarithmic differentiation, parametric derivatives and second derivatives. Slide a point along a function and shrink the chords on each side to see whether it is continuous and differentiable there. Includes a rolling bicycle wheel traced as a parametric curve, endless practice, code in Python, JavaScript and C++, and Cauchy's 1821 Cours d'analyse.",
+"kicker": "Step 2, Core tools · Lesson 5 of 13 · NCERT Class 12, Chapter 5",
+"intro": "A function is continuous at a point if you can draw through it without lifting the pen. It is differentiable if, zoomed in close, it looks like a straight line with one slope. Pick a function, move the point, and shrink the two chords until you can tell.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 6, −1/2, 3.14 or expressions like 2√3 and e^2 (decimals to 2 places are fine).",
+"exercises": "Exercises 5.1 to 5.7 and the Miscellaneous Exercise",
+"worldTitle": "The path of a bicycle reflector",
+"codeIntro": "Python tests continuity and checks every differentiation rule against a numerical slope. JavaScript discovers e from compound interest and shows why eˣ is its own derivative. C++ follows a point on a rolling wheel with parametric derivatives.",
+"next": "<b>Next:</b> Lesson 6, Application of derivatives. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gc5" aria-label="Graph of the chosen function with chords on each side of a point"></svg>
+<div class="ops" id="fPick"></div>
+</div>
+<div>
+<label>Point a <input type="range" id="pa" min="-3" max="3" step="0.1" value="1"> <output id="paO"></output></label>
+<label>Chord width h <input type="range" id="ph" min="0.02" max="2" step="0.02" value="1"> <output id="phO"></output></label>
+<div class="kv" id="cKv"></div>
+<p class="mute" style="font-size:14px">The <span class="chipB">left chord</span> joins (a − h, f(a − h)) to the point; the <span class="chipA">right chord</span> joins the point to (a + h, f(a + h)). Differentiable means both slopes settle on the same number as h shrinks.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>A point on a rolling wheel</h3>
+<p>A reflector on a bike wheel of radius r traces a cycloid: x = r(t − sin t), y = r(1 − cos t). Neither x nor y is a function of the other in a simple way, but the parametric rule still gives the slope: dy/dx = (dy/dt) ÷ (dx/dt).</p>
+<label>Angle turned t <input type="range" id="wt" min="0" max="12.56" step="0.02" value="2"> <output id="wtO"></output></label>
+<div class="kv" id="wKv"></div>
+<p class="mute" style="font-size:14px">At the ground (t = 0, 2π, …) dx/dt = dy/dt = 0: the touching point is momentarily still, and the curve has a sharp cusp, so it is not differentiable there.</p>
+</div>
+<div><svg id="gw5" aria-label="Rolling wheel and the cycloid traced by a point on its rim"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>d(f, x)</code> with a central difference and compare it with your hand-computed derivatives for ten functions from Exercise 5.2.</li>
+<li>Shrink h from 10⁻¹ to 10⁻¹⁵ in a forward difference for sin at 1 and plot the error. Why does it get worse again for very small h? (Floating-point rounding.)</li>
+<li>Plot x sin(1/x) and x² sin(1/x) near 0. Which one is continuous at 0, and which one is also differentiable?</li>
+<li>Stretch: implement automatic differentiation with dual numbers (a + bε, ε² = 0) so the computer finds exact derivatives.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Cauchy, Cours d'analyse, 1821</h2>
+<blockquote>"The function f(x) will be a continuous function of the variable x between two given limits if, for each value of x between these limits, the numerical value of the difference f(x + α) − f(x) decreases indefinitely with that of α."</blockquote>
+<p>Augustin-Louis Cauchy wrote this in his textbook for the École Polytechnique. It was the first definition of continuity that did not rely on a picture, and in 1823 he defined the derivative as the limit of (f(x + i) − f(x)) / i in the same spirit.</p>
+<p><a href="https://archive.org/details/coursdanalysede00caucgoog">Cours d'analyse at the Internet Archive</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/">Cauchy at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Weierstrass/">Weierstrass at MacTutor</a></p>
+</div>
+<div>
+<h3>A monster that shocked everyone</h3>
+<p>Mathematicians assumed a continuous function must be differentiable at most points. In 1872 Karl Weierstrass presented a function that is continuous everywhere and differentiable nowhere: a sum of ever faster, ever smaller cosine waves. It looks like the jagged path of a share price.</p>
+<p>Euler had earlier shown in his <i>Introductio</i> (1748) that e is the limit of (1 + 1/n)ⁿ, and Jacob Bernoulli had met the same number in 1683 while studying compound interest.</p>
+</div>
