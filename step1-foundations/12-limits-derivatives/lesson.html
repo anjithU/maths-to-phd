@@ -1,0 +1,62 @@
+<!-- @meta {
+"title": "Lesson 12: Limits and derivatives",
+"search": "An interactive maths lesson on limits and derivatives: the intuitive idea of a limit, standard limits like sin x over x, the derivative from first principles, and the power, product and quotient rules. Shrink h with a slider and watch a secant line turn into the tangent, with a table of slopes converging. Includes a thrown-ball velocity explorer, endless practice, code in Python, JavaScript and Rust, and Leibniz's 1684 paper that launched calculus.",
+"kicker": "Step 1, Foundations · Lesson 12 of 14 · NCERT Class 11, Chapter 12",
+"intro": "How steep is a curve at a single point? You can't divide by a zero-length run, so you take the slope between two nearby points and slide them together. What the slope settles on is the limit, and that number is the derivative. Shrink h and watch.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 12, 3/2, √3/2 or π.",
+"exercises": "Exercises 12.1 and 12.2 and the Miscellaneous Exercise",
+"worldTitle": "Derivatives measure change",
+"codeIntro": "Python estimates limits and derivatives with tables and checks them against the rules. JavaScript uses derivatives to walk downhill, the algorithm that trains neural networks. Rust follows tangent lines to find √2 with Newton's method.",
+"next": "<b>Next:</b> Lesson 13, Statistics. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gd12" aria-label="Curve with a secant line approaching the tangent"></svg>
+<div class="ops" id="fPick"></div>
+</div>
+<div>
+<div class="res" id="dRes"></div>
+<div class="ctl">
+<label for="da">Point x = a <output id="daO"></output></label><input type="range" id="da" min="-2.5" max="2.5" step="0.1" value="1">
+<label for="dh">Gap h <output id="dhO"></output></label><input type="range" id="dh" min="-2" max="2" step="0.01" value="1.5">
+</div>
+<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:15px" id="dTab"></table>
+<div class="ops"><button type="button" id="dDer">Show the derivative curve</button></div>
+<p class="mute" style="font-size:14px">The <span class="chipB">red</span> line is the secant through two points h apart. As h → 0 it becomes the dashed tangent, whose slope is f′(a).</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Throw a ball</h3>
+<p>Thrown straight up at u m/s, a ball's height is h(t) = ut − 4.9t². Its velocity is the derivative, v(t) = u − 9.8t: the slope of the height graph. At the top, the slope is zero for an instant.</p>
+<div class="ctl">
+<label for="bu">Launch speed u (m/s) <output id="buO"></output></label><input type="range" id="bu" min="5" max="30" step="1" value="20">
+<label for="bt">Time t (s) <output id="btO"></output></label><input type="range" id="bt" min="0" max="6" step="0.05" value="1">
+</div>
+<div class="kv" id="bKv"></div>
+</div>
+<div><svg id="gball" aria-label="Height of the ball over time with the tangent line"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>derivative(f, x)</code> using the central difference and test it on five functions whose derivatives you know.</li>
+<li>Store polynomials as coefficient lists and write <code>diff_poly</code>. Then check the product rule by multiplying two polynomials and differentiating.</li>
+<li>Use gradient descent to find the minimum of f(x) = x⁴ − 3x² + x. Try different starting points. Why do you sometimes get different answers?</li>
+<li>Stretch: use Newton's method to solve cos x = x, and count how many correct digits you gain each step.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Gottfried Leibniz, 1684</h2>
+<blockquote>"A new method for maxima and minima, and also for tangents, which is not obstructed by fractional or irrational quantities."</blockquote>
+<p class="mute">The title of Leibniz's paper <i>Nova Methodus pro Maximis et Minimis</i>, in the journal <i>Acta Eruditorum</i>, October 1684: the first published calculus.</p>
+<p>In six pages Leibniz introduced the notation dx and dy and the rules for differentiating sums, products and quotients that you use today. Newton had found the same ideas, his "fluxions", around 1665 but didn't publish them until much later, which led to a bitter fight over who came first.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/">Leibniz at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Newton/">Newton at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/">Cauchy at MacTutor</a></p>
+</div>
+<div>
+<h3>"The ghosts of departed quantities"</h3>
+<p>Early calculus divided by tiny amounts that were sometimes treated as zero and sometimes not. In 1734 the philosopher George Berkeley mocked them in <i>The Analyst</i> as "the ghosts of departed quantities". He had a point: nobody could say exactly what they were.</p>
+<p>The answer was the limit. Augustin-Louis Cauchy's <i>Cours d'analyse</i> (1821) and later Karl Weierstrass made it precise: the derivative is the number the difference quotient gets as close as you like to, as h gets small enough. No ghosts needed. That's exactly what the slider shows.</p>
+</div>

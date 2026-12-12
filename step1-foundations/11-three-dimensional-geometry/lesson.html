@@ -1,0 +1,72 @@
+<!-- @meta {
+"title": "Lesson 11: 3D geometry",
+"search": "An interactive maths lesson introducing three-dimensional coordinate geometry: the x, y and z axes, coordinate planes, the eight octants, coordinates of a point and the distance formula in space. Drag to rotate a 3D view, move two points with sliders and watch their coordinates, octants and distance update. Includes a colour-distance tool that treats colours as points in RGB space, endless practice, code in Python, JavaScript and C++, and the history from Descartes to Euler.",
+"kicker": "Step 1, Foundations · Lesson 11 of 14 · NCERT Class 11, Chapter 11",
+"intro": "Add a third axis, z, at right angles to the other two and every point in space gets an address (x, y, z). The distance formula just gains one more square. Drag the picture to turn it, and move the points with the sliders.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 7 or √14, points like (3, 0, −2), or tap an option.",
+"exercises": "Exercises 11.1 and 11.2 and the Miscellaneous Exercise",
+"worldTitle": "Space is everywhere in data",
+"codeIntro": "Python finds octants and distances, and matches a pixel to the nearest named colour. JavaScript rotates and projects a cube onto a flat screen, the way 3D games do. C++ builds a small vector type, the core of every physics engine.",
+"next": "<b>Next:</b> Lesson 12, Limits and derivatives. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="g3" aria-label="3D coordinate axes with points P and Q"></svg>
+<p class="mute" style="font-size:14px">Drag the picture to rotate it. Dashed lines drop from each point to the floor (the xy-plane) and across to the axes.</p>
+</div>
+<div>
+<div class="two" style="gap:14px">
+<div class="ctl">
+<p style="margin:0;font-weight:800" class="chipA">P</p>
+<label for="px">x <output id="pxO"></output></label><input type="range" id="px" min="-5" max="5" step="1" value="3">
+<label for="py">y <output id="pyO"></output></label><input type="range" id="py" min="-5" max="5" step="1" value="2">
+<label for="pz">z <output id="pzO"></output></label><input type="range" id="pz" min="-5" max="5" step="1" value="4">
+</div>
+<div class="ctl">
+<p style="margin:0;font-weight:800" class="chipB">Q</p>
+<label for="qx">x <output id="qxO"></output></label><input type="range" id="qx" min="-5" max="5" step="1" value="-2">
+<label for="qy">y <output id="qyO"></output></label><input type="range" id="qy" min="-5" max="5" step="1" value="4">
+<label for="qz">z <output id="qzO"></output></label><input type="range" id="qz" min="-5" max="5" step="1" value="-1">
+</div>
+</div>
+<div class="kv" id="dKv"></div>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Colours are points in 3D</h3>
+<p>A screen colour is three numbers from 0 to 255: red, green and blue. That makes every colour a point in a cube, and the distance formula measures how different two colours look (roughly). Photo apps use this to find similar colours and shrink images.</p>
+<div class="two" style="gap:14px">
+<div class="ctl"><label for="c1r">Red <output id="c1rO"></output></label><input type="range" id="c1r" min="0" max="255" value="230"><label for="c1g">Green <output id="c1gO"></output></label><input type="range" id="c1g" min="0" max="255" value="90"><label for="c1b">Blue <output id="c1bO"></output></label><input type="range" id="c1b" min="0" max="255" value="40"></div>
+<div class="ctl"><label for="c2r">Red <output id="c2rO"></output></label><input type="range" id="c2r" min="0" max="255" value="250"><label for="c2g">Green <output id="c2gO"></output></label><input type="range" id="c2g" min="0" max="255" value="140"><label for="c2b">Blue <output id="c2bO"></output></label><input type="range" id="c2b" min="0" max="255" value="20"></div>
+</div>
+</div>
+<div>
+<div style="display:flex;gap:12px;margin-bottom:12px"><div id="sw1" style="flex:1;height:110px;border-radius:14px"></div><div id="sw2" style="flex:1;height:110px;border-radius:14px"></div></div>
+<p class="res" id="cOut"></p>
+<p class="mute" id="cNote"></p>
+</div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>octant(x, y, z)</code> that returns I to VIII, or the plane or axis the point is on.</li>
+<li>Given three points, decide whether they are collinear, and whether they form a right-angled triangle, using only distances.</li>
+<li>Find all integer points (x, y, z) at distance exactly 3 from the origin. How many are there? (Hint: there are 30.)</li>
+<li>Stretch: draw a rotating wireframe cube in the browser with the JavaScript projection code and an HTML canvas.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the originals: Bernoulli, Parent and Euler</h2>
+<blockquote>Descartes had the idea of coordinates in three dimensions but did not develop it.</blockquote>
+<p class="mute">From your textbook's Historical Note.</p>
+<p>The step from two dimensions to three took almost a century. Johann Bernoulli described three coordinate planes in a letter to Leibniz in 1715; Antoine Parent presented a systematic solid geometry to the French Academy in 1700; Alexis Clairaut studied curves in space in 1731. Then Euler, in the appendix to the second volume of his <i>Introductio</i> (1748), treated surfaces with equations in x, y and z, just as you do now.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Euler/">Euler at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Clairaut/">Clairaut at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Johann/">Johann Bernoulli at MacTutor</a></p>
+</div>
+<div>
+<h3>And then more dimensions</h3>
+<p>Once you see that distance is √(Δx² + Δy² + Δz²), nothing stops you adding a fourth square, or a hundredth. In the mid-1800s Grassmann, Cayley and Riemann did exactly that, and Einstein's relativity treats time as a fourth coordinate.</p>
+<p>Today it's routine: a song recommendation system might store each song as a point in 100-dimensional space and recommend the nearest ones. The formula you're learning here is the same one it uses.</p>
+</div>
