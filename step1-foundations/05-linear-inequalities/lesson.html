@@ -1,0 +1,64 @@
+<!-- @meta {
+"title": "Lesson 5: Linear inequalities",
+"search": "An interactive maths lesson on linear inequalities in one variable: solving step by step, flipping the sign when dividing by a negative, interval notation, number lines and compound inequalities. Build an inequality with sliders and watch the number line shade, then practise with endless generated questions. Includes a budget planner that shades the affordable region, code in Python, JavaScript and C++, and the history of the symbols < and >.",
+"kicker": "Step 1, Foundations · Lesson 5 of 14 · NCERT Class 11, Chapter 5",
+"intro": "An equation has one answer. An inequality has a whole range of them. You solve it almost exactly like an equation, with one trap: multiply or divide by a negative number and the sign flips. Build one and watch.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 35 or −3, or tap an option.",
+"exercises": "Exercise 5.1 and the Miscellaneous Exercise",
+"worldTitle": "Inequalities are constraints",
+"codeIntro": "Solving an inequality is a small algorithm: move terms, divide, and flip if the divisor is negative. The C++ version searches a feasible region, a preview of linear programming in Class 12.",
+"next": "<b>Next:</b> Lesson 6, Permutations and combinations. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<div class="res" id="iEq" style="font-size:clamp(26px,4vw,40px)"></div>
+<svg id="gn" aria-label="Number line showing the solution"></svg>
+<ol id="iSteps" style="font-size:17px;margin-top:14px"></ol>
+</div>
+<div>
+<div class="ctl">
+<label for="ia">a, the x coefficient <output id="iaO"></output></label><input type="range" id="ia" min="-6" max="6" step="1" value="-2">
+<label for="ib">b <output id="ibO"></output></label><input type="range" id="ib" min="-10" max="10" step="1" value="4">
+<label for="ic">c, the right side <output id="icO"></output></label><input type="range" id="ic" min="-10" max="10" step="1" value="-6">
+</div>
+<p style="margin-top:12px;font-weight:600">The sign</p>
+<div class="ops" id="iop"></div>
+<div class="kv" id="iKv"></div>
+<p class="mute" style="font-size:14px">Make a negative and watch step 2 flip the sign. A filled dot means the endpoint is included; an open ring means it isn't.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>What can you afford?</h3>
+<p>Pens cost ₹p and notebooks ₹n, and you have a budget B. Every affordable shopping list (x pens, y notebooks) satisfies px + ny ≤ B with x, y ≥ 0. The shaded triangle is the solution region, and the dots are the whole-number choices.</p>
+<div class="ctl">
+<label for="bp">Pen price (₹) <output id="bpO"></output></label><input type="range" id="bp" min="5" max="40" step="1" value="12">
+<label for="bn">Notebook price (₹) <output id="bnO"></output></label><input type="range" id="bn" min="10" max="80" step="5" value="40">
+<label for="bB">Budget (₹) <output id="bBO"></output></label><input type="range" id="bB" min="50" max="400" step="10" value="200">
+</div>
+<p class="res" id="bOut"></p>
+</div>
+<div><svg id="gb" aria-label="Region of affordable purchases"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Extend <code>solve(a, b, op, c)</code> to handle a·x + b op c·x + d, with x on both sides.</li>
+<li>Write <code>solve_compound(lo, a, b, hi)</code> for lo ≤ a·x + b ≤ hi, returning an interval string.</li>
+<li>Print every integer pair (x, y) with x + y ≤ 6, x ≥ 0, y ≥ 0. Count them, then find a formula for the count.</li>
+<li>Pick any two constraints from your own life (time, money) and use brute force to find the best choice.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Thomas Harriot, 1631</h2>
+<blockquote>The signs &lt; and &gt; first appeared in print in a book published ten years after its author died.</blockquote>
+<p>Thomas Harriot was an English astronomer and mathematician who sailed to America in 1585 and later drew the Moon through a telescope months before Galileo. His algebra book <i>Artis Analyticae Praxis</i> was published in 1631, after his death, and introduced the symbols for "greater than" and "less than". The signs ≤ and ≥ came from the French scientist Pierre Bouguer in 1734.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Harriot/">Harriot at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Fourier/">Fourier at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kantorovich/">Kantorovich at MacTutor</a></p>
+</div>
+<div>
+<h3>From symbols to the economy</h3>
+<p>Joseph Fourier, famous for heat and waves, was the first to study systems of linear inequalities seriously, around 1826. He found a way to eliminate variables one at a time, still taught today as Fourier–Motzkin elimination.</p>
+<p>In 1939 Leonid Kantorovich used systems of inequalities to plan production in Soviet factories, and in 1947 George Dantzig invented the simplex method to solve them fast. Airlines, delivery firms and power grids now solve systems with millions of inequalities every day. Kantorovich shared the 1975 Nobel Prize in economics for it.</p>
+</div>

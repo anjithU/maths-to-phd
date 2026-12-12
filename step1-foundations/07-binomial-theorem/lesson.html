@@ -1,0 +1,60 @@
+<!-- @meta {
+"title": "Lesson 7: Binomial theorem",
+"search": "An interactive maths lesson on the binomial theorem: Pascal's triangle, expanding (a + b) to any power, the general term, the middle term and binomial approximations. Tap a row of Pascal's triangle to see the expansion, slide to any term, and colour odd numbers to reveal the Sierpinski fractal. Includes a coin-flip board showing the binomial distribution, endless practice, code in Python, JavaScript and Rust, and the triangle's history from Pingala to Pascal.",
+"kicker": "Step 1, Foundations · Lesson 7 of 14 · NCERT Class 11, Chapter 7",
+"intro": "Multiplying out (a + b)¹⁰ by hand takes pages. The binomial theorem does it in one line, and the coefficients come straight from Pascal's triangle, where every number is the sum of the two above it. Tap a row.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type whole numbers like 4320, or expressions like 2^10.",
+"exercises": "Exercise 7.1 and the Miscellaneous Exercise",
+"worldTitle": "The binomial theorem in the real world",
+"codeIntro": "Python writes out any expansion. JavaScript's BigInt computes 100C50 exactly, a 30-digit number. Rust draws Pascal's triangle mod 2 and a fractal appears.",
+"next": "<b>Next:</b> Lesson 8, Sequences and series. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="pt" aria-label="Pascal's triangle"></svg>
+<div class="ops"><button type="button" id="oddBtn">Colour the odd numbers</button></div>
+</div>
+<div>
+<div class="res" id="bExp" style="font-size:clamp(19px,2.4vw,24px);line-height:1.5"></div>
+<div class="ctl" style="margin-top:12px">
+<label for="bn">Power n <output id="bnO"></output></label><input type="range" id="bn" min="0" max="12" step="1" value="5">
+<label for="br">Term r (0 is the first term) <output id="brO"></output></label><input type="range" id="br" min="0" max="12" step="1" value="2">
+</div>
+<div class="kv" id="bKv"></div>
+<p class="mute" style="font-size:14px">The highlighted row gives the coefficients of (a + b)ⁿ. The two yellow cells above the selected term add up to it: that's Pascal's rule.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Flip n coins</h3>
+<p>The chance of exactly k heads in n fair flips is nCk / 2ⁿ, row n of Pascal's triangle divided by its total. Press drop to flip the coins 500 times and compare what actually happens (dots) with the theory (bars).</p>
+<div class="ctl"><label for="cn">Coins per trial <output id="cnO"></output></label><input type="range" id="cn" min="1" max="16" step="1" value="10"></div>
+<div class="ops"><button type="button" class="go" id="drop">Drop 500</button><button type="button" id="clr">Clear</button></div>
+<p class="mute" id="cInfo"></p>
+</div>
+<div><svg id="gc7" aria-label="Distribution of heads"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>expand(n)</code> that prints (x − y)ⁿ with the correct alternating signs.</li>
+<li>Find the term independent of x in (x² + 1/x)⁹ by looping over r and checking the power of x.</li>
+<li>Use the first three terms of the binomial expansion to estimate 1.02⁸ and compare with the exact value. How many terms give 6 correct decimals?</li>
+<li>Stretch: print Pascal's triangle mod 3 and mod 5. What patterns appear?</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the originals: Piṅgala to Pascal</h2>
+<blockquote>Meru-prastāra, "the staircase of Mount Meru", is the oldest known name for this triangle.</blockquote>
+<p>Piṅgala's <i>Chandaḥśāstra</i> (around the 3rd century BCE) counted the patterns of long and short syllables in Sanskrit verse; his commentator Halāyudha (10th century) drew the numbers as a triangle. The same triangle appears in Persia with al-Karajī and Omar Khayyam, and in China in Zhu Shijie's book of 1303.</p>
+<p>Blaise Pascal wrote his <i>Traité du triangle arithmétique</i> in 1654, published in 1665 after his death. He proved its properties by mathematical induction and used it to solve gambling problems, which started probability theory.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/">Pascal at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Pingala/">Piṅgala at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Newton/">Newton at MacTutor</a></p>
+</div>
+<div>
+<h3>Newton's leap</h3>
+<p>Your textbook's theorem works for whole-number powers. In 1676, in two letters to Henry Oldenburg of the Royal Society meant for Leibniz, Isaac Newton described how the same pattern extends to any power, even fractions and negatives:</p>
+<p style="font-size:19px">(1 + x)<sup>1/2</sup> = 1 + x/2 − x²/8 + x³/16 − …</p>
+<p>The series never ends, but for small x it converges. Newton used it to calculate square roots and areas under curves, and it became one of the tools that led him to calculus, which you'll meet in Lesson 12.</p>
+</div>

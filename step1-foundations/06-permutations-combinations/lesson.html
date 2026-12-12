@@ -1,0 +1,64 @@
+<!-- @meta {
+"title": "Lesson 6: Permutations and combinations",
+"search": "An interactive maths lesson on counting: the fundamental principle of counting, factorials, permutations, combinations and arrangements with repeated letters. Pick how many items to choose and whether order matters, and see every arrangement listed live. Includes a password strength calculator, endless generated practice, code in Python, JavaScript and C++, and Sushruta's ancient count of 63 combinations of tastes.",
+"kicker": "Step 1, Foundations · Lesson 6 of 14 · NCERT Class 11, Chapter 6",
+"intro": "How many ways? Counting by listing breaks down fast, so this chapter gives you formulas. The one question to ask every time: does order matter? Choose your items below and see every possibility appear.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type whole numbers like 120, or expressions like 7!/5! or 2^8.",
+"exercises": "Exercises 6.1 to 6.4 and the Miscellaneous Exercise",
+"worldTitle": "Counting keeps you safe",
+"codeIntro": "Python's itertools generates arrangements for you. The JavaScript version builds them with backtracking, an algorithm you'll use for puzzles and searches. C++'s next_permutation walks through them in dictionary order.",
+"next": "<b>Next:</b> Lesson 7, Binomial theorem. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<div class="res" id="pCount" style="font-size:clamp(28px,4.5vw,44px)"></div>
+<p id="pForm" style="font-size:19px"></p>
+<div id="pList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:340px;overflow:auto"></div>
+</div>
+<div>
+<div class="ctl">
+<label for="pn">n, items to choose from <output id="pnO"></output></label><input type="range" id="pn" min="1" max="8" step="1" value="4">
+<label for="pr">r, how many you pick <output id="prO"></output></label><input type="range" id="pr" min="0" max="8" step="1" value="2">
+</div>
+<p style="margin-top:12px;font-weight:600">Does order matter?</p>
+<div class="ops" id="pMode"></div>
+<p class="mute" style="font-size:14px">Permutations count AB and BA as different, like race positions. Combinations count them once, like choosing a team. "With repeats" lets you pick the same item again, like digits in a PIN.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>How strong is your password?</h3>
+<p>Each character can be any of N symbols, so a password of length L has N<sup>L</sup> possibilities, by the fundamental principle of counting. Attackers with graphics cards can try around 10 billion guesses a second against a leaked database.</p>
+<div class="ops" id="pwSets"></div>
+<div class="ctl"><label for="pwL">Length <output id="pwLO"></output></label><input type="range" id="pwL" min="4" max="20" step="1" value="8"></div>
+<div class="kv" id="pwKv"></div>
+</div>
+<div>
+<h3>Sushruta's tastes</h3>
+<p>About 2,600 years ago the physician Sushruta counted every mix of the six tastes: sweet, sour, salty, pungent, bitter and astringent. Here is the count for each size of mix. The total is 63, which is 2⁶ − 1.</p>
+<div class="bars" id="taste"></div>
+</div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>arrangements(word)</code> that counts distinct arrangements of any word using n!/(p!q!…). Test it on MISSISSIPPI (34,650).</li>
+<li>Generate all 4-digit PINs with no repeated digit and count them. Check against 10P4.</li>
+<li>Print rows 0 to 10 of Pascal's triangle using only nCr = (n−1)C(r−1) + (n−1)Cr.</li>
+<li>Stretch: solve the 8-queens puzzle with backtracking and count all 92 solutions.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Indian counting, 600 BCE to 1150 CE</h2>
+<blockquote>Six tastes, taken one, two, three at a time and so on, make 63 combinations.</blockquote>
+<p class="mute">The count given in the <i>Suśruta Saṃhitā</i>, the ancient Indian medical text, as your textbook's Historical Note describes.</p>
+<p>Piṅgala's <i>Chandaḥśāstra</i> (around the 3rd century BCE) counted the rhythms of Sanskrit poetry made from short and long syllables, effectively 2ⁿ. Mahāvīra (around 850 CE) gave the general formulas for nPr and nCr, and Bhāskara II's <i>Līlāvatī</i> (1150) treated the subject under the name <i>aṅkapāśa</i>.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Mahavira/">Mahāvīra at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Bhaskara_II/">Bhāskara II at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Pingala/">Piṅgala at MacTutor</a></p>
+</div>
+<div>
+<h3>Read it like a mathematician</h3>
+<p>Why 63? Each taste is either in the mix or not, so there are 2 × 2 × 2 × 2 × 2 × 2 = 64 choices, minus the empty mix with no taste at all. Summing 6C1 + 6C2 + … + 6C6 gives the same 63. Two ways of counting the same thing giving the same answer is a powerful proof method, called double counting.</p>
+<p>Notice it's the same 2ⁿ as the number of subsets in Lesson 1. Combinations are subsets, and that's why nCr is also the number of r-element subsets of an n-element set.</p>
+</div>
