@@ -1,0 +1,56 @@
+<!-- @meta {
+"title": "Step 2, Lesson 7: Integrals",
+"search": "An interactive maths lesson on integrals: antiderivatives, standard integrals, integration by substitution, using trigonometric identities, integrals of particular functions, partial fractions, integration by parts, the definite integral as a limit of a sum, the fundamental theorem of calculus, and properties of definite integrals. Fill the area under a curve with left, right, midpoint or trapezium strips and watch the sum approach the exact value as the strips get thinner. Includes a speedometer log turned into distance, endless practice, code in Python, JavaScript and C++, and Leibniz's 1686 integral sign.",
+"kicker": "Step 2, Core tools · Lesson 7 of 13 · NCERT Class 12, Chapter 7",
+"intro": "Differentiation breaks a quantity into rates. Integration builds it back up by adding up thin strips. The fundamental theorem says the two are opposites, so the area under a curve is F(b) − F(a) for any antiderivative F. Add strips and watch the sum close in on the exact area.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 9, 1/3, e − 1, π/4 or log 2 written as 0.69 (decimals to 2 places are fine).",
+"exercises": "Exercises 7.1 to 7.11 and the Miscellaneous Exercise",
+"worldTitle": "Distance from a speedometer",
+"codeIntro": "Python compares midpoint, trapezium and Simpson's rules with the exact answers from antiderivatives, including substitution, parts and partial fractions. JavaScript turns a speed log into distance. C++ finds the area under the bell curve, which has no formula antiderivative.",
+"next": "<b>Next:</b> Lesson 8, Application of integrals. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gi7" aria-label="Curve with strips filling the area underneath"></svg>
+<div class="ops" id="iFn"></div>
+<div class="ops" id="iRule"></div>
+</div>
+<div>
+<label>Strips n <input type="range" id="in" min="1" max="100" step="1" value="6"> <output id="inO"></output></label>
+<label>From a <input type="range" id="ia" min="-3" max="3" step="0.5" value="0"> <output id="iaO"></output></label>
+<label>To b <input type="range" id="ib" min="-3" max="3" step="0.5" value="2"> <output id="ibO"></output></label>
+<div class="kv" id="iKv"></div>
+<p class="mute" style="font-size:14px">Strips below the x-axis count as negative area. Doubling n roughly halves the error of left and right sums, but quarters the error of the midpoint and trapezium rules.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Area under speed = distance</h3>
+<p>A car logs its speed every 10 seconds. Speed × time is distance only when the speed is constant, so add up thin trapezium strips instead. The running total is an antiderivative of the speed, and its slope at each moment gives the speed back: the fundamental theorem in action.</p>
+<label>Time t (s) <input type="range" id="wt7" min="0" max="150" step="10" value="70"> <output id="wt7O"></output></label>
+<div class="kv" id="w7Kv"></div>
+</div>
+<div><svg id="gw7" aria-label="Speed against time with the area up to t shaded"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>simpson(f, a, b, n)</code> and check it on ten definite integrals from Exercise 7.10 against your hand answers.</li>
+<li>Plot the error of the left, trapezium and Simpson rules against n on log–log axes. The slopes are −1, −2 and −4. Explain why.</li>
+<li>Integrate e^(−x²) from −∞ to ∞ numerically and compare with √π.</li>
+<li>Stretch: implement adaptive Simpson, which splits only the strips where the curve bends most, and count how many function calls it saves.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Leibniz, 1686</h2>
+<blockquote>In <i>De geometria recondita</i> (On a hidden geometry, Acta Eruditorum, 1686) Leibniz printed the integral sign ∫ for the first time: a long S for <i>summa</i>, a sum of infinitely many thin pieces y dx.</blockquote>
+<p>He had first written it in his notebook on 29 October 1675, replacing the word "omn." (omnia, all). His notation made the fundamental theorem look obvious: d and ∫ undo each other. Newton found the same theorem independently, calling integrals "fluents" and derivatives "fluxions". Isaac Barrow, Newton's teacher, had proved a geometric version in 1670.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/">The rise of calculus at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Barrow/">Barrow at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/">Archimedes at MacTutor</a></p>
+</div>
+<div>
+<h3>Archimedes got there first</h3>
+<p>Around 250 BCE Archimedes, in <i>Quadrature of the Parabola</i>, found the area of a parabolic segment by filling it with ever smaller triangles and summing the series 1 + 1/4 + 1/16 + … = 4/3. That is a definite integral as the limit of a sum, almost 2000 years early.</p>
+<p>Bernhard Riemann made "limit of a sum" precise in 1854, which is why the strips on this page are called Riemann sums.</p>
+</div>
