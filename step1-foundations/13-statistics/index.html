@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 13: Statistics</title>
+<meta name="claude:search" content="An interactive maths lesson on statistics and measures of dispersion: range, mean deviation about the mean and median, variance and standard deviation, for raw data and frequency tables. Tap a number line to add or remove data points and watch the mean, median, deviations and standard deviation update live. Includes a consistency comparison of two batters with the coefficient of variation, endless practice, code in Python, JavaScript and C++, and Karl Pearson's naming of the standard deviation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 1, Foundations · Lesson 13 of 14 · NCERT Class 11, Chapter 13</p>
+<h1>Lesson 13: Statistics</h1>
+<p>Two classes can have the same average mark and be completely different: one with everyone near the middle, one split between top and bottom. This chapter measures that spread. Tap the line to add data and watch every measure change.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="gst" aria-label="Dot plot of the data with mean and median"></svg>
+<div class="ops" id="stPre"></div>
+<p class="mute" style="font-size:14px">Tap the strip to add a value; tap a dot to remove it. Red bars show each value's distance from the mean.</p>
+</div>
+<div>
+<div class="res" id="stData" style="font-size:18px;font-weight:600"></div>
+<div class="kv" id="stKv"></div>
+<p class="mute" id="stNote"></p>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type numbers like 9.25, 3/2 or √5. Round decimals to 2 places. Then do the exercises in your textbook: Exercises 13.1 and 13.2 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>Spread is risk, quality and fairness</h2>
+<div class="two">
+<div>
+<h3>Which batter is more consistent?</h3>
+<p>Comparing spreads of data with different averages needs the coefficient of variation, CV = SD ÷ mean × 100%. A smaller CV means more consistent. Edit the scores below (sample data).</p>
+<label for="bA">Batter A, last innings</label><input type="text" id="bA" value="45, 52, 38, 61, 49, 55, 47, 58">
+<label for="bB">Batter B, last innings</label><input type="text" id="bB" value="12, 98, 5, 110, 30, 75, 64, 8">
+<div class="kv" id="bvKv"></div>
+<p class="res" id="bvOut"></p>
+</div>
+<div><svg id="gbv" aria-label="Scores of the two batters with mean and one standard deviation band"></svg></div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>Python computes every measure by hand and checks it against the statistics library. JavaScript updates the mean and SD live without storing the data, the way fitness trackers do. C++ rolls two dice 100,000 times and summarises the results.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Write <code>mean</code>, <code>median</code>, <code>mean_deviation</code> and <code>sd</code> without any library, then test them against Python's statistics module.</li>
+<li>Extend them to frequency tables, and to grouped data using class mid-points.</li>
+<li>Show with code that adding 10 to every value leaves the SD unchanged, but multiplying every value by 3 triples it.</li>
+<li>Stretch: download a dataset you care about (rainfall by month, a team's scores) and report its mean, SD and any value more than 2 SDs from the mean.</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Karl Pearson, 1894</h2>
+<blockquote>Karl Pearson coined the term "standard deviation" in a lecture in 1893, and in print in 1894.</blockquote>
+<p>Pearson introduced the term and the symbol σ in his 1894 paper <i>Contributions to the Mathematical Theory of Evolution</i>, where he used it to study measurements of crabs collected by his colleague Walter Weldon. Before that, Gauss and others had used the "mean error", which is closely related.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Pearson/">Pearson at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/">Gauss at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Graunt/">Graunt at MacTutor</a></p>
+</div>
+<div>
+<h3>Why square the deviations?</h3>
+<p>The deviations from the mean always add up to zero, so you can't just average them. Mean deviation fixes that with absolute values, which is simple but awkward to do algebra with. Squaring also makes them positive, and squares behave beautifully: variances of independent things add, and the normal curve is built from them. The square root at the end puts the units back.</p>
+<p>Statistics itself began with John Graunt's <i>Natural and Political Observations upon the Bills of Mortality</i> (1662), which counted London's births and deaths to look for patterns in plague years. It was the first time anyone treated a population as data.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>Next:</b> Lesson 14, Probability. Before moving on, reach 80% on every practice topic.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"cpp": "// Lesson 13: Statistics, in C++17.\n// Run: g++ -std=c++17 stats.cpp -o stats && ./stats\n// Roll two dice 100,000 times, then summarise the sums with a histogram, mean and SD.\n#include <cmath>\n#include <cstdio>\n#include <random>\n#include <vector>\n\nint main() {\n    std::mt19937 rng(42);                        // fixed seed: same results every run\n    std::uniform_int_distribution<int> die(1, 6);\n    std::vector<int> freq(13, 0);\n    const int N = 100000;\n    for (int i = 0; i < N; ++i) freq[die(rng) + die(rng)]++;\n\n    double mean = 0, var = 0;\n    for (int s = 2; s <= 12; ++s) mean += s * freq[s];\n    mean /= N;\n    for (int s = 2; s <= 12; ++s) var += freq[s] * (s - mean) * (s - mean);\n    var /= N;\n\n    for (int s = 2; s <= 12; ++s) {\n        std::printf(\"%2d | \", s);\n        for (int k = 0; k < freq[s] / 500; ++k) std::printf(\"#\");\n        std::printf(\" %d\\n\", freq[s]);\n    }\n    std::printf(\"mean %.3f (theory 7), SD %.3f (theory %.3f)\\n\", mean, std::sqrt(var), std::sqrt(35.0 / 6));\n}\n", "js": "// Lesson 13: Statistics, in JavaScript. Run: node stats.js\n// Welford's algorithm: update the mean and variance one value at a time,\n// without storing the data. Fitness trackers and servers use this for live stats.\nclass Running {\n  n = 0; mean = 0; m2 = 0;\n  push(x) {\n    this.n++;\n    const d = x - this.mean;\n    this.mean += d / this.n;\n    this.m2 += d * (x - this.mean);\n  }\n  get variance() { return this.n ? this.m2 / this.n : 0; }\n  get sd() { return Math.sqrt(this.variance); }\n}\n\nconst r = new Running();\nconst heartRate = [72, 75, 71, 90, 88, 76, 74, 73, 110, 77];\nfor (const x of heartRate) {\n  r.push(x);\n  console.log(`after ${String(r.n).padStart(2)} readings: mean ${r.mean.toFixed(2)}, SD ${r.sd.toFixed(2)}`);\n}\n// Flag readings more than 2 SDs from the mean\nconsole.log(\"unusual:\", heartRate.filter(x => Math.abs(x - r.mean) > 2 * r.sd));\n", "py": "# Lesson 13: Statistics, in Python. Run: python3 stats.py\nimport statistics as st\n\ndata = [6, 7, 10, 12, 13, 4, 8, 12]\nn = len(data)\nmean = sum(data) / n\nmed = st.median(data)\nprint(\"data:\", data, \"| mean\", mean, \"| median\", med, \"| range\", max(data) - min(data))\n\n# Mean deviation: the average distance from the centre\nmd_mean = sum(abs(x - mean) for x in data) / n\nmd_median = sum(abs(x - med) for x in data) / n\nprint(f\"mean deviation about mean {md_mean:.3f}, about median {md_median:.3f}\")\n\n# Variance and standard deviation (the textbook divides by n: population formulas)\nvar = sum((x - mean) ** 2 for x in data) / n\nprint(f\"variance {var:.3f}, standard deviation {var ** 0.5:.3f}\")\nprint(\"library check:\", st.pvariance(data), st.pstdev(data))\n\n# Frequency table: marks and how many students got them\nmarks = [10, 20, 30, 40, 50]\nfreq = [3, 8, 12, 5, 2]\nN = sum(freq)\nm = sum(x * f for x, f in zip(marks, freq)) / N\nsd = (sum(f * (x - m) ** 2 for x, f in zip(marks, freq)) / N) ** 0.5\nprint(f\"grouped: mean {m:.2f}, SD {sd:.2f}\")\n\n# Real world: which batter is more consistent? Smaller coefficient of variation wins.\na = [45, 52, 38, 61, 49, 55]\nb = [12, 98, 5, 110, 30, 75]\nfor name, s in [(\"A\", a), (\"B\", b)]:\n    mu, sigma = st.mean(s), st.pstdev(s)\n    print(f\"Batter {name}: mean {mu:.1f}, SD {sigma:.1f}, CV {100 * sigma / mu:.1f}%\")\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => { if (r < 0 || r > n) return 0; r = Math.min(r, n - r); let c = 1; for (let i = 1; i <= r; i++) c = c * (n - r + i) / i; return Math.round(c); };
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= Math.max(1e-3 * Math.max(1, Math.abs(a)), 0.0051);
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([...new Set([right, ...wrongs])].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+const PRE = [['Class A', [8, 9, 9, 10, 10, 10, 11, 11, 12]], ['Class B', [2, 4, 5, 9, 10, 11, 15, 16, 18]], ['With an outlier', [6, 7, 7, 8, 8, 9, 9, 10, 20]], ['Textbook example', [6, 7, 10, 12, 13, 4, 8, 12]]];
+let data = [...PRE[0][1]];
+const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const varP = a => { const m = mean(a); return a.reduce((s, x) => s + (x - m) ** 2, 0) / a.length; };
+const GST = () => graph($('gst'), [-0.5, 20.5], [-1.2, 10], 420);
+function drawSt() {
+  const g = GST(); g.line(0, 0, 20, 0, 'var(--mute)', 2);
+  for (let x = 0; x <= 20; x += 2) g.text(x, -0.9, x, 'var(--mute)', 'middle', 13);
+  const st = {}; const sorted = [...data].sort((a, b) => a - b);
+  if (data.length) {
+    const m = mean(data), md = median(data), sd = Math.sqrt(varP(data));
+    g.poly([[m - sd, 0], [m + sd, 0], [m + sd, 9.6], [m - sd, 9.6]], 'var(--aS)', 'none', 0.8);
+    sorted.forEach(x => { st[x] = (st[x] || 0) + 1; const y = st[x] * 0.9; g.line(x, y, m, y, 'var(--b)', 2, '').dot(x, y, 'var(--ink)', 9); });
+    g.line(m, 0, m, 9.6, 'var(--a)', 3).text(m, 9.8, `mean ${r2(m)}`, 'var(--a)', 'middle', 14).line(md, 0, md, 8.6, 'var(--hit)', 3, '6 4').text(md, 8.9, `median ${r2(md)}`, 'var(--ink)', md > m ? 'start' : 'end', 13);
+    const mdm = data.reduce((s, x) => s + Math.abs(x - m), 0) / data.length, mdmed = data.reduce((s, x) => s + Math.abs(x - md), 0) / data.length;
+    kv('stKv', [['n', data.length], ['Mean x̄', r2(m)], ['Median', r2(md)], ['Range', sorted.at(-1) - sorted[0]], ['Mean deviation about mean', r2(mdm)], ['Mean deviation about median', r2(mdmed)], ['Variance σ²', r2(varP(data))], ['Standard deviation σ', r2(sd)]]);
+    $('stNote').textContent = `The blue band is one standard deviation either side of the mean: ${r2(m - sd)} to ${r2(m + sd)}. It holds ${data.filter(x => Math.abs(x - m) <= sd).length} of ${data.length} values.`;
+  } else { kv('stKv', [['n', 0]]); $('stNote').textContent = 'Add some data.'; }
+  g.draw(); $('stData').textContent = sorted.length ? sorted.join(', ') : 'No data yet';
+}
+const parseNums = s => s.split(/[,\s]+/).map(Number).filter(x => isFinite(x) && x >= 0);
+function drawBv() {
+  const A = parseNums($('bA').value), B = parseNums($('bB').value); if (!A.length || !B.length) return;
+  const st = a => { const m = mean(a), s = Math.sqrt(varP(a)); return [m, s, 100 * s / m]; }, [ma, sa, ca] = st(A), [mb, sb, cb] = st(B), mx = Math.max(...A, ...B, 10) * 1.1;
+  const g = graph($('gbv'), [-0.1 * mx, mx], [0, 3], 300);
+  [[A, ma, sa, 2, 'var(--a)', 'A'], [B, mb, sb, 1, 'var(--b)', 'B']].forEach(([d, m, s, y, c, n]) => { g.poly([[m - s, y - 0.3], [m + s, y - 0.3], [m + s, y + 0.3], [m - s, y + 0.3]], c, 'none', 0.18).line(m, y - 0.38, m, y + 0.38, c, 3); d.forEach(x => g.dot(x, y, c, 7)); g.text(-0.05 * mx, y - 0.08, n, c, 'middle', 18); });
+  g.draw();
+  kv('bvKv', [['A: mean, SD', `${r2(ma)}, ${r2(sa)}`], ['A: CV', r2(ca) + '%'], ['B: mean, SD', `${r2(mb)}, ${r2(sb)}`], ['B: CV', r2(cb) + '%']]);
+  $('bvOut').textContent = `Batter ${ca < cb ? 'A' : 'B'} is more consistent; batter ${ma > mb ? 'A' : 'B'} scores more on average.`;
+}
+const smallSet = () => { for (;;) { const n = ri(4, 7), a = range(1, n).map(() => ri(1, 15)); const m = mean(a); if (Number.isInteger(m)) return a; } };
+const L = {
+  key: 'mtp-l13',
+  langs: [['Python', 'py', 'python3 stats.py'], ['JavaScript', 'js', 'node stats.js'], ['C++', 'cpp', 'g++ -std=c++17 stats.cpp -o stats && ./stats']],
+  ideas: [
+    ['x̄', 'Mean', 'Add the values and divide by how many: x̄ = Σx / n.'],
+    ['M', 'Median', 'The middle value of the sorted data, or the average of the two middle values.'],
+    ['max − min', 'Range', 'The simplest spread, but it only looks at two values, so one outlier distorts it.'],
+    ['Σ|x − a|/n', 'Mean deviation', 'The average distance of the values from a centre a, the mean or the median.'],
+    ['min', 'About the median', 'Mean deviation is smallest when taken about the median.'],
+    ['σ²', 'Variance', 'σ² = Σ(x − x̄)² / n, the average squared deviation.'],
+    ['σ', 'Standard deviation', 'σ = √variance, back in the original units. Shortcut: σ² = Σx²/n − x̄².'],
+    ['Σf', 'Frequency tables', 'Weight each value by its frequency: x̄ = Σfx / Σf and σ² = Σf(x − x̄)² / Σf.'],
+    ['+c, ×k', 'Shifting and scaling', 'Adding c to every value moves the mean by c but leaves σ alone. Multiplying by k multiplies σ by |k|.'],
+    ['CV', 'Coefficient of variation', 'CV = σ / x̄ × 100. Use it to compare spreads of data with different means.']
+  ],
+  topics: {
+    centre: ['Mean, median, range', () => { const a = smallSet(), t = pick([['mean', mean(a), `Sum ${a.reduce((s, x) => s + x, 0)} divided by ${a.length}.`], ['median', median(a), `Sort: ${[...a].sort((x, y) => x - y).join(', ')}, and take the middle.`], ['range', Math.max(...a) - Math.min(...a), `${Math.max(...a)} − ${Math.min(...a)}.`]]);
+      return {q: `Find the ${t[0]} of ${a.join(', ')}.`, kind: 'num', ans: t[1], why: t[2]}; }],
+    md: ['Mean deviation', () => { const a = smallSet(), about = pick(['mean', 'median']), c = about === 'mean' ? mean(a) : median(a);
+      return {q: `Find the mean deviation about the ${about} of ${a.join(', ')}.`, kind: 'num', ans: a.reduce((s, x) => s + Math.abs(x - c), 0) / a.length, why: `The ${about} is ${r2(c)}. The distances are ${a.map(x => r2(Math.abs(x - c))).join(', ')}; average them.`}; }],
+    sd: ['Variance and SD', () => { const a = smallSet(), m = mean(a), v = varP(a), w = pick(['variance', 'standard deviation']);
+      return {q: `Find the ${w} of ${a.join(', ')}.`, kind: 'num', ans: w === 'variance' ? v : Math.sqrt(v), why: `Mean ${m}. Squared deviations: ${a.map(x => (x - m) ** 2).join(', ')}. Variance = ${r2(v)}${w === 'variance' ? '' : `, SD = √${r2(v)} ≈ ${r2(Math.sqrt(v))}`}.`}; }],
+    freq: ['Frequency tables', () => { const xs = pick([[2, 4, 6, 8, 10], [10, 20, 30, 40], [1, 2, 3, 4, 5, 6], [5, 15, 25, 35]]), fs = xs.map(() => ri(1, 8)), N = fs.reduce((s, x) => s + x, 0), m = xs.reduce((s, x, i) => s + x * fs[i], 0) / N, w = pick(['mean', 'variance']);
+      const v = xs.reduce((s, x, i) => s + fs[i] * (x - m) ** 2, 0) / N;
+      return {q: `Values ${xs.join(', ')} have frequencies ${fs.join(', ')}. Find the ${w}.`, kind: 'num', ans: w === 'mean' ? m : v, why: w === 'mean' ? `Σfx = ${xs.reduce((s, x, i) => s + x * fs[i], 0)} and Σf = ${N}.` : `Mean ${r2(m)}; variance = Σf(x − x̄)²/Σf ≈ ${r2(v)}.`}; }],
+    prop: ['Properties of spread', () => pick([
+      () => { const s = ri(2, 9), c = ri(2, 20); return {q: `A data set has SD ${s}. If ${c} is added to every value, what is the new SD?`, kind: 'num', ans: s, why: 'Shifting every value moves them all together, so the spread is unchanged.'}; },
+      () => { const s = ri(2, 9), k = ri(2, 5); return {q: `A data set has SD ${s}. If every value is multiplied by ${k}, what is the new SD?`, kind: 'num', ans: s * k, why: `Spread scales by ${k} too.`}; },
+      () => { const s = ri(2, 6), k = ri(2, 4); return {q: `A data set has variance ${s * s}. If every value is multiplied by ${k}, what is the new variance?`, kind: 'num', ans: s * s * k * k, why: `Variance scales by ${k}² = ${k * k}.`}; },
+      () => { const m1 = ri(40, 60), s1 = ri(5, 15), m2 = ri(40, 60), s2 = ri(5, 15); if (s1 / m1 === s2 / m2) return L.topics.prop[1](); return mcq(`Group X has mean ${m1} and SD ${s1}. Group Y has mean ${m2} and SD ${s2}. Which is more consistent?`, s1 / m1 < s2 / m2 ? 'Group X' : 'Group Y', ['Group X', 'Group Y'], `Compare CVs: ${r2(100 * s1 / m1)}% and ${r2(100 * s2 / m2)}%. Smaller is more consistent.`); },
+      () => { const n = ri(5, 20), m = ri(10, 40), sxx = ri(5, 30); return {q: `For ${n} values, x̄ = ${m} and Σx² = ${n * (m * m + sxx)}. Find the variance.`, kind: 'num', ans: sxx, why: `σ² = Σx²/n − x̄² = ${m * m + sxx} − ${m * m}.`}; }
+    ])()]
+  },
+  world: [
+    ['Manufacturing', 'A factory filling 500 ml bottles watches the SD. "Six sigma" quality means defects are 6 standard deviations from the target: about 3 per million.'],
+    ['Finance', 'Investors call the SD of returns "volatility". Two funds with the same average return can carry very different risk.'],
+    ['Exams', 'Exam boards standardise marks with z-scores, (x − x̄)/σ, so a 70 in a hard paper and an 85 in an easy one can be compared.'],
+    ['Weather', '"Unusually hot" means more than a couple of SDs above the average for that date. Climate science tracks how the whole distribution shifts.']
+  ],
+  init() {
+    buttons('stPre', PRE.map(p => p[0]).concat(['Clear']), i => { data = i < PRE.length ? [...PRE[i][1]] : []; drawSt(); }, 0);
+    $('gst').addEventListener('click', e => { const r = $('gst').getBoundingClientRect(), g = GST(), x = Math.round(g.IX((e.clientX - r.left) / r.width * g.W)), y = g.IY((e.clientY - r.top) / r.height * g.H);
+      if (x < 0 || x > 20) return; const cnt = data.filter(v => v === x).length; if (cnt && y > 0.3 && y < cnt * 0.9 + 0.5) data.splice(data.indexOf(x), 1); else if (cnt < 10) data.push(x); drawSt(); });
+    drawSt();
+    ['bA', 'bB'].forEach(id => $(id).addEventListener('input', drawBv)); drawBv();
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>

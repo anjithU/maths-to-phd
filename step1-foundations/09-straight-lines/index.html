@@ -226,7 +226,7 @@ function num(s) {
     .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
   try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
 }
-const close = (x, a) => Math.abs(x - a) <= 1e-3 * Math.max(1, Math.abs(a));
+const close = (x, a) => Math.abs(x - a) <= Math.max(1e-3 * Math.max(1, Math.abs(a)), 0.0051);
 const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
 const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
 /* complex like 3+4i, -2i, 5, i */

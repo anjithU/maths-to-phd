@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 14: Probability</title>
+<meta name="claude:search" content="An interactive maths lesson on probability: random experiments, sample spaces, events, mutually exclusive and exhaustive events, the axiomatic approach, the addition rule and the complement rule. Pick two events on the 36-outcome grid of two dice, see their probabilities and overlap, and simulate thousands of rolls. Includes a birthday-paradox explorer, endless practice, code in Python, JavaScript and Rust, and Pascal and Fermat's 1654 letters that founded the subject.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 1, Foundations · Lesson 14 of 14 · NCERT Class 11, Chapter 14</p>
+<h1>Lesson 14: Probability</h1>
+<p>Probability is counting with sets: list every equally likely outcome, mark the ones you want, and divide. Everything from Lesson 1 comes back: unions, intersections, complements. Pick two events on the dice grid and see.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="gdice" aria-label="Grid of the 36 outcomes of two dice with events shaded"></svg>
+<div class="ops"><button type="button" class="go" id="roll">Roll 1,000 times</button><button type="button" id="rclr">Clear rolls</button></div>
+<p class="mute" id="rInfo" style="font-size:14px"></p>
+</div>
+<div>
+<p style="margin:0;font-weight:800" class="chipA">Event A</p>
+<select id="evA" aria-label="Event A"></select>
+<p style="margin:12px 0 0;font-weight:800" class="chipB">Event B</p>
+<select id="evB" aria-label="Event B"></select>
+<div class="kv" id="pKv"></div>
+<p id="pNote"></p>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type probabilities as fractions like 5/12 or decimals like 0.42. Then do the exercises in your textbook: Exercises 14.1 and 14.2 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>Probability beats intuition</h2>
+<div class="two">
+<div>
+<h3>The birthday paradox</h3>
+<p>How many people do you need in a room before it's more likely than not that two share a birthday? Most people guess around 180. It's 23. Counting "nobody shares" and using P(A) = 1 − P(not A) makes it easy.</p>
+<div class="ctl"><label for="bdn">People in the room <output id="bdnO"></output></label><input type="range" id="bdn" min="2" max="80" value="23"></div>
+<p class="res" id="bdOut"></p>
+<p class="mute" id="bdHow"></p>
+</div>
+<div><svg id="gbd" aria-label="Probability of a shared birthday by group size"></svg></div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>Python builds the sample space and computes exact probabilities as fractions, then checks them by simulation. JavaScript solves the birthday problem two ways. Rust estimates π by throwing random darts, the Monte Carlo method used across science.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Build the sample space of three coin tosses as a list, and compute P(at least two heads) by counting.</li>
+<li>Write <code>prob(event)</code> for two dice that returns an exact fraction, and test the addition rule on five pairs of events.</li>
+<li>Simulate drawing 2 cards from a shuffled deck 100,000 times and estimate P(both aces). Compare with 4C2/52C2.</li>
+<li>Stretch: estimate π with random darts in a language you haven't used yet, and see how the error shrinks as you throw more.</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Pascal to Fermat, 1654</h2>
+<blockquote>"Impatience seizes me as well as you …"</blockquote>
+<p class="mute">The opening of Blaise Pascal's letter to Pierre de Fermat of 29 July 1654: <i>"L'impatience me prend aussi bien qu'à vous."</i></p>
+<p>The gambler Antoine Gombaud, the Chevalier de Méré, asked Pascal a question: if two players stop a game of chance before it ends, how should they split the stakes fairly? Pascal and Fermat solved this "problem of points" in a summer of letters, by counting all the ways the game could have finished. That exchange is usually counted as the start of probability theory.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/">Pascal at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/">Fermat at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kolmogorov/">Kolmogorov at MacTutor</a></p>
+</div>
+<div>
+<h3>From dice to axioms</h3>
+<p>Counting equally likely outcomes works for dice and cards, but not for questions like "will it rain tomorrow?" In 1933 Andrey Kolmogorov wrote <i>Grundbegriffe der Wahrscheinlichkeitsrechnung</i> (Foundations of the Theory of Probability) and put the whole subject on three simple rules, built on set theory:</p>
+<ol>
+<li>P(E) ≥ 0 for every event E.</li>
+<li>P(S) = 1 for the whole sample space.</li>
+<li>If E and F are mutually exclusive, P(E ∪ F) = P(E) + P(F).</li>
+</ol>
+<p>That's the axiomatic approach in your textbook. Every other rule, like P(not A) = 1 − P(A), is proved from these three. It's Lesson 1's sets, with a number attached to each one.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>That completes Step 1.</b> Next is Step 2, the Class 12 book, starting with Relations and functions again at a deeper level. Before moving on, reach 80% on every practice topic in all 14 lessons.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"js": "// Lesson 14: Probability, in JavaScript. Run: node probability.js\n// The birthday problem: how many people before two probably share a birthday?\n// Exact: P(all different) = 365/365 × 364/365 × … ; P(shared) = 1 − that.\nfunction exact(n) {\n  let allDiff = 1;\n  for (let k = 0; k < n; k++) allDiff *= (365 - k) / 365;\n  return 1 - allDiff;\n}\nfunction simulate(n, trials = 20000) {\n  let hits = 0;\n  for (let t = 0; t < trials; t++) {\n    const seen = new Set();\n    for (let i = 0; i < n; i++) {\n      const b = Math.floor(Math.random() * 365);\n      if (seen.has(b)) { hits++; break; }\n      seen.add(b);\n    }\n  }\n  return hits / trials;\n}\nfor (const n of [5, 10, 23, 30, 50, 70]) {\n  console.log(`${String(n).padStart(2)} people: exact ${exact(n).toFixed(4)}, simulated ${simulate(n).toFixed(4)}`);\n}\n", "py": "# Lesson 14: Probability, in Python. Run: python3 probability.py\nfrom fractions import Fraction as F\nfrom itertools import product\nfrom math import comb\nimport random\n\n# Sample space of two dice: 36 equally likely outcomes\nS = list(product(range(1, 7), repeat=2))\ndef P(event):\n    return F(sum(1 for s in S if event(s)), len(S))\n\nA = lambda s: s[0] + s[1] == 7          # sum is 7\nB = lambda s: s[0] == s[1]              # doubles\nC = lambda s: 6 in s                    # at least one six\nprint(\"P(sum 7) =\", P(A), \"| P(double) =\", P(B), \"| P(a six) =\", P(C))\nprint(\"P(sum 7 and double) =\", P(lambda s: A(s) and B(s)), \"-> mutually exclusive\")\n# Addition rule: P(A ∪ C) = P(A) + P(C) − P(A ∩ C)\nprint(\"P(sum 7 or a six) =\", P(lambda s: A(s) or C(s)), \"=\", P(A) + P(C) - P(lambda s: A(s) and C(s)))\nprint(\"P(no six) = 1 − P(a six) =\", 1 - P(C))\n\n# Drawing without replacement uses combinations: 2 red from a bag of 5 red, 4 blue\nprint(\"P(both red) =\", F(comb(5, 2), comb(9, 2)))\n\n# Simulation agrees with theory (the law of large numbers)\nrandom.seed(1)\nfor n in [100, 10_000, 1_000_000]:\n    hits = sum(random.randint(1, 6) + random.randint(1, 6) == 7 for _ in range(n))\n    print(f\"{n:>9} rolls: sum 7 happened {hits / n:.4f} of the time (theory {float(P(A)):.4f})\")\n", "rs": "// Lesson 14: Probability, in Rust. Run: rustc -O probability.rs && ./probability\n// Estimate π by throwing random darts at a square. The chance of landing inside\n// the quarter circle is (π/4) / 1, so π ≈ 4 × hits / throws. This is the Monte Carlo method.\n\n// A tiny random number generator (xorshift) so we need no external crates\nstruct Rng(u64);\nimpl Rng {\n    fn next(&mut self) -> f64 {\n        self.0 ^= self.0 << 13;\n        self.0 ^= self.0 >> 7;\n        self.0 ^= self.0 << 17;\n        (self.0 >> 11) as f64 / (1u64 << 53) as f64\n    }\n}\n\nfn main() {\n    let mut rng = Rng(0x2545F4914F6CDD1D);\n    let mut hits = 0u64;\n    let mut throws = 0u64;\n    for target in [100u64, 10_000, 1_000_000, 100_000_000] {\n        while throws < target {\n            let (x, y) = (rng.next(), rng.next());\n            if x * x + y * y <= 1.0 { hits += 1; }\n            throws += 1;\n        }\n        println!(\"{:>11} darts: π ≈ {:.6}\", throws, 4.0 * hits as f64 / throws as f64);\n    }\n    println!(\"true π          = {:.6}\", std::f64::consts::PI);\n}\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => { if (r < 0 || r > n) return 0; r = Math.min(r, n - r); let c = 1; for (let i = 1; i <= r; i++) c = c * (n - r + i) / i; return Math.round(c); };
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= Math.max(1e-3 * Math.max(1, Math.abs(a)), 0.0051);
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([...new Set([right, ...wrongs])].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+const EV = [
+  ['Sum is 7', (a, b) => a + b === 7], ['Doubles', (a, b) => a === b], ['At least one 6', (a, b) => a === 6 || b === 6], ['Sum is more than 8', (a, b) => a + b > 8],
+  ['First die is even', a => a % 2 === 0], ['Sum is even', (a, b) => (a + b) % 2 === 0], ['Product is odd', (a, b) => (a * b) % 2 === 1], ['Sum is prime', (a, b) => isPrime(a + b)],
+  ['Both dice ≤ 3', (a, b) => a <= 3 && b <= 3], ['Sum is 12', (a, b) => a + b === 12], ['Difference is 1', (a, b) => Math.abs(a - b) === 1]
+];
+let rolls = [];
+function drawDice() {
+  const A = EV[+$('evA').value][1], B = EV[+$('evB').value][1], svg = $('gdice'), c = 76, o = 44;
+  svg.setAttribute('viewBox', '0 0 510 510'); svg.classList.add('plot');
+  let s = '';
+  for (let i = 1; i <= 6; i++) { s += `<text x="${o + (i - 0.5) * c}" y="28" text-anchor="middle" fill="var(--mute)" style="font-size:16px;font-weight:700">${i}</text><text x="22" y="${o + (i - 0.5) * c + 6}" text-anchor="middle" fill="var(--mute)" style="font-size:16px;font-weight:700">${i}</text>`; }
+  let nA = 0, nB = 0, nAB = 0, nU = 0;
+  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) {
+    const ia = A(a, b), ib = B(a, b); nA += ia; nB += ib; nAB += ia && ib; nU += ia || ib;
+    const x = o + (b - 1) * c, y = o + (a - 1) * c, fill = ia && ib ? '#7a3fb0' : ia ? 'var(--a)' : ib ? 'var(--b)' : 'var(--card)';
+    s += `<rect x="${x + 2}" y="${y + 2}" width="${c - 4}" height="${c - 4}" rx="10" fill="${fill}"/><text x="${x + c / 2}" y="${y + c / 2 + 6}" text-anchor="middle" fill="${ia || ib ? '#fff' : 'var(--ink)'}" style="font-size:16px;font-weight:700">${a},${b}</text>`;
+  }
+  s += `<text x="${o + 3 * c}" y="${508}" text-anchor="middle" fill="var(--mute)" style="font-size:13px">second die →   (rows: first die)</text>`;
+  svg.innerHTML = s;
+  const p = n => `${fr(n, 36)}${n && n !== 36 ? ' ≈ ' + r2(n / 36) : ''}`;
+  kv('pKv', [['P(A)', p(nA)], ['P(B)', p(nB)], ['P(A and B)', p(nAB)], ['P(A or B)', p(nU)], ['P(not A)', p(36 - nA)], ['P(A) + P(B) − P(A and B)', p(nA + nB - nAB)]]);
+  $('pNote').textContent = nAB === 0 ? 'A and B never happen together: they are mutually exclusive, so P(A or B) = P(A) + P(B).' : `A and B overlap in ${nAB} outcome${nAB > 1 ? 's' : ''} (purple), so the overlap is subtracted once in the addition rule.`;
+  if (rolls.length) { const hA = rolls.filter(([a, b]) => A(a, b)).length; $('rInfo').textContent = `${rolls.length.toLocaleString()} rolls: A happened ${r2(hA / rolls.length)} of the time, against a theoretical ${r2(nA / 36)}.`; } else $('rInfo').textContent = 'Roll the dice to compare real frequencies with the theory.';
+}
+const L = {
+  key: 'mtp-l14',
+  langs: [['Python', 'py', 'python3 probability.py'], ['JavaScript', 'js', 'node probability.js'], ['Rust', 'rs', 'rustc -O probability.rs && ./probability']],
+  ideas: [
+    ['S', 'Sample space', 'The set of all possible outcomes of an experiment. Two dice: 36 outcomes.'],
+    ['E ⊆ S', 'Event', 'Any subset of the sample space. It "occurs" if the outcome is in it.'],
+    ['∅, S', 'Impossible and sure', 'The empty event never happens; S always does.'],
+    ['A′', 'Complement', '"Not A": the outcomes in S but not in A.'],
+    ['A ∩ B = ∅', 'Mutually exclusive', 'Events that can\'t happen together, like "sum 7" and "doubles".'],
+    ['∪ = S', 'Exhaustive', 'Events that together cover the whole sample space.'],
+    ['0 ≤ P ≤ 1', 'Axioms', 'P(E) ≥ 0, P(S) = 1, and P adds up over mutually exclusive events.'],
+    ['n(E)/n(S)', 'Equally likely outcomes', 'When every outcome is equally likely, P(E) = favourable outcomes ÷ all outcomes.'],
+    ['∪', 'Addition rule', 'P(A or B) = P(A) + P(B) − P(A and B).'],
+    ['1 − P', 'Complement rule', 'P(not A) = 1 − P(A). Use it for "at least one" questions.']
+  ],
+  topics: {
+    basic: ['Coins, dice, cards', () => pick([
+      () => { const t = pick([['a number greater than 4', 2], ['an even number', 3], ['a prime number', 3], ['a multiple of 3', 2], ['a number less than 7', 6], ['a 7', 0]]); return {q: `A fair die is rolled. Find P(${t[0]}).`, kind: 'num', ans: t[1] / 6, show: fr(t[1], 6), why: `${t[1]} of the 6 outcomes are favourable.`}; },
+      () => { const t = pick([['a king', 4], ['a heart', 13], ['a red card', 26], ['a face card (J, Q, K)', 12], ['the ace of spades', 1], ['a king or a heart', 16], ['a black ace', 2], ['not a diamond', 39]]); return {q: `One card is drawn from a well-shuffled deck of 52. Find P(${t[0]}).`, kind: 'num', ans: t[1] / 52, show: fr(t[1], 52), why: `${t[1]} favourable cards out of 52.${t[0].includes('or') ? ' The king of hearts is counted once: 4 + 13 − 1.' : ''}`}; },
+      () => { const n = ri(2, 4), k = ri(0, n); return {q: `${n} fair coins are tossed. Find P(exactly ${k} head${k === 1 ? "" : "s"}).`, kind: 'num', ans: nCr(n, k) / 2 ** n, show: fr(nCr(n, k), 2 ** n), why: `${nCr(n, k)} of the ${2 ** n} equally likely outcomes have ${k} heads.`}; }
+    ])()],
+    two: ['Two dice', () => { const e = pick(EV); let n = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) n += e[1](a, b);
+      return {q: `Two fair dice are rolled. Find P(${e[0].toLowerCase()}).`, kind: 'num', ans: n / 36, show: fr(n, 36), why: `${n} of the 36 outcomes are favourable.`}; }],
+    comp: ['Complements', () => pick([
+      () => { const n = ri(2, 4); return {q: `A fair coin is tossed ${n} times. Find P(at least one head).`, kind: 'num', ans: 1 - 1 / 2 ** n, show: fr(2 ** n - 1, 2 ** n), why: `1 − P(no heads) = 1 − 1/${2 ** n}.`}; },
+      () => { const p = ri(1, 99) / 100; return {q: `The probability that it rains tomorrow is ${p}. What is the probability it doesn't?`, kind: 'num', ans: 1 - p, why: 'P(not A) = 1 − P(A).'}; },
+      () => ({q: 'Two dice are rolled. Find P(no six appears).', kind: 'num', ans: 25 / 36, show: '25/36', why: 'Each die avoids 6 in 5 ways: 5 × 5 = 25 of 36. Or 1 − 11/36.'})
+    ])()],
+    add: ['Addition rule', () => { const pa = ri(2, 5) / 10, pb = ri(1, 4) / 10, pab = ri(0, Math.round(Math.min(pa, pb) * 10)) / 10, ask = pick(['A or B', 'A and B', 'neither A nor B']);
+      if (ask === 'A and B') { const u = r2(pa + pb - pab); return {q: `P(A) = ${pa}, P(B) = ${pb} and P(A or B) = ${u}. Find P(A and B).`, kind: 'num', ans: pab, why: `P(A ∩ B) = P(A) + P(B) − P(A ∪ B) = ${pa} + ${pb} − ${u}.`}; }
+      return {q: `P(A) = ${pa}, P(B) = ${pb} and P(A and B) = ${pab}. Find P(${ask}).`, kind: 'num', ans: ask === 'A or B' ? pa + pb - pab : 1 - (pa + pb - pab), why: ask === 'A or B' ? `${pa} + ${pb} − ${pab}.` : `P(A ∪ B) = ${r2(pa + pb - pab)}, so P(neither) = 1 − ${r2(pa + pb - pab)}.`}; }],
+    excl: ['Types of events', () => { const t = pick([['"Sum is 7" and "doubles" when rolling two dice', 'Mutually exclusive', 'No double adds to 7.'], ['"Even number" and "prime number" on one die', 'Not mutually exclusive', '2 is both even and prime.'], ['"Head" and "tail" on one coin toss', 'Mutually exclusive', 'One toss can\'t be both.'], ['"Less than 4" and "more than 2" on one die', 'Not mutually exclusive', '3 is in both.'], ['"A king" and "a queen" for one card', 'Mutually exclusive', 'A single card can\'t be both.'], ['"A king" and "a heart" for one card', 'Not mutually exclusive', 'The king of hearts is both.']]);
+      return mcq(`Are these mutually exclusive? ${t[0]}.`, t[1], ['Mutually exclusive', 'Not mutually exclusive'], t[2]); }],
+    sel: ['Selections', () => pick([
+      () => { const r = ri(3, 7), b = ri(2, 6), k = 2, c = pick(['red', 'blue']); const fav = c === 'red' ? nCr(r, k) : nCr(b, k); return {q: `A bag holds ${r} red and ${b} blue balls. Two are drawn at random. Find P(both ${c}).`, kind: 'num', ans: fav / nCr(r + b, k), show: fr(fav, nCr(r + b, k)), why: `${c === 'red' ? r : b}C2 / ${r + b}C2 = ${fav}/${nCr(r + b, k)}.`}; },
+      () => { const n = ri(5, 9), k = ri(2, 3); return {q: `A committee of ${k} is chosen at random from ${n} people, including Asha. Find P(Asha is chosen).`, kind: 'num', ans: k / n, show: fr(k, n), why: `${n - 1}C${k - 1} / ${n}C${k} = ${k}/${n}.`}; },
+      () => ({q: 'Two cards are drawn from a deck of 52 without replacement. Find P(both are aces).', kind: 'num', ans: 6 / 1326, show: '1/221', why: '4C2 / 52C2 = 6/1326 = 1/221.'})
+    ])()]
+  },
+  world: [
+    ['Medicine', 'A test that is 99% accurate can still give mostly false alarms for a rare disease. You\'ll see why with conditional probability in Class 12.'],
+    ['Insurance', 'Premiums are set from the probabilities of accidents, illness and floods, calculated from millions of past records.'],
+    ['Games and sport', 'Cricket win predictors, poker odds and game loot drops are all probability models updated as play goes on.'],
+    ['Cryptography', 'Secure keys rely on probability: guessing a 128-bit key has a chance of 1 in 2¹²⁸, about 3 × 10³⁸.']
+  ],
+  init() {
+    const opts = EV.map((e, i) => `<option value="${i}">${esc(e[0])}</option>`).join('');
+    $('evA').innerHTML = opts; $('evB').innerHTML = opts; $('evA').value = 0; $('evB').value = 2;
+    ['evA', 'evB'].forEach(id => $(id).addEventListener('change', drawDice));
+    $('roll').addEventListener('click', () => { for (let i = 0; i < 1000; i++) rolls.push([ri(1, 6), ri(1, 6)]); drawDice(); });
+    $('rclr').addEventListener('click', () => { rolls = []; drawDice(); });
+    drawDice();
+    const bd = () => { const n = +$('bdn').value, p = k => { let q = 1; for (let i = 0; i < k; i++) q *= (365 - i) / 365; return 1 - q; };
+      const g = graph($('gbd'), [0, 80], [0, 1.05], 360); g.grid(10).axes(false).line(0, 0.5, 80, 0.5, 'var(--mute)', 1.5, '6 5').fn(x => p(Math.round(x)), 'var(--a)', 3.5, 1, 80).dot(n, p(n), 'var(--b)', 9);
+      [0.25, 0.5, 0.75, 1].forEach(y => g.text(1, y + 0.02, y, 'var(--mute)', 'start', 13)); [20, 40, 60, 80].forEach(x => g.text(x, 0.02, x, 'var(--mute)', 'end', 13)); g.draw();
+      $('bdOut').textContent = `P(two share a birthday) = ${(100 * p(n)).toFixed(1)}%`;
+      $('bdHow').textContent = `1 − (365 × 364 × … × ${366 - n}) / 365^${n}. Ignores 29 February and assumes birthdays are spread evenly.`; };
+    sliders(['bdn'], bd); bd();
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!-- @meta {
+"title": "Lesson 14: Probability",
+"search": "An interactive maths lesson on probability: random experiments, sample spaces, events, mutually exclusive and exhaustive events, the axiomatic approach, the addition rule and the complement rule. Pick two events on the 36-outcome grid of two dice, see their probabilities and overlap, and simulate thousands of rolls. Includes a birthday-paradox explorer, endless practice, code in Python, JavaScript and Rust, and Pascal and Fermat's 1654 letters that founded the subject.",
+"kicker": "Step 1, Foundations · Lesson 14 of 14 · NCERT Class 11, Chapter 14",
+"intro": "Probability is counting with sets: list every equally likely outcome, mark the ones you want, and divide. Everything from Lesson 1 comes back: unions, intersections, complements. Pick two events on the dice grid and see.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type probabilities as fractions like 5/12 or decimals like 0.42.",
+"exercises": "Exercises 14.1 and 14.2 and the Miscellaneous Exercise",
+"worldTitle": "Probability beats intuition",
+"codeIntro": "Python builds the sample space and computes exact probabilities as fractions, then checks them by simulation. JavaScript solves the birthday problem two ways. Rust estimates π by throwing random darts, the Monte Carlo method used across science.",
+"next": "<b>That completes Step 1.</b> Next is Step 2, the Class 12 book, starting with Relations and functions again at a deeper level. Before moving on, reach 80% on every practice topic in all 14 lessons."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gdice" aria-label="Grid of the 36 outcomes of two dice with events shaded"></svg>
+<div class="ops"><button type="button" class="go" id="roll">Roll 1,000 times</button><button type="button" id="rclr">Clear rolls</button></div>
+<p class="mute" id="rInfo" style="font-size:14px"></p>
+</div>
+<div>
+<p style="margin:0;font-weight:800" class="chipA">Event A</p>
+<select id="evA" aria-label="Event A"></select>
+<p style="margin:12px 0 0;font-weight:800" class="chipB">Event B</p>
+<select id="evB" aria-label="Event B"></select>
+<div class="kv" id="pKv"></div>
+<p id="pNote"></p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>The birthday paradox</h3>
+<p>How many people do you need in a room before it's more likely than not that two share a birthday? Most people guess around 180. It's 23. Counting "nobody shares" and using P(A) = 1 − P(not A) makes it easy.</p>
+<div class="ctl"><label for="bdn">People in the room <output id="bdnO"></output></label><input type="range" id="bdn" min="2" max="80" value="23"></div>
+<p class="res" id="bdOut"></p>
+<p class="mute" id="bdHow"></p>
+</div>
+<div><svg id="gbd" aria-label="Probability of a shared birthday by group size"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Build the sample space of three coin tosses as a list, and compute P(at least two heads) by counting.</li>
+<li>Write <code>prob(event)</code> for two dice that returns an exact fraction, and test the addition rule on five pairs of events.</li>
+<li>Simulate drawing 2 cards from a shuffled deck 100,000 times and estimate P(both aces). Compare with 4C2/52C2.</li>
+<li>Stretch: estimate π with random darts in a language you haven't used yet, and see how the error shrinks as you throw more.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Pascal to Fermat, 1654</h2>
+<blockquote>"Impatience seizes me as well as you …"</blockquote>
+<p class="mute">The opening of Blaise Pascal's letter to Pierre de Fermat of 29 July 1654: <i>"L'impatience me prend aussi bien qu'à vous."</i></p>
+<p>The gambler Antoine Gombaud, the Chevalier de Méré, asked Pascal a question: if two players stop a game of chance before it ends, how should they split the stakes fairly? Pascal and Fermat solved this "problem of points" in a summer of letters, by counting all the ways the game could have finished. That exchange is usually counted as the start of probability theory.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/">Pascal at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/">Fermat at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kolmogorov/">Kolmogorov at MacTutor</a></p>
+</div>
+<div>
+<h3>From dice to axioms</h3>
+<p>Counting equally likely outcomes works for dice and cards, but not for questions like "will it rain tomorrow?" In 1933 Andrey Kolmogorov wrote <i>Grundbegriffe der Wahrscheinlichkeitsrechnung</i> (Foundations of the Theory of Probability) and put the whole subject on three simple rules, built on set theory:</p>
+<ol>
+<li>P(E) ≥ 0 for every event E.</li>
+<li>P(S) = 1 for the whole sample space.</li>
+<li>If E and F are mutually exclusive, P(E ∪ F) = P(E) + P(F).</li>
+</ol>
+<p>That's the axiomatic approach in your textbook. Every other rule, like P(not A) = 1 − P(A), is proved from these three. It's Lesson 1's sets, with a number attached to each one.</p>
+</div>

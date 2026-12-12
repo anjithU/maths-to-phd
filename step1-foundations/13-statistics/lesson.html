@@ -1,0 +1,56 @@
+<!-- @meta {
+"title": "Lesson 13: Statistics",
+"search": "An interactive maths lesson on statistics and measures of dispersion: range, mean deviation about the mean and median, variance and standard deviation, for raw data and frequency tables. Tap a number line to add or remove data points and watch the mean, median, deviations and standard deviation update live. Includes a consistency comparison of two batters with the coefficient of variation, endless practice, code in Python, JavaScript and C++, and Karl Pearson's naming of the standard deviation.",
+"kicker": "Step 1, Foundations · Lesson 13 of 14 · NCERT Class 11, Chapter 13",
+"intro": "Two classes can have the same average mark and be completely different: one with everyone near the middle, one split between top and bottom. This chapter measures that spread. Tap the line to add data and watch every measure change.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 9.25, 3/2 or √5. Round decimals to 2 places.",
+"exercises": "Exercises 13.1 and 13.2 and the Miscellaneous Exercise",
+"worldTitle": "Spread is risk, quality and fairness",
+"codeIntro": "Python computes every measure by hand and checks it against the statistics library. JavaScript updates the mean and SD live without storing the data, the way fitness trackers do. C++ rolls two dice 100,000 times and summarises the results.",
+"next": "<b>Next:</b> Lesson 14, Probability. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gst" aria-label="Dot plot of the data with mean and median"></svg>
+<div class="ops" id="stPre"></div>
+<p class="mute" style="font-size:14px">Tap the strip to add a value; tap a dot to remove it. Red bars show each value's distance from the mean.</p>
+</div>
+<div>
+<div class="res" id="stData" style="font-size:18px;font-weight:600"></div>
+<div class="kv" id="stKv"></div>
+<p class="mute" id="stNote"></p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Which batter is more consistent?</h3>
+<p>Comparing spreads of data with different averages needs the coefficient of variation, CV = SD ÷ mean × 100%. A smaller CV means more consistent. Edit the scores below (sample data).</p>
+<label for="bA">Batter A, last innings</label><input type="text" id="bA" value="45, 52, 38, 61, 49, 55, 47, 58">
+<label for="bB">Batter B, last innings</label><input type="text" id="bB" value="12, 98, 5, 110, 30, 75, 64, 8">
+<div class="kv" id="bvKv"></div>
+<p class="res" id="bvOut"></p>
+</div>
+<div><svg id="gbv" aria-label="Scores of the two batters with mean and one standard deviation band"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>mean</code>, <code>median</code>, <code>mean_deviation</code> and <code>sd</code> without any library, then test them against Python's statistics module.</li>
+<li>Extend them to frequency tables, and to grouped data using class mid-points.</li>
+<li>Show with code that adding 10 to every value leaves the SD unchanged, but multiplying every value by 3 triples it.</li>
+<li>Stretch: download a dataset you care about (rainfall by month, a team's scores) and report its mean, SD and any value more than 2 SDs from the mean.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Karl Pearson, 1894</h2>
+<blockquote>Karl Pearson coined the term "standard deviation" in a lecture in 1893, and in print in 1894.</blockquote>
+<p>Pearson introduced the term and the symbol σ in his 1894 paper <i>Contributions to the Mathematical Theory of Evolution</i>, where he used it to study measurements of crabs collected by his colleague Walter Weldon. Before that, Gauss and others had used the "mean error", which is closely related.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Pearson/">Pearson at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/">Gauss at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Graunt/">Graunt at MacTutor</a></p>
+</div>
+<div>
+<h3>Why square the deviations?</h3>
+<p>The deviations from the mean always add up to zero, so you can't just average them. Mean deviation fixes that with absolute values, which is simple but awkward to do algebra with. Squaring also makes them positive, and squares behave beautifully: variances of independent things add, and the normal curve is built from them. The square root at the end puts the units back.</p>
+<p>Statistics itself began with John Graunt's <i>Natural and Political Observations upon the Bills of Mortality</i> (1662), which counted London's births and deaths to look for patterns in plague years. It was the first time anyone treated a population as data.</p>
+</div>
