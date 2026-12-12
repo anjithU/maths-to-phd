@@ -1,0 +1,55 @@
+<!-- @meta {
+"title": "Step 2, Lesson 12: Linear programming",
+"search": "An interactive maths lesson on linear programming: formulating a problem with decision variables, an objective function and linear constraints, the feasible region, corner points, the corner point method, bounded and unbounded regions, and the graphical method for maximum and minimum. Change the profit per item and slide the iso-profit line across the feasible region to see why the best answer is always at a corner. Includes a diet problem with an unbounded region, endless practice, code in Python, JavaScript and C++, and Kantorovich and Dantzig's original work.",
+"kicker": "Step 2, Core tools · Lesson 12 of 13 · NCERT Class 12, Chapter 12",
+"intro": "A furniture maker has limited wood and labour. How many tables and chairs should they make for the most profit? Each limit is a straight line, the allowed plans form a polygon, and every plan with the same profit lies on one straight line. Slide that line as far as it will go and it leaves the polygon at a corner.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 7000 or 32. For a point type (10, 20).",
+"exercises": "Exercise 12.1 and the Miscellaneous Exercise",
+"worldTitle": "The cheapest healthy diet",
+"codeIntro": "Python solves the furniture and diet problems exactly by checking every corner. JavaScript implements the simplex method, which handles any number of variables. C++ shows that when only whole numbers make sense, the best plan can be different from the best corner.",
+"next": "<b>Next:</b> Lesson 13, Probability. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="glp" aria-label="Feasible region with an iso-profit line"></svg>
+</div>
+<div>
+<p style="margin:0 0 6px">Tables x, chairs y. Wood: <b>2x + y ≤ 40</b>. Labour: <b>x + 2y ≤ 50</b>. And x, y ≥ 0.</p>
+<label>Profit per table (₹) <input type="range" id="pt" min="0" max="600" step="25" value="300"> <output id="ptO"></output></label>
+<label>Profit per chair (₹) <input type="range" id="pc" min="0" max="600" step="25" value="200"> <output id="pcO"></output></label>
+<label>Slide the profit line Z <input type="range" id="pz" min="0" max="100" step="1" value="50"> <output id="pzO"></output></label>
+<div class="kv" id="lpKv"></div>
+<div id="lpTab"></div>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Minimise the cost</h3>
+<p>Food P costs ₹6 per kg and food Q ₹10 per kg. Each kg of P has 3 units of vitamin and 4 of mineral; each kg of Q has 6 of vitamin and 2 of mineral. Set the daily needs and find the cheapest mix. The region is unbounded, so a minimum exists but a maximum does not.</p>
+<label>Vitamin needed <input type="range" id="dv" min="6" max="36" step="3" value="18"> <output id="dvO"></output></label>
+<label>Mineral needed <input type="range" id="dm" min="4" max="32" step="2" value="12"> <output id="dmO"></output></label>
+<div class="kv" id="dKv12"></div>
+</div>
+<div><svg id="gdiet" aria-label="Unbounded feasible region for the diet problem"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>corners(constraints)</code> that intersects every pair of lines and keeps the feasible points. Solve every problem in Exercise 12.1 with it.</li>
+<li>Add a check for unbounded regions: if the best corner is a minimum, test whether the open half-plane Z &lt; m meets the region.</li>
+<li>Implement the simplex method and solve a problem with 4 products and 3 resources. Compare its answer with an LP library such as SciPy's <code>linprog</code>.</li>
+<li>Stretch: model your own week as an LP. Hours of study, sleep, work and exercise, with limits, and a score to maximise.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Kantorovich, 1939, and Dantzig, 1947</h2>
+<blockquote>Leonid Kantorovich's booklet <i>Mathematical Methods of Organizing and Planning Production</i> (Leningrad, 1939) began with a plywood trust that wanted to divide work among its machines to get the most output.</blockquote>
+<p>Kantorovich found the method of "resolving multipliers" (what we now call dual prices) but his work was little known outside the Soviet Union. In 1947 George Dantzig, planning for the US Air Force, invented the simplex method, and John von Neumann told him about duality in their first meeting. Kantorovich and Tjalling Koopmans shared the 1975 Nobel Prize in Economics for this theory.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kantorovich/">Kantorovich at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Dantzig_George/">Dantzig at MacTutor</a> · <a href="https://www.jstor.org/stable/2627082">Kantorovich's 1939 paper in English (Management Science, 1960)</a></p>
+</div>
+<div>
+<h3>A homework problem that wasn't</h3>
+<p>As a graduate student in 1939, Dantzig arrived late to a statistics lecture and copied two problems from the board, thinking they were homework. They were famous unsolved problems, and he solved them. That story is real; his later simplex method now runs airline crews, oil refineries and supply chains every day.</p>
+</div>

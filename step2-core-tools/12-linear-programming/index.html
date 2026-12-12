@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 2, Lesson 12: Linear programming</title>
+<meta name="claude:search" content="An interactive maths lesson on linear programming: formulating a problem with decision variables, an objective function and linear constraints, the feasible region, corner points, the corner point method, bounded and unbounded regions, and the graphical method for maximum and minimum. Change the profit per item and slide the iso-profit line across the feasible region to see why the best answer is always at a corner. Includes a diet problem with an unbounded region, endless practice, code in Python, JavaScript and C++, and Kantorovich and Dantzig's original work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 2, Core tools · Lesson 12 of 13 · NCERT Class 12, Chapter 12</p>
+<h1>Step 2, Lesson 12: Linear programming</h1>
+<p>A furniture maker has limited wood and labour. How many tables and chairs should they make for the most profit? Each limit is a straight line, the allowed plans form a polygon, and every plan with the same profit lies on one straight line. Slide that line as far as it will go and it leaves the polygon at a corner.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="glp" aria-label="Feasible region with an iso-profit line"></svg>
+</div>
+<div>
+<p style="margin:0 0 6px">Tables x, chairs y. Wood: <b>2x + y ≤ 40</b>. Labour: <b>x + 2y ≤ 50</b>. And x, y ≥ 0.</p>
+<label>Profit per table (₹) <input type="range" id="pt" min="0" max="600" step="25" value="300"> <output id="ptO"></output></label>
+<label>Profit per chair (₹) <input type="range" id="pc" min="0" max="600" step="25" value="200"> <output id="pcO"></output></label>
+<label>Slide the profit line Z <input type="range" id="pz" min="0" max="100" step="1" value="50"> <output id="pzO"></output></label>
+<div class="kv" id="lpKv"></div>
+<div id="lpTab"></div>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type numbers like 7000 or 32. For a point type (10, 20). Then do the exercises in your textbook: Exercise 12.1 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>The cheapest healthy diet</h2>
+<div class="two">
+<div>
+<h3>Minimise the cost</h3>
+<p>Food P costs ₹6 per kg and food Q ₹10 per kg. Each kg of P has 3 units of vitamin and 4 of mineral; each kg of Q has 6 of vitamin and 2 of mineral. Set the daily needs and find the cheapest mix. The region is unbounded, so a minimum exists but a maximum does not.</p>
+<label>Vitamin needed <input type="range" id="dv" min="6" max="36" step="3" value="18"> <output id="dvO"></output></label>
+<label>Mineral needed <input type="range" id="dm" min="4" max="32" step="2" value="12"> <output id="dmO"></output></label>
+<div class="kv" id="dKv12"></div>
+</div>
+<div><svg id="gdiet" aria-label="Unbounded feasible region for the diet problem"></svg></div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>Python solves the furniture and diet problems exactly by checking every corner. JavaScript implements the simplex method, which handles any number of variables. C++ shows that when only whole numbers make sense, the best plan can be different from the best corner.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Write <code>corners(constraints)</code> that intersects every pair of lines and keeps the feasible points. Solve every problem in Exercise 12.1 with it.</li>
+<li>Add a check for unbounded regions: if the best corner is a minimum, test whether the open half-plane Z &lt; m meets the region.</li>
+<li>Implement the simplex method and solve a problem with 4 products and 3 resources. Compare its answer with an LP library such as SciPy's <code>linprog</code>.</li>
+<li>Stretch: model your own week as an LP. Hours of study, sleep, work and exercise, with limits, and a score to maximise.</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Kantorovich, 1939, and Dantzig, 1947</h2>
+<blockquote>Leonid Kantorovich's booklet <i>Mathematical Methods of Organizing and Planning Production</i> (Leningrad, 1939) began with a plywood trust that wanted to divide work among its machines to get the most output.</blockquote>
+<p>Kantorovich found the method of "resolving multipliers" (what we now call dual prices) but his work was little known outside the Soviet Union. In 1947 George Dantzig, planning for the US Air Force, invented the simplex method, and John von Neumann told him about duality in their first meeting. Kantorovich and Tjalling Koopmans shared the 1975 Nobel Prize in Economics for this theory.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kantorovich/">Kantorovich at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Dantzig_George/">Dantzig at MacTutor</a> · <a href="https://www.jstor.org/stable/2627082">Kantorovich's 1939 paper in English (Management Science, 1960)</a></p>
+</div>
+<div>
+<h3>A homework problem that wasn't</h3>
+<p>As a graduate student in 1939, Dantzig arrived late to a statistics lecture and copied two problems from the board, thinking they were homework. They were famous unsolved problems, and he solved them. That story is real; his later simplex method now runs airline crews, oil refineries and supply chains every day.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>Next:</b> Lesson 13, Probability. Before moving on, reach 80% on every practice topic.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"cpp": "// Step 2, Lesson 12: integer answers. Corner points can be fractions, but you\n// can't make 3.5 tables. Check every whole-number plan near the optimum.\n#include <cstdio>\n\nint main() {\n    // Maximise 300x + 200y with 2x + y <= 40, x + 2y <= 50, x, y >= 0\n    int bx = 0, by = 0, best = -1, feasible = 0;\n    for (int x = 0; x <= 40; ++x)\n        for (int y = 0; y <= 50; ++y) {\n            if (2 * x + y > 40 || x + 2 * y > 50) continue;\n            ++feasible;\n            int z = 300 * x + 200 * y;\n            if (z > best) { best = z; bx = x; by = y; }\n        }\n    std::printf(\"Furniture: %d whole-number plans are feasible\\n\", feasible);\n    std::printf(\"Best: %d tables, %d chairs, profit %d\\n\", bx, by, best);\n\n    // A problem whose corner is not a whole number:\n    // maximise 5x + 4y with 6x + 4y <= 24, x + 2y <= 6\n    // Corner optimum is (3, 1.5) with Z = 21. What about integers?\n    best = -1;\n    for (int x = 0; x <= 6; ++x)\n        for (int y = 0; y <= 6; ++y)\n            if (6 * x + 4 * y <= 24 && x + 2 * y <= 6 && 5 * x + 4 * y > best) { best = 5 * x + 4 * y; bx = x; by = y; }\n    std::printf(\"Paint factory: LP corner (3, 1.5) gives 21, best whole plan (%d, %d) gives %d\\n\", bx, by, best);\n}\n", "js": "// Step 2, Lesson 12: the simplex method, which walks from corner to corner\n// uphill, for problems with more than two variables.\n// Maximise c·x subject to Ax <= b, x >= 0 (with b >= 0).\n\nfunction simplex(c, A, b) {\n  const m = A.length, n = c.length;\n  // tableau rows: [A | I | b], last row: [−c | 0 | 0]\n  const T = A.map((row, i) => [...row, ...Array.from({length: m}, (_, j) => +(i === j)), b[i]]);\n  T.push([...c.map(v => -v), ...Array(m).fill(0), 0]);\n  const basis = Array.from({length: m}, (_, i) => n + i);\n  for (let step = 1; step < 50; step++) {\n    const z = T[m];\n    let col = z.slice(0, -1).reduce((best, v, j) => (v < z[best] ? j : best), 0);\n    if (z[col] >= -1e-12) break; // no improving direction: optimal\n    let row = -1, ratio = Infinity;\n    for (let i = 0; i < m; i++) if (T[i][col] > 1e-12 && T[i].at(-1) / T[i][col] < ratio) { ratio = T[i].at(-1) / T[i][col]; row = i; }\n    if (row < 0) return {unbounded: true};\n    const p = T[row][col];\n    T[row] = T[row].map(v => v / p);\n    for (let i = 0; i <= m; i++) if (i !== row) { const f = T[i][col]; T[i] = T[i].map((v, j) => v - f * T[row][j]); }\n    basis[row] = col;\n    console.log(`  step ${step}: bring in x${col + 1}, objective now ${T[m].at(-1).toFixed(2)}`);\n  }\n  const x = Array(n).fill(0);\n  basis.forEach((v, i) => { if (v < n) x[v] = T[i].at(-1); });\n  return {x, z: T[m].at(-1)};\n}\n\n// A bakery makes bread, cakes and cookies (batches).\n// Flour: 2B + 3C + 1K <= 100 kg; oven hours: 1B + 2C + 1K <= 60; decorating: 0B + 2C + 1K <= 40\n// Profit per batch: ₹500, ₹900, ₹400\nconsole.log('Bakery: maximise 500B + 900C + 400K');\nconst r = simplex([500, 900, 400], [[2, 3, 1], [1, 2, 1], [0, 2, 1]], [100, 60, 40]);\nconsole.log(`  best: bread ${r.x[0].toFixed(2)}, cake ${r.x[1].toFixed(2)}, cookies ${r.x[2].toFixed(2)} batches, profit ₹${r.z.toFixed(2)}`);\n\nconsole.log('\\nThe furniture problem from the Python file, for comparison:');\nconst f = simplex([300, 200], [[2, 1], [1, 2]], [40, 50]);\nconsole.log(`  tables ${f.x[0]}, chairs ${f.x[1]}, profit ₹${f.z}`);\n", "py": "\"\"\"Step 2, Lesson 12: linear programming by the corner point method.\nConstraints are a·x + b·y <= c. The optimum of a linear objective over a\nbounded feasible region is always at a corner.\"\"\"\nfrom fractions import Fraction as F\nfrom itertools import combinations\n\n\ndef corners(cons):\n    pts = set()\n    for (a1, b1, c1), (a2, b2, c2) in combinations(cons, 2):\n        det = a1 * b2 - a2 * b1\n        if det == 0:\n            continue  # parallel lines never meet\n        x, y = F(c1 * b2 - c2 * b1, det), F(a1 * c2 - a2 * c1, det)\n        if all(a * x + b * y <= c for a, b, c in cons):\n            pts.add((x, y))\n    return sorted(pts)\n\n\ndef solve(cons, z, goal=max):\n    pts = corners(cons)\n    table = [(p, z[0] * p[0] + z[1] * p[1]) for p in pts]\n    return table, goal(table, key=lambda t: t[1])\n\n\ndef show(p): return f\"({p[0]}, {p[1]})\"\n\n\n# A furniture maker: tables (x) and chairs (y).\n# Wood: 2x + y <= 40 planks, labour: x + 2y <= 50 hours, x, y >= 0.\n# Profit ₹300 per table and ₹200 per chair.\ncons = [(2, 1, 40), (1, 2, 50), (-1, 0, 0), (0, -1, 0)]\ntable, best = solve(cons, (300, 200))\nprint(\"Furniture: maximise Z = 300x + 200y\")\nfor p, z in table:\n    print(f\"  corner {show(p):12} Z = {z}\")\nprint(f\"  best: make {best[0][0]} tables and {best[0][1]} chairs for ₹{best[1]}\")\n\n# A diet: minimise cost 6x + 10y for x kg of food P and y kg of food Q,\n# with vitamin 3x + 6y >= 18 and mineral 4x + 2y >= 12. (>= is written as <= by negating.)\ndiet = [(-3, -6, -18), (-4, -2, -12), (-1, 0, 0), (0, -1, 0), (1, 0, 100), (0, 1, 100)]\ntable, best = solve(diet, (6, 10), min)\nprint(\"\\nDiet: minimise Z = 6x + 10y\")\nfor p, z in table:\n    if max(p) < 100:\n        print(f\"  corner {show(p):12} Z = {z}\")\nprint(f\"  cheapest: {best[0][0]} kg of P and {best[0][1]} kg of Q for ₹{best[1]}\")\nprint(f\"  (the region is unbounded, so also check that the half-plane 6x + 10y < {best[1]} misses the region: it does)\")\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => { if (r < 0 || r > n) return 0; r = Math.min(r, n - r); let c = 1; for (let i = 1; i <= r; i++) c = c * (n - r + i) / i; return Math.round(c); };
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= Math.max(1e-3 * Math.max(1, Math.abs(a)), 0.0051);
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([...new Set([right, ...wrongs])].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+// constraints a x + b y <= c
+const LPC = [[2, 1, 40], [1, 2, 50], [-1, 0, 0], [0, -1, 0]];
+function cornersOf(C) {
+  const pts = [];
+  for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) {
+    const [a1, b1, c1] = C[i], [a2, b2, c2] = C[j], d = a1 * b2 - a2 * b1; if (!d) continue;
+    const x = (c1 * b2 - c2 * b1) / d, y = (a1 * c2 - a2 * c1) / d;
+    if (C.every(([a, b, c]) => a * x + b * y <= c + 1e-9) && !pts.some(p => Math.abs(p[0] - x) < 1e-9 && Math.abs(p[1] - y) < 1e-9)) pts.push([x + 0, y + 0]);
+  }
+  const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  return pts.sort((p, q) => Math.atan2(p[1] - cy, p[0] - cx) - Math.atan2(q[1] - cy, q[0] - cx));
+}
+function drawLP(v) {
+  const {pt: a, pc: b, pz} = v, P = cornersOf(LPC), g = graph($('glp'), [-2, 45], [-2, 45], 520);
+  g.grid(5).axes(false);
+  g.poly(P, 'var(--a)', 'var(--ink)', 0.25).line(0, 40, 22.5, -5, 'var(--mute)', 1.5).line(-2, 26, 45, 2.5, 'var(--mute)', 1.5);
+  g.text(3, 41, '2x + y = 40', 'var(--mute)', 'start', 13).text(30, 12, 'x + 2y = 50', 'var(--mute)', 'start', 13);
+  const vals = P.map(p => a * p[0] + b * p[1]), zmax = Math.max(...vals), Z = zmax * pz / 80;
+  if (a || b) { if (b) g.fn(x => (Z - a * x) / b, 'var(--hit)', 3); else g.line(Z / a, -2, Z / a, 45, 'var(--hit)', 3); }
+  P.forEach((p, i) => { const best = Math.abs(vals[i] - zmax) < 1e-9; g.dot(p[0], p[1], best ? 'var(--hit)' : 'var(--ink)', best ? 9 : 6).text(p[0] + 0.8, p[1] + 1.2, `(${r2(p[0])}, ${r2(p[1])})`, 'var(--ink)', 'start', 13); });
+  g.draw();
+  const inside = P.length && (a || b) && Z <= zmax + 1e-9;
+  kv('lpKv', [['Objective', `Maximise Z = ${a}x + ${b}y`], ['Profit line now', `${a}x + ${b}y = ${r2(Z)}`], ['Does it touch the region?', inside ? (Math.abs(Z - zmax) < 1e-6 ? 'Only at the best corner' : 'Yes, these plans all earn ₹' + r2(Z)) : 'No: no plan earns this much'], ['Maximum', `₹${r2(zmax)}`]]);
+  $('lpTab').innerHTML = `<table style="border-collapse:collapse;font-size:15px;margin-top:8px"><tr><th style="text-align:left;padding:4px 10px">Corner</th><th style="padding:4px 10px">Z</th></tr>${P.map((p, i) => `<tr style="${Math.abs(vals[i] - zmax) < 1e-9 ? 'font-weight:800;color:var(--hit)' : ''}"><td style="padding:4px 10px;border-top:1px solid var(--line)">(${r2(p[0])}, ${r2(p[1])})</td><td style="padding:4px 10px;border-top:1px solid var(--line);text-align:right">${r2(vals[i])}</td></tr>`).join('')}</table><p class="mute" style="font-size:14px">If two corners tie, every point on the edge between them is optimal too.</p>`;
+}
+function drawDiet(v) {
+  const {dv, dm} = v, C = [[-3, -6, -dv], [-4, -2, -dm], [-1, 0, 0], [0, -1, 0], [1, 0, 30], [0, 1, 30]], P = cornersOf(C), g = graph($('gdiet'), [-1, 16], [-1, 16], 480);
+  g.grid(2).axes(false).poly(P, 'var(--b)', 'none', 0.22).line(dv / 3, 0, 0, dv / 6, 'var(--mute)', 1.5).line(dm / 4, 0, 0, dm / 2, 'var(--mute)', 1.5);
+  const real = P.filter(p => p[0] < 29 && p[1] < 29), costs = real.map(p => 6 * p[0] + 10 * p[1]), m = Math.min(...costs), k = costs.indexOf(m);
+  g.fn(x => (m - 6 * x) / 10, 'var(--hit)', 3);
+  real.forEach((p, i) => g.dot(p[0], p[1], i === k ? 'var(--hit)' : 'var(--ink)', i === k ? 9 : 6).text(p[0] + 0.3, p[1] + 0.5, `(${r2(p[0])}, ${r2(p[1])})`, 'var(--ink)', 'start', 13));
+  g.text(15, 15, 'region continues', 'var(--mute)', 'end', 13).draw();
+  kv('dKv12', [['Constraints', `3x + 6y ≥ ${dv}, 4x + 2y ≥ ${dm}`], ['Corners and cost', real.map((p, i) => `(${r2(p[0])}, ${r2(p[1])}): ₹${r2(costs[i])}`).join(' · ')], ['Cheapest', `${r2(real[k][0])} kg of P and ${r2(real[k][1])} kg of Q for ₹${r2(m)}`], ['Check', `6x + 10y < ${r2(m)} lies entirely below the region, so this is the true minimum`]]);
+}
+const L = {
+  key: 'mtp-s2-l12',
+  langs: [['Python', 'py', 'python3 lp.py'], ['JavaScript', 'js', 'node lp.js'], ['C++', 'cpp', 'g++ -std=c++17 lp.cpp -o lp && ./lp']],
+  ideas: [
+    ['x, y', 'Decision variables', 'The quantities you choose, like how many tables and chairs. Usually x, y ≥ 0.'],
+    ['Z = ax + by', 'Objective function', 'The linear quantity to maximise (profit) or minimise (cost).'],
+    ['ax + by ≤ c', 'Constraints', 'Linear inequalities for each limited resource or requirement.'],
+    ['region', 'Feasible region', 'The set of points that satisfy every constraint: a convex polygon, possibly unbounded.'],
+    ['corner', 'Corner point theorem', 'If an optimum exists, it occurs at a corner of the feasible region.'],
+    ['evaluate', 'Corner point method', 'Find all corners, work out Z at each, and pick the largest or smallest.'],
+    ['Z < m?', 'Unbounded regions', 'If the region is unbounded, check that the open half-plane ax + by < m (or > M) has no point in the region.'],
+    ['tie', 'Multiple optima', 'If two adjacent corners give the same best value, every point on the edge between them is optimal.']
+  ],
+  topics: {
+    form: ['Formulating', () => pick([
+      () => mcq('A factory makes x chairs (2 hours each) and y tables (3 hours each) with 60 hours available. Which constraint is right?', '2x + 3y ≤ 60', ['2x + 3y ≥ 60', '3x + 2y ≤ 60', 'x + y ≤ 60'], 'Total hours used must not exceed 60.'),
+      () => mcq('A diet must give at least 20 units of protein. Food A has 4 units per kg and food B has 5. Which constraint is right?', '4x + 5y ≥ 20', ['4x + 5y ≤ 20', '5x + 4y ≥ 20', 'x + y ≥ 20'], '"At least" gives ≥.'),
+      () => mcq('Why are x ≥ 0 and y ≥ 0 usually included?', 'You cannot make a negative number of items', ['They make the region bounded', 'They are the objective', 'They are never needed'], 'These are the non-negativity constraints.'),
+      () => { const p = ri(2, 9) * 50, q = ri(2, 9) * 50, x = ri(1, 20), y = ri(1, 20); return {q: `Profit is ₹${p} per table (x) and ₹${q} per chair (y). Find Z for x = ${x}, y = ${y}.`, kind: 'num', ans: p * x + q * y, why: `Z = ${p}×${x} + ${q}×${y}.`}; }
+    ])()],
+    corner: ['Corner points', () => pick([
+      () => { const a = ri(1, 3), b = ri(1, 3), c = a * b * ri(2, 6); return {q: `Find the corner where the line ${a === 1 ? '' : a}x + ${b === 1 ? '' : b}y = ${c} meets the x-axis, as (x, y).`, kind: 'tuple', ans: [c / a, 0], why: `Put y = 0: x = ${c}/${a}.`}; },
+      () => { let x, y, a1, b1, a2, b2; do { x = ri(1, 8); y = ri(1, 8); [a1, b1, a2, b2] = [ri(1, 3), ri(1, 3), ri(1, 3), ri(1, 3)]; } while (a1 * b2 === a2 * b1); const t = (a, b) => `${a === 1 ? '' : a}x + ${b === 1 ? '' : b}y`; return {q: `Find the corner where ${t(a1, b1)} = ${a1 * x + b1 * y} meets ${t(a2, b2)} = ${a2 * x + b2 * y}, as (x, y).`, kind: 'tuple', ans: [x, y], why: 'Solve the two equations together.'}; },
+      () => mcq('Is (5, 5) in the region x + y ≤ 8, x, y ≥ 0?', 'No', ['Yes', 'No'], '5 + 5 = 10 > 8.'),
+      () => { const c = ri(4, 12); return {q: `How many corners has the region x + y ≤ ${c}, x ≥ 0, y ≥ 0?`, kind: 'num', ans: 3, why: `(0, 0), (${c}, 0) and (0, ${c}): a triangle.`}; }
+    ])()],
+    solve: ['Corner point method', () => pick([
+      () => { const a = ri(1, 6), b = ri(1, 6), c = ri(4, 12), w = Math.random() < 0.5; return {q: `${w ? 'Maximise' : 'Minimise'} Z = ${a}x + ${b}y subject to x + y ≤ ${c}, x, y ≥ 0. Find the ${w ? 'maximum' : 'minimum'} value of Z.`, kind: 'num', ans: w ? Math.max(a, b) * c : 0, why: w ? `Corners (0, 0), (${c}, 0), (0, ${c}) give 0, ${a * c}, ${b * c}.` : 'The corner (0, 0) gives Z = 0.'}; },
+      () => ({q: 'Maximise Z = 300x + 200y subject to 2x + y ≤ 40, x + 2y ≤ 50, x, y ≥ 0. Find the maximum.', kind: 'num', ans: 7000, why: 'Corners (0, 0), (20, 0), (10, 20), (0, 25) give 0, 6000, 7000, 5000.'}),
+      () => { const p = ri(1, 5), q = ri(1, 5); const C = [[0, 0], [20, 0], [10, 20], [0, 25]], v = C.map(([x, y]) => p * x + q * y), m = Math.max(...v); return {q: `On the region with corners (0, 0), (20, 0), (10, 20), (0, 25), find the maximum of Z = ${p}x + ${q}y.`, kind: 'num', ans: m, why: `Values: ${v.join(', ')}.`}; },
+      () => ({q: 'Minimise Z = 6x + 10y subject to 3x + 6y ≥ 18, 4x + 2y ≥ 12, x, y ≥ 0. Find the minimum.', kind: 'num', ans: 32, why: 'Corners (6, 0), (2, 2), (0, 6) give 36, 32, 60; and 6x + 10y < 32 misses the region.'})
+    ])()],
+    special: ['Unbounded and multiple optima', () => pick([
+      () => mcq('Maximise Z = x + y subject to x + y ≥ 4, x, y ≥ 0.', 'No maximum: Z can be as large as you like', ['4', '0', '8'], 'The region is unbounded upward, and x + y grows without limit there.'),
+      () => mcq('Maximise Z = x + 2y. Two corners, (2, 4) and (6, 2), both give Z = 10, the largest value. The optimal solutions are', 'Every point on the edge joining them', ['Only (2, 4)', 'Only (6, 2)', 'None'], 'The objective line is parallel to that edge.'),
+      () => mcq('The constraints x + y ≤ 2 and x + y ≥ 5 (with x, y ≥ 0) give', 'No feasible region', ['A bounded region', 'An unbounded region', 'A single point'], 'No point can satisfy both.'),
+      () => mcq('For a minimum on an unbounded region with best corner value m, what must you check?', 'The half-plane Z < m has no point in the region', ['Z > m has no point in the region', 'The region is a triangle', 'Nothing'], 'Otherwise a far-away point could be cheaper.')
+    ])()]
+  },
+  world: [
+    ['Airlines', 'Airlines use linear programming to assign crews and planes to thousands of flights at the least cost while meeting rest rules.'],
+    ['Food and farming', 'Animal feed is mixed by LP to meet nutrition requirements at the lowest price, re-solved whenever grain prices change.'],
+    ['Logistics', 'Delivery companies choose which warehouse supplies which shop, the classic transportation problem, by LP.'],
+    ['Energy', 'Power grid operators decide every few minutes how much each power station should generate to meet demand at least cost.']
+  ],
+  init() {
+    const g = sliders(['pt', 'pc', 'pz'], drawLP); drawLP(g());
+    const d = sliders(['dv', 'dm'], drawDiet); drawDiet(d());
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>
