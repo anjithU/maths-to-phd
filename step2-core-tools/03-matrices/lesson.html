@@ -1,0 +1,59 @@
+<!-- @meta {
+"title": "Step 2, Lesson 3: Matrices",
+"search": "An interactive maths lesson on matrices: order, types, equality, addition, scalar multiplication, matrix multiplication, transpose, and symmetric and skew-symmetric matrices. Edit a 2 by 2 matrix and watch it transform a shape on a grid, with presets for rotation, reflection, shear and scaling, and compose two transformations to see that order matters. Includes a train-network route counter using matrix powers, endless practice, code in Python, JavaScript and C++, and Cayley's 1858 memoir.",
+"kicker": "Step 2, Core tools · Lesson 3 of 13 · NCERT Class 12, Chapter 3",
+"intro": "A matrix is a rectangle of numbers, but a 2 × 2 matrix is also a machine that moves every point of the plane. Its two columns say where the arrows i and j land. Edit the numbers, or pick a preset, and watch the shape move.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 14, or a matrix as its entries row by row, like (1, 2, 3, 4) for [[1, 2], [3, 4]].",
+"exercises": "Exercises 3.1 to 3.3 and the Miscellaneous Exercise",
+"worldTitle": "Matrices count routes",
+"codeIntro": "Python writes every matrix operation by hand and checks the textbook's properties. JavaScript counts train routes with matrix powers. C++ composes transformations of the plane and shows that the order matters.",
+"next": "<b>Next:</b> Lesson 4, Determinants. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gm3" aria-label="Grid transformed by the matrix, with a shape and the basis arrows"></svg>
+<div class="ops" id="mPre"></div>
+</div>
+<div>
+<div style="display:grid;grid-template-columns:auto 1fr 1fr auto;gap:6px;align-items:center;max-width:300px;font-size:44px;font-weight:300">
+<span>[</span><input type="text" id="m00" aria-label="Row 1 column 1"><input type="text" id="m01" aria-label="Row 1 column 2"><span>]</span>
+<span>[</span><input type="text" id="m10" aria-label="Row 2 column 1"><input type="text" id="m11" aria-label="Row 2 column 2"><span>]</span>
+</div>
+<div class="kv" id="mKv"></div>
+<p class="mute" style="font-size:14px">The first column is where <span class="chipB">i = (1, 0)</span> lands, the second is where <span class="chipA">j = (0, 1)</span> lands. Every other point follows. The faint shape is the original.</p>
+<h3 style="margin-top:18px">Compose two</h3>
+<p style="margin:0 0 6px">Apply your matrix M after a rotation of 90°, R. Is M R the same as R M?</p>
+<div class="kv" id="cKv3"></div>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Train routes</h3>
+<p>Write 1 in row i, column j when there's a direct train between cities i and j. Squaring the matrix counts the routes with exactly two legs, because (A²)ᵢⱼ adds up "i to k, then k to j" over every middle city k. Tap a line to switch it on or off.</p>
+<div class="ops" id="pw"></div>
+<div id="adj" class="scroll"></div>
+</div>
+<div><svg id="gnet" aria-label="Network of four cities"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>mul(A, B)</code> for any compatible sizes, raising an error otherwise. Test that (AB)C = A(BC) on random 3 × 3 matrices.</li>
+<li>Find two 2 × 2 matrices A and B, neither zero, with AB = 0. (They exist, unlike for numbers.)</li>
+<li>Split any square matrix into symmetric and skew-symmetric parts, and check that they add back up.</li>
+<li>Stretch: store an image as a matrix of brightness values and flip, rotate and blur it with matrix operations.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Arthur Cayley, 1858</h2>
+<blockquote>Cayley's <i>A Memoir on the Theory of Matrices</i> was the first to treat a matrix as a single object you can add and multiply.</blockquote>
+<p>Cayley defined addition, multiplication by a number, and the product of two matrices, and pointed out that the product depends on the order. He also showed that a square matrix satisfies its own characteristic equation, a result now called the Cayley–Hamilton theorem. The word "matrix" (Latin for womb, the place something grows from) had been chosen by his friend James Joseph Sylvester in 1850.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cayley/">Cayley at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Sylvester/">Sylvester at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Nine_chapters/">The Nine Chapters at MacTutor</a></p>
+</div>
+<div>
+<h3>Two thousand years earlier</h3>
+<p>The Chinese classic <i>The Nine Chapters on the Mathematical Art</i> (compiled by about 100 CE) solved systems of linear equations by arranging the coefficients in a rectangle of counting rods and combining columns, the method now called Gaussian elimination. The arrays were there long before anyone multiplied them.</p>
+<p>Cayley's step was to stop thinking of the rectangle as a table and start treating it as one thing, like a number with its own algebra. That shift is why you can write a whole system of equations as AX = B, and solve it in Lesson 4.</p>
+</div>
