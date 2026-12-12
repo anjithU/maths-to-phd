@@ -1,0 +1,55 @@
+<!-- @meta {
+"title": "Step 2, Lesson 10: Vector algebra",
+"search": "An interactive maths lesson on vectors: magnitude and direction, types of vectors, addition by the triangle and parallelogram laws, multiplication by a scalar, components in i, j, k, direction cosines, the section formula, the scalar (dot) product, projection, and the vector (cross) product with the area of a parallelogram. Drag two arrows and see their sum, difference, dot product, projection and cross product update live. Includes a plane flying in a crosswind, endless practice, code in Python, JavaScript and C++, and Hamilton and Grassmann's original work.",
+"kicker": "Step 2, Core tools · Lesson 10 of 13 · NCERT Class 12, Chapter 10",
+"intro": "A vector is an arrow: a length and a direction. You can add arrows tip to tail, stretch them, and multiply them in two different ways. The dot product measures how much two arrows point the same way; the cross product measures the area they span. Drag the tips.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 7, √14 or 3.74. For a vector type its components, like (2, −1, 3) for 2i − j + 3k.",
+"exercises": "Exercises 10.1 to 10.4 and the Miscellaneous Exercise",
+"worldTitle": "Flying in a crosswind",
+"codeIntro": "Python builds a vector class with dot and cross products, projections, the section formula and a collinearity test. JavaScript finds the heading a pilot needs in a crosswind and the work done pulling a suitcase. C++ lights a 3D triangle the way a game engine does.",
+"next": "<b>Next:</b> Lesson 11, Three dimensional geometry. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gv10" aria-label="Two draggable vectors from the origin"></svg>
+<div class="ops" id="vOp"></div>
+</div>
+<div>
+<div class="kv" id="vKv"></div>
+<p class="mute" style="font-size:14px">Drag the tips of <span class="chipB">a</span> and <span class="chipA">b</span>. In the plane the cross product a × b points straight out of the screen (along k), and its length is the area of the parallelogram. Its sign says whether b is anticlockwise from a.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Ground velocity = air velocity + wind</h3>
+<p>A plane moves through the air, and the air itself moves. Its path over the ground is the sum of the two vectors. Choose a heading so that the sum points where you want to go.</p>
+<label>Heading (bearing °) <input type="range" id="ph10" min="0" max="359" step="1" value="0"> <output id="ph10O"></output></label>
+<label>Airspeed (km/h) <input type="range" id="pv10" min="100" max="900" step="10" value="450"> <output id="pv10O"></output></label>
+<label>Wind speed (km/h) <input type="range" id="wv10" min="0" max="200" step="5" value="60"> <output id="wv10O"></output></label>
+<label>Wind blowing towards (bearing °) <input type="range" id="wd10" min="0" max="359" step="1" value="90"> <output id="wd10O"></output></label>
+<div class="kv" id="pKv10"></div>
+<div class="ops" id="pFix"></div>
+</div>
+<div><svg id="gp10" aria-label="Heading, wind and ground velocity vectors"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write a <code>Vec</code> class with +, −, scalar ×, dot, cross and length. Check (a × b) · a = 0 and |a × b|² + (a · b)² = |a|²|b|² for random vectors.</li>
+<li>Find the area of any triangle in space from its three corners with the cross product.</li>
+<li>Write a function that tells whether a point P is inside triangle ABC using the signs of three cross products. Games use this to check clicks.</li>
+<li>Stretch: find the volume of the box spanned by three vectors with the scalar triple product a · (b × c).</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Hamilton and Grassmann, 1843–44</h2>
+<blockquote>On 16 October 1843, walking by the Royal Canal in Dublin, William Rowan Hamilton carved i² = j² = k² = ijk = −1 into Brougham Bridge. His quaternions are where the letters i, j, k and the words "vector" and "scalar" come from.</blockquote>
+<p>In 1844 Hermann Grassmann independently published <i>Die lineale Ausdehnungslehre</i> (The theory of linear extension), a theory of vectors in any number of dimensions that was decades ahead of its time and almost nobody read. In the 1880s Josiah Willard Gibbs and Oliver Heaviside split Hamilton's quaternion product into the dot and cross products we use today, to write Maxwell's equations of electromagnetism more simply.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Hamilton/">Hamilton at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Grassmann/">Grassmann at MacTutor</a> · <a href="https://archive.org/details/vectoranalysiste00gibbrich">Gibbs and Wilson, Vector Analysis (1901), at the Internet Archive</a></p>
+</div>
+<div>
+<h3>Arrows before algebra</h3>
+<p>Simon Stevin used the parallelogram of forces around 1586, and Newton stated it as a corollary to his laws of motion in the <i>Principia</i> (1687). For two centuries people added forces with arrows on paper before anyone wrote vectors as i, j, k components.</p>
+</div>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 2, Lesson 10: Vector algebra</title>
+<meta name="claude:search" content="An interactive maths lesson on vectors: magnitude and direction, types of vectors, addition by the triangle and parallelogram laws, multiplication by a scalar, components in i, j, k, direction cosines, the section formula, the scalar (dot) product, projection, and the vector (cross) product with the area of a parallelogram. Drag two arrows and see their sum, difference, dot product, projection and cross product update live. Includes a plane flying in a crosswind, endless practice, code in Python, JavaScript and C++, and Hamilton and Grassmann's original work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 2, Core tools · Lesson 10 of 13 · NCERT Class 12, Chapter 10</p>
+<h1>Step 2, Lesson 10: Vector algebra</h1>
+<p>A vector is an arrow: a length and a direction. You can add arrows tip to tail, stretch them, and multiply them in two different ways. The dot product measures how much two arrows point the same way; the cross product measures the area they span. Drag the tips.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="gv10" aria-label="Two draggable vectors from the origin"></svg>
+<div class="ops" id="vOp"></div>
+</div>
+<div>
+<div class="kv" id="vKv"></div>
+<p class="mute" style="font-size:14px">Drag the tips of <span class="chipB">a</span> and <span class="chipA">b</span>. In the plane the cross product a × b points straight out of the screen (along k), and its length is the area of the parallelogram. Its sign says whether b is anticlockwise from a.</p>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type numbers like 7, √14 or 3.74. For a vector type its components, like (2, −1, 3) for 2i − j + 3k. Then do the exercises in your textbook: Exercises 10.1 to 10.4 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>Flying in a crosswind</h2>
+<div class="two">
+<div>
+<h3>Ground velocity = air velocity + wind</h3>
+<p>A plane moves through the air, and the air itself moves. Its path over the ground is the sum of the two vectors. Choose a heading so that the sum points where you want to go.</p>
+<label>Heading (bearing °) <input type="range" id="ph10" min="0" max="359" step="1" value="0"> <output id="ph10O"></output></label>
+<label>Airspeed (km/h) <input type="range" id="pv10" min="100" max="900" step="10" value="450"> <output id="pv10O"></output></label>
+<label>Wind speed (km/h) <input type="range" id="wv10" min="0" max="200" step="5" value="60"> <output id="wv10O"></output></label>
+<label>Wind blowing towards (bearing °) <input type="range" id="wd10" min="0" max="359" step="1" value="90"> <output id="wd10O"></output></label>
+<div class="kv" id="pKv10"></div>
+<div class="ops" id="pFix"></div>
+</div>
+<div><svg id="gp10" aria-label="Heading, wind and ground velocity vectors"></svg></div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>Python builds a vector class with dot and cross products, projections, the section formula and a collinearity test. JavaScript finds the heading a pilot needs in a crosswind and the work done pulling a suitcase. C++ lights a 3D triangle the way a game engine does.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Write a <code>Vec</code> class with +, −, scalar ×, dot, cross and length. Check (a × b) · a = 0 and |a × b|² + (a · b)² = |a|²|b|² for random vectors.</li>
+<li>Find the area of any triangle in space from its three corners with the cross product.</li>
+<li>Write a function that tells whether a point P is inside triangle ABC using the signs of three cross products. Games use this to check clicks.</li>
+<li>Stretch: find the volume of the box spanned by three vectors with the scalar triple product a · (b × c).</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Hamilton and Grassmann, 1843–44</h2>
+<blockquote>On 16 October 1843, walking by the Royal Canal in Dublin, William Rowan Hamilton carved i² = j² = k² = ijk = −1 into Brougham Bridge. His quaternions are where the letters i, j, k and the words "vector" and "scalar" come from.</blockquote>
+<p>In 1844 Hermann Grassmann independently published <i>Die lineale Ausdehnungslehre</i> (The theory of linear extension), a theory of vectors in any number of dimensions that was decades ahead of its time and almost nobody read. In the 1880s Josiah Willard Gibbs and Oliver Heaviside split Hamilton's quaternion product into the dot and cross products we use today, to write Maxwell's equations of electromagnetism more simply.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Hamilton/">Hamilton at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Grassmann/">Grassmann at MacTutor</a> · <a href="https://archive.org/details/vectoranalysiste00gibbrich">Gibbs and Wilson, Vector Analysis (1901), at the Internet Archive</a></p>
+</div>
+<div>
+<h3>Arrows before algebra</h3>
+<p>Simon Stevin used the parallelogram of forces around 1586, and Newton stated it as a corollary to his laws of motion in the <i>Principia</i> (1687). For two centuries people added forces with arrows on paper before anyone wrote vectors as i, j, k components.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>Next:</b> Lesson 11, Three dimensional geometry. Before moving on, reach 80% on every practice topic.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"cpp": "// Step 2, Lesson 10: how a 3D game lights a triangle.\n// The cross product gives the surface's normal; the dot product with the\n// direction to the light gives its brightness (Lambert's cosine law).\n#include <cmath>\n#include <cstdio>\n\nstruct V { double x, y, z; };\nV operator-(V a, V b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }\ndouble dot(V a, V b) { return a.x * b.x + a.y * b.y + a.z * b.z; }\nV cross(V a, V b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }\ndouble len(V a) { return std::sqrt(dot(a, a)); }\nV unit(V a) { double l = len(a); return {a.x / l, a.y / l, a.z / l}; }\n\nint main() {\n    V A{0, 0, 0}, B{4, 0, 0}, C{0, 3, 2};\n    V n = cross(B - A, C - A);\n    std::printf(\"Normal AB × AC = (%g, %g, %g)\\n\", n.x, n.y, n.z);\n    std::printf(\"Triangle area = |AB × AC| / 2 = %.4f\\n\", len(n) / 2);\n    V nu = unit(n);\n    const char* shades = \" .:-=+*#%@\";\n    for (double sun = 0; sun <= 180; sun += 30) {\n        double r = sun * std::acos(-1.0) / 180;\n        V light = unit({0, std::cos(r), std::sin(r)});\n        double b = std::fmax(0.0, dot(nu, light));\n        std::printf(\"sun at %3.0f°: brightness %.3f  %c%c%c%c\\n\", sun, b, shades[(int)(b * 9)], shades[(int)(b * 9)], shades[(int)(b * 9)], shades[(int)(b * 9)]);\n    }\n}\n", "js": "// Step 2, Lesson 10: flying in a crosswind. Ground velocity = air velocity + wind.\n// Pilots solve this with vectors to choose a heading.\n\nconst deg = Math.PI / 180;\nconst fromBearing = (speed, bearing) => [speed * Math.sin(bearing * deg), speed * Math.cos(bearing * deg)]; // [east, north]\nconst add = (a, b) => [a[0] + b[0], a[1] + b[1]];\nconst len = v => Math.hypot(...v);\nconst bearingOf = v => (Math.atan2(v[0], v[1]) / deg + 360) % 360;\n\nconst airspeed = 450, wind = fromBearing(60, 90); // 60 km/h wind blowing towards the east\nconsole.log('Point the nose due north (bearing 0°):');\nconst g = add(fromBearing(airspeed, 0), wind);\nconsole.log(`  ground speed ${len(g).toFixed(1)} km/h on bearing ${bearingOf(g).toFixed(2)}°, drifting east`);\n\n// To actually travel due north the east components must cancel: 450 sin θ + 60 = 0\nconst theta = Math.asin(-60 / airspeed) / deg;\nconst g2 = add(fromBearing(airspeed, theta), wind);\nconsole.log(`Head ${(-theta).toFixed(2)}° west of north (bearing ${(360 + theta).toFixed(2)}°):`);\nconsole.log(`  ground velocity (${g2.map(v => v.toFixed(2)).join(', ')}), so due north at ${len(g2).toFixed(1)} km/h`);\nconsole.log(`Delhi to Chandigarh (about 240 km due north) takes ${(240 / len(g2) * 60).toFixed(1)} minutes`);\n\n// Work done = F · d: pulling a suitcase 50 m with 40 N at 30° to the ground\nconst F = [40 * Math.cos(30 * deg), 40 * Math.sin(30 * deg)], d = [50, 0];\nconsole.log(`Work pulling the suitcase: F·d = ${(F[0] * d[0] + F[1] * d[1]).toFixed(1)} J`);\n", "py": "\"\"\"Step 2, Lesson 10: a small vector class written from scratch.\"\"\"\nimport math\n\n\nclass Vec:\n    def __init__(self, x, y, z=0.0):\n        self.x, self.y, self.z = x, y, z\n\n    def __add__(self, o): return Vec(self.x + o.x, self.y + o.y, self.z + o.z)\n    def __sub__(self, o): return Vec(self.x - o.x, self.y - o.y, self.z - o.z)\n    def __mul__(self, k): return Vec(k * self.x, k * self.y, k * self.z)\n    __rmul__ = __mul__\n\n    def dot(self, o): return self.x * o.x + self.y * o.y + self.z * o.z\n\n    def cross(self, o):\n        return Vec(self.y * o.z - self.z * o.y, self.z * o.x - self.x * o.z, self.x * o.y - self.y * o.x)\n\n    def norm(self): return math.sqrt(self.dot(self))\n    def unit(self): return self * (1 / self.norm())\n\n    def __repr__(self):\n        out = \"\"\n        for v, e in ((self.x, \"i\"), (self.y, \"j\"), (self.z, \"k\")):\n            if abs(v) < 1e-12:\n                continue\n            coef = \"\" if abs(abs(v) - 1) < 1e-12 else f\"{abs(v):g}\"\n            sign = (\"−\" if v < 0 else \"\") if not out else (\" − \" if v < 0 else \" + \")\n            out += sign + coef + e\n        return out or \"0\"\n\n\na, b = Vec(1, 2, 3), Vec(3, -1, 2)\nprint(\"a =\", a, \" b =\", b)\nprint(\"a + b =\", a + b, \"   2a − b =\", 2 * a - b)\nprint(\"|a| =\", round(a.norm(), 4), \"  unit vector â =\", a.unit())\nprint(\"direction cosines of a:\", [round(c / a.norm(), 4) for c in (a.x, a.y, a.z)])\nprint(\"a · b =\", a.dot(b))\nang = math.degrees(math.acos(a.dot(b) / (a.norm() * b.norm())))\nprint(f\"angle between a and b = {ang:.2f}°\")\nprint(\"projection of a on b =\", round(a.dot(b) / b.norm(), 4))\nc = a.cross(b)\nprint(\"a × b =\", c, \"  (check ⊥: c·a =\", c.dot(a), \", c·b =\", c.dot(b), \")\")\nprint(\"area of parallelogram on a, b =\", round(c.norm(), 4), \"  triangle =\", round(c.norm() / 2, 4))\nprint(\"b × a =\", b.cross(a), \" (opposite direction)\")\n\n# Section formula: the point dividing PQ in the ratio m : n\nP, Q, m, n = Vec(2, 3, -1), Vec(8, -3, 5), 1, 2\nR = (P * n + Q * m) * (1 / (m + n))\nprint(f\"Point dividing PQ internally in {m}:{n} has position vector {R}\")\nprint(\"Midpoint:\", (P + Q) * 0.5)\n\n# Collinearity: A, B, C are in a line when AB × AC = 0\nA, B, C = Vec(1, 1, 1), Vec(2, 3, 4), Vec(4, 7, 10)\nprint(\"A, B, C collinear?\", (B - A).cross(C - A).norm() == 0)\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => { if (r < 0 || r > n) return 0; r = Math.min(r, n - r); let c = 1; for (let i = 1; i <= r; i++) c = c * (n - r + i) / i; return Math.round(c); };
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= Math.max(1e-3 * Math.max(1, Math.abs(a)), 0.0051);
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([...new Set([right, ...wrongs])].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+let VA = [3, 1], VB = [1, 3], vop = 0, G10, vdrag = 0;
+const VOPS = ['a + b', 'a − b', 'Projection of a on b', 'Cross product area', '2a and −b'];
+function drawV() {
+  const g = G10 = graph($('gv10'), [-6, 6], [-5, 5], 500), [ax, ay] = VA, [bx, by] = VB;
+  g.grid().axes(true, 2);
+  if (vop === 0) g.poly([[0, 0], [ax, ay], [ax + bx, ay + by], [bx, by]], 'var(--line)', 'none', 0.5).line(ax, ay, ax + bx, ay + by, 'var(--a)', 2).line(bx, by, ax + bx, ay + by, 'var(--b)', 2).line(0, 0, ax + bx, ay + by, 'var(--hit)', 4.5).dot(ax + bx, ay + by, 'var(--hit)', 6);
+  if (vop === 1) g.line(bx, by, ax, ay, 'var(--hit)', 4.5).dot(ax, ay, 'var(--hit)', 6).line(0, 0, ax - bx, ay - by, 'var(--hit)', 2);
+  const dot = ax * bx + ay * by, lb = Math.hypot(bx, by), la = Math.hypot(ax, ay);
+  if (vop === 2 && lb) { const k = dot / (lb * lb); g.line(0, 0, k * bx, k * by, 'var(--hit)', 6).line(ax, ay, k * bx, k * by, 'var(--mute)', 1.5); }
+  if (vop === 3) g.poly([[0, 0], [ax, ay], [ax + bx, ay + by], [bx, by]], ax * by - ay * bx >= 0 ? 'var(--hit)' : 'var(--b)', 'var(--ink)', 0.35);
+  if (vop === 4) g.line(0, 0, 2 * ax, 2 * ay, 'var(--b)', 2).line(0, 0, -bx, -by, 'var(--a)', 2).dot(2 * ax, 2 * ay, 'var(--b)', 4).dot(-bx, -by, 'var(--a)', 4);
+  g.line(0, 0, ax, ay, 'var(--b)', 4).line(0, 0, bx, by, 'var(--a)', 4).dot(ax, ay, 'var(--b)', 9).dot(bx, by, 'var(--a)', 9).text(ax + 0.25, ay + 0.3, 'a', 'var(--b)', 'start', 18).text(bx + 0.25, by + 0.3, 'b', 'var(--a)', 'start', 18).draw();
+  const ang = la && lb ? Math.acos(Math.max(-1, Math.min(1, dot / (la * lb)))) / deg : NaN, cr = ax * by - ay * bx, vs = (x, y) => poly([[x, 'i'], [y, 'j']]);
+  kv('vKv', [['a', vs(ax, ay)], ['b', vs(bx, by)], ['|a|, |b|', `${r2(la)}, ${r2(lb)}`], ['a + b', vs(ax + bx, ay + by)], ['a − b', vs(ax - bx, ay - by)], ['a · b = |a||b| cos θ', String(dot)], ['Angle θ', isNaN(ang) ? '—' : `${r2(ang)}°${Math.abs(ang - 90) < 1e-9 ? ' (perpendicular)' : ''}`], ['Projection of a on b = a·b / |b|', lb ? String(r2(dot / lb)) : '—'], ['a × b', `${cr === 0 ? '0 (parallel)' : poly([[cr, 'k']])}, area ${Math.abs(cr)}`]].map(([k, v]) => [k, mm(v)]));
+}
+function drawPlane(v) {
+  const {ph10: h, pv10: s, wv10: w, wd10: wd} = v, A = [s * Math.sin(h * deg), s * Math.cos(h * deg)], W = [w * Math.sin(wd * deg), w * Math.cos(wd * deg)], G = [A[0] + W[0], A[1] + W[1]];
+  const R = Math.max(s + w, 300) * 1.05, g = graph($('gp10'), [-R, R], [-R, R], 520);
+  g.grid(R / 4).axes(false).text(0, R * 0.93, 'N', 'var(--mute)', 'middle', 16);
+  g.line(0, 0, A[0], A[1], 'var(--b)', 4).dot(A[0], A[1], 'var(--b)', 6).line(A[0], A[1], G[0], G[1], 'var(--a)', 4).dot(G[0], G[1], 'var(--a)', 6).line(0, 0, G[0], G[1], 'var(--hit)', 5).dot(G[0], G[1], 'var(--hit)', 8).draw();
+  const gs = Math.hypot(...G), gb = (Math.atan2(G[0], G[1]) / deg + 360) % 360;
+  kv('pKv10', [['Air velocity', `${r2(A[0])}i + ${r2(A[1])}j`], ['Wind', `${r2(W[0])}i + ${r2(W[1])}j`], ['Ground velocity', `${r2(G[0])}i + ${r2(G[1])}j`], ['Ground speed and track', `${r2(gs)} km/h on bearing ${r2(gb)}°`], ['Drift from heading', `${r2(((gb - h + 540) % 360) - 180)}°`]].map(([k, v]) => [k, mm(v.replace(/\+ -/g, '− '))]));
+}
+const v3 = () => [ri(-4, 5), ri(-4, 5), ri(-4, 5)];
+const fv = v => mm(poly([[v[0], 'i'], [v[1], 'j'], [v[2], 'k']]));
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const L = {
+  key: 'mtp-s2-l10',
+  langs: [['Python', 'py', 'python3 vectors.py'], ['JavaScript', 'js', 'node vectors.js'], ['C++', 'cpp', 'g++ -std=c++17 vectors.cpp -o vectors && ./vectors']],
+  ideas: [
+    ['AB→', 'Vector', 'A quantity with magnitude and direction, drawn as an arrow. Position vector OP→ goes from the origin to P.'],
+    ['0, unit, −a', 'Types', 'Zero vector, unit vector (length 1), equal vectors (same length and direction), negative, collinear, coinitial.'],
+    ['tip to tail', 'Addition', 'Triangle law: put b\'s tail on a\'s tip; a + b runs from start to end. The parallelogram law says the same.'],
+    ['xi + yj + zk', 'Components', 'Every vector is xi + yj + zk, with |r| = √(x² + y² + z²).'],
+    ['l, m, n', 'Direction cosines', 'l = x/|r|, m = y/|r|, n = z/|r|, the cosines of the angles with the axes. l² + m² + n² = 1.'],
+    ['(mb + na)/(m + n)', 'Section formula', 'The point dividing AB in the ratio m : n internally has position vector (mb + na)/(m + n).'],
+    ['a·b', 'Dot product', 'a·b = |a||b| cos θ = a₁b₁ + a₂b₂ + a₃b₃. Zero exactly when a ⊥ b.'],
+    ['a·b/|b|', 'Projection', 'The length of a\'s shadow on b is a·b / |b|.'],
+    ['a × b', 'Cross product', 'A vector perpendicular to both, of length |a||b| sin θ: the area of the parallelogram. b × a = −(a × b).']
+  ],
+  topics: {
+    mag: ['Magnitude and direction', () => pick([
+      () => { const v = v3(); return {q: `Find |${fv(v)}| (2 decimal places or a root).`, kind: 'num', ans: Math.hypot(...v), why: `√(${v.map(x => x * x).join(' + ')}) = √${dot3(v, v)}.`}; },
+      () => { const [a, b, c, n] = pick([[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11]]); return {q: `Find the unit vector in the direction of ${fv([a, b, c])}.`, kind: 'tuple', ans: [a / n, b / n, c / n], why: `|v| = ${n}, so divide each component by ${n}.`}; },
+      () => { const [a, b, c, n] = pick([[1, 2, 2, 3], [2, 3, 6, 7], [6, 2, 3, 7]]), w = ri(0, 2); return {q: `Find the direction cosine ${'lmn'[w]} of ${fv([a, b, c])}.`, kind: 'num', ans: [a, b, c][w] / n, why: `${'lmn'[w]} = ${[a, b, c][w]}/|v| = ${[a, b, c][w]}/${n}.`}; },
+      () => mcq('Which can be the direction cosines of a line?', '1/√3, 1/√3, 1/√3', ['1/2, 1/2, 1/2', '1, 1, 0', '1/3, 1/3, 1/3'], 'l² + m² + n² must be 1: here 1/3 + 1/3 + 1/3 = 1.')
+    ])()],
+    add: ['Adding and scaling', () => pick([
+      () => { const a = v3(), b = v3(), k = riNZ(-3, 3), l = riNZ(-2, 3); return {q: `a = ${fv(a)}, b = ${fv(b)}. Find ${k === 1 ? '' : k === -1 ? '−' : k}a ${l < 0 ? '−' : '+'} ${Math.abs(l) === 1 ? '' : Math.abs(l)}b as (x, y, z).`, kind: 'tuple', ans: a.map((x, i) => k * x + l * b[i]), why: 'Scale each, then add component by component.'}; },
+      () => { const A = v3(), B = v3(); return {q: `A = (${A.join(', ')}) and B = (${B.join(', ')}). Find AB→ as (x, y, z).`.replace(/-/g, '−'), kind: 'tuple', ans: B.map((x, i) => x - A[i]), why: 'AB→ = (position of B) − (position of A).'}; },
+      () => mcq('In a triangle ABC, what is AB→ + BC→ + CA→?', 'The zero vector', ['2AC→', 'AC→', 'Cannot tell'], 'Going round the triangle brings you back to the start.')
+    ])()],
+    section: ['Section formula', () => pick([
+      () => { const A = v3(), B = v3(), m = ri(1, 3), n = ri(1, 3); return {q: mm(`Find the point dividing A(${A.join(', ')}) and B(${B.join(', ')}) internally in the ratio ${m} : ${n}, as (x, y, z).`), kind: 'tuple', ans: A.map((a, i) => (m * B[i] + n * a) / (m + n)), why: `(${m}B + ${n}A)/${m + n}.`}; },
+      () => { const A = v3(), B = v3(); return {q: mm(`Find the midpoint of A(${A.join(', ')}) and B(${B.join(', ')}), as (x, y, z).`), kind: 'tuple', ans: A.map((a, i) => (a + B[i]) / 2), why: '(A + B)/2.'}; },
+      () => { const A = v3(), B = v3(), m = ri(2, 3), n = 1; return {q: mm(`Find the point dividing A(${A.join(', ')}) and B(${B.join(', ')}) externally in the ratio ${m} : ${n}, as (x, y, z).`), kind: 'tuple', ans: A.map((a, i) => (m * B[i] - n * a) / (m - n)), why: `External: (${m}B − A)/(${m} − 1).`}; }
+    ])()],
+    dot: ['Dot product and angle', () => pick([
+      () => { const a = v3(), b = v3(); return {q: `Find (${fv(a)}) · (${fv(b)}).`, kind: 'num', ans: dot3(a, b), why: `${a.map((x, i) => `${x}×${b[i]}`).join(' + ')}.`.replace(/\+ -/g, '+ −')}; },
+      () => { const a = [ri(1, 4), ri(-3, 3), riNZ(-3, 3)], b = [ri(-3, 3), ri(-3, 3), 0]; const s = a[0] * b[0] + a[1] * b[1]; const bij = poly([[b[0], 'i'], [b[1], 'j']]); return {q: mm(`Find λ so that ${fv(a)} and ${bij === '0' ? '' : bij + ' + '}λk are perpendicular.`), kind: 'num', ans: -s / a[2], why: `The dot product must be 0: ${s} + ${a[2]}λ = 0.`}; },
+      () => { const [a, b, th] = pick([[[1, 0, 0], [1, 1, 0], 45], [[1, 1, 0], [0, 1, 1], 60], [[1, 0, 0], [0, 0, 3], 90], [[1, 1, 1], [-1, -1, -1], 180], [[1, 0, 0], [-1, 1, 0], 135], [[3, 0, 0], [2, 0, 0], 0]]); return {q: `Find the angle between ${fv(a)} and ${fv(b)} in degrees.`, kind: 'num', ans: th, why: `cos θ = a·b/(|a||b|) = ${r2(Math.cos(th * deg))}.`}; },
+      () => { const l = ri(1, 6), m = ri(1, 6), t = pick([60, 90, 120, 180, 0]); return {q: `|a| = ${l}, |b| = ${m} and the angle between them is ${t}°. Find a · b.`, kind: 'num', ans: Math.round(l * m * Math.cos(t * deg) * 1e9) / 1e9, why: `${l} × ${m} × cos ${t}°.`}; }
+    ])()],
+    proj: ['Projection', () => pick([
+      () => { const a = v3(), [b0, b1, b2, n] = pick([[1, 2, 2, 3], [2, 3, 6, 7], [0, 3, 4, 5], [2, 1, 2, 3]]); return {q: `Find the projection of ${fv(a)} on ${fv([b0, b1, b2])}.`, kind: 'num', ans: dot3(a, [b0, b1, b2]) / n, why: `a·b = ${dot3(a, [b0, b1, b2])} and |b| = ${n}.`}; },
+      () => { const k = ri(2, 6), a = v3(); return {q: `Find the projection of ${fv(a)} on the vector ${k}j.`, kind: 'num', ans: a[1], why: 'Projecting on any vector along j just keeps the j component.'}; }
+    ])()],
+    cross: ['Cross product and area', () => pick([
+      () => { const a = v3(), b = v3(); return {q: `Find (${fv(a)}) × (${fv(b)}) as (x, y, z).`, kind: 'tuple', ans: cross3(a, b), why: 'Expand the determinant |i j k; a₁ a₂ a₃; b₁ b₂ b₃|.'}; },
+      () => { const a = [ri(1, 4), 0, 0], b = [ri(-3, 3), ri(1, 4), 0]; return {q: `Find the area of the parallelogram with sides ${fv(a)} and ${fv(b)}.`, kind: 'num', ans: Math.abs(cross3(a, b)[2]), why: `a × b = ${fv(cross3(a, b))}, whose length is the area.`}; },
+      () => { const A = [0, 0, 0], B = [ri(1, 4), 0, 0], C = [0, ri(1, 4), ri(0, 3)]; const c = cross3(B, C); return {q: `Find the area of the triangle with vertices (0, 0, 0), (${B.join(', ')}) and (${C.join(', ')}) (2 decimal places).`, kind: 'num', ans: Math.hypot(...c) / 2, why: `½|AB→ × AC→| = ½|${fv(c)}|.`}; },
+      () => mcq('If a × b = 0 for non-zero a and b, then a and b are', 'Parallel', ['Perpendicular', 'Unit vectors', 'Equal'], 'sin θ = 0, so θ = 0° or 180°.'),
+      () => mcq('Which is i × j?', 'k', ['−k', '0', '1'], 'i, j, k form a right-handed system: i × j = k, j × k = i, k × i = j.')
+    ])()]
+  },
+  world: [
+    ['Navigation', 'Pilots and ship captains add their own velocity to the wind or current as vectors to choose a heading.'],
+    ['Physics', 'Force, velocity and electric field are vectors. Work = F · d (a dot product) and torque = r × F (a cross product).'],
+    ['Computer graphics', 'Every lit surface in a 3D game uses a cross product to find its normal and a dot product with the light to set its brightness.'],
+    ['Machine learning', 'Words, images and songs are turned into vectors, and the cosine of the angle between two vectors measures how similar they are.']
+  ],
+  init() {
+    const svg = $('gv10');
+    svg.addEventListener('pointerdown', e => { if (!G10) return; const r = svg.getBoundingClientRect(), x = G10.IX((e.clientX - r.left) / r.width * 600), y = G10.IY((e.clientY - r.top) / r.height * 500); vdrag = Math.hypot(x - VA[0], y - VA[1]) <= Math.hypot(x - VB[0], y - VB[1]) ? 0 : 1; });
+    draggable(svg, () => G10, (x, y) => { const p = [Math.max(-6, Math.min(6, Math.round(x))), Math.max(-5, Math.min(5, Math.round(y)))]; if (vdrag) VB = p; else VA = p; drawV(); });
+    buttons('vOp', VOPS, i => { vop = i; drawV(); }, vop);
+    drawV();
+    const g = sliders(['ph10', 'pv10', 'wv10', 'wd10'], drawPlane); drawPlane(g());
+    buttons('pFix', ['Find the heading to fly due north'], () => { const v = g(), w = v.wv10, wd = v.wd10, s = v.pv10, e = w * Math.sin(wd * deg); if (Math.abs(e) > s) return; const h = Math.round((Math.asin(-e / s) / deg + 360) % 360); $('ph10').value = h; $('ph10').dispatchEvent(new Event('input')); });
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>
