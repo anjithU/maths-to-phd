@@ -1,0 +1,6 @@
+__pycache__/
+target/
+build/
+*.o
+node_modules/
+.DS_Store
