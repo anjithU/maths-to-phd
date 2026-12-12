@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 2, Lesson 9: Differential equations</title>
+<meta name="claude:search" content="An interactive maths lesson on differential equations: order and degree, general and particular solutions, forming and verifying solutions, variables separable, homogeneous equations, and linear first-order equations with an integrating factor. Click anywhere on a slope field to release a solution curve and watch it follow the arrows, with Euler's method step by step. Includes Newton's law of cooling for a cup of chai, endless practice, code in Python, JavaScript and Rust, and Newton and Leibniz's first differential equations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 2, Core tools · Lesson 9 of 13 · NCERT Class 12, Chapter 9</p>
+<h1>Step 2, Lesson 9: Differential equations</h1>
+<p>A differential equation tells you the slope at every point instead of the function itself. Draw a tiny arrow with that slope everywhere and you get a slope field. A solution is a curve that follows the arrows. Click anywhere to start one.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="gs9" aria-label="Slope field; click to start a solution curve"></svg>
+<div class="ops" id="sEq"></div>
+</div>
+<div>
+<label>Euler step h <input type="range" id="sh" min="0.05" max="1" step="0.05" value="0.5"> <output id="shO"></output></label>
+<div class="kv" id="sKv"></div>
+<p class="mute" style="font-size:14px">The <span class="chipA">smooth curve</span> is the exact solution through the point you clicked. The <span class="chipB">broken line</span> is Euler's method: walk a step h along the arrow, look at the new arrow, repeat. Smaller steps follow the curve more closely.</p>
+<div class="ops" id="sClr"></div>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type numbers like 2, −1/2, e^2 or 7.39 (decimals to 2 places are fine). Then do the exercises in your textbook: Exercises 9.1 to 9.5 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>When can I drink my chai?</h2>
+<div class="two">
+<div>
+<h3>Newton's law of cooling</h3>
+<p>A hot drink loses heat at a rate proportional to how much hotter it is than the room: dT/dt = −k(T − Tₐ). Separate the variables and integrate: T(t) = Tₐ + (T₀ − Tₐ)e^(−kt).</p>
+<label>Starting temperature T₀ (°C) <input type="range" id="c0" min="60" max="100" step="1" value="90"> <output id="c0O"></output></label>
+<label>Room temperature Tₐ (°C) <input type="range" id="ca" min="0" max="40" step="1" value="25"> <output id="caO"></output></label>
+<label>Cooling constant k (per min) <input type="range" id="ck" min="0.02" max="0.3" step="0.01" value="0.09"> <output id="ckO"></output></label>
+<div class="kv" id="cKv9"></div>
+</div>
+<div><svg id="gc9" aria-label="Temperature of the drink against time"></svg></div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>Python solves one equation of each type exactly and compares Euler's method with Runge–Kutta, then dates a bone with carbon-14. JavaScript runs the SIR epidemic model. Rust cools a cup of chai with Newton's law of cooling.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Write <code>euler(f, x0, y0, x1, n)</code> and <code>rk4(...)</code>. Halve h repeatedly and measure how the error shrinks for each. (Euler: halves. RK4: drops by 16.)</li>
+<li>Model a falling raindrop with air resistance, dv/dt = g − kv. Find its terminal speed exactly and numerically.</li>
+<li>Fit the cooling constant k from your own kitchen: measure a cup's temperature every 2 minutes and fit log(T − Tₐ) against t with a straight line.</li>
+<li>Stretch: solve the logistic equation dP/dt = rP(1 − P/K) exactly by separating variables, and compare with India's census populations since 1901.</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Newton, 1671, and Leibniz, 1691</h2>
+<blockquote>In his <i>Method of Fluxions</i> (written 1671, printed 1736) Newton classified equations by how fluxions appear in them, and solved dy/dx = 1 − 3x + y + x² + xy as an infinite series.</blockquote>
+<p>Leibniz found the method of separating variables in 1691 and solved homogeneous equations by the substitution y = vx, exactly as in this chapter. Johann Bernoulli and Leibniz solved the linear first-order equation, and Euler later introduced the integrating factor that makes it routine. Newton's own law of cooling appeared anonymously in the <i>Philosophical Transactions</i> in 1701.</p>
+<p><a href="https://archive.org/details/methodoffluxions00newt">Method of Fluxions at the Internet Archive</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Johann/">Johann Bernoulli at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Euler/">Euler at MacTutor</a></p>
+</div>
+<div>
+<h3>The language of physics</h3>
+<p>Newton's second law, F = ma, is a second-order differential equation. So are the equations of electric circuits, vibrating bridges and planetary orbits. Most real equations cannot be solved by hand, which is why the step-by-step methods in the code (Euler 1768, Runge–Kutta 1901) are used to forecast the weather and plan spacecraft paths.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>Next:</b> Lesson 10, Vector algebra. Before moving on, reach 80% on every practice topic.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"js": "// Step 2, Lesson 9: an epidemic model (SIR), a system of differential equations.\n// dS/dt = −βSI, dI/dt = βSI − γI, dR/dt = γI, with fractions of the population.\n\nfunction sir(beta, gamma, days, I0 = 0.001) {\n  let S = 1 - I0, I = I0, R = 0, peak = [0, I];\n  const dt = 0.1, out = [];\n  for (let step = 0; step <= days / dt; step++) {\n    const t = step * dt;\n    if (step % 100 === 0) out.push([t, S, I, R]);\n    if (I > peak[1]) peak = [t, I];\n    const dS = -beta * S * I, dI = beta * S * I - gamma * I, dR = gamma * I;\n    S += dS * dt; I += dI * dt; R += dR * dt;\n  }\n  return {out, peak, final: R};\n}\n\nfor (const [label, beta] of [['no distancing', 0.3], ['some distancing', 0.2], ['strong distancing', 0.12]]) {\n  const gamma = 0.1, {out, peak, final} = sir(beta, gamma, 400);\n  console.log(`\\n${label}: R0 = β/γ = ${(beta / gamma).toFixed(1)}`);\n  for (const [t, , I] of out.filter((_, i) => i % 5 === 0)) console.log(`  day ${String(t).padStart(3)}  ${'#'.repeat(Math.round(I * 150)).padEnd(40)} ${(I * 100).toFixed(1)}% ill`);\n  console.log(`  peak ${(peak[1] * 100).toFixed(1)}% on day ${peak[0].toFixed(0)}; ${(final * 100).toFixed(0)}% infected by day 400`);\n}\n", "py": "\"\"\"Step 2, Lesson 9: differential equations, solved exactly and step by step.\"\"\"\nimport math\n\n\ndef euler(f, x0, y0, x1, n):\n    \"\"\"Follow the slope field in n straight steps.\"\"\"\n    h, x, y = (x1 - x0) / n, x0, y0\n    for _ in range(n):\n        y += h * f(x, y)\n        x += h\n    return y\n\n\ndef rk4(f, x0, y0, x1, n):\n    \"\"\"Runge–Kutta: average four slopes per step. Far more accurate.\"\"\"\n    h, x, y = (x1 - x0) / n, x0, y0\n    for _ in range(n):\n        k1 = f(x, y)\n        k2 = f(x + h / 2, y + h / 2 * k1)\n        k3 = f(x + h / 2, y + h / 2 * k2)\n        k4 = f(x + h, y + h * k3)\n        y += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)\n        x += h\n    return y\n\n\nproblems = [\n    (\"dy/dx = y, y(0) = 1 (separable)\", lambda x, y: y, 0, 1, 1, lambda x: math.exp(x)),\n    (\"dy/dx = (x + y)/x, y(1) = 0 (homogeneous)\", lambda x, y: (x + y) / x, 1, 0, 2, lambda x: x * math.log(x)),\n    (\"dy/dx + y = x, y(0) = 0 (linear, IF = eˣ)\", lambda x, y: x - y, 0, 0, 2, lambda x: x - 1 + math.exp(-x)),\n    (\"dy/dx = −x/y, y(0) = 2 (a circle)\", lambda x, y: -x / y, 0, 2, 1.5, lambda x: math.sqrt(4 - x * x)),\n]\nfor name, f, x0, y0, x1, exact in problems:\n    print(name)\n    print(f\"  exact y({x1}) = {exact(x1):.8f}\")\n    for n in (10, 100):\n        print(f\"  n = {n:3}: Euler {euler(f, x0, y0, x1, n):.8f}   RK4 {rk4(f, x0, y0, x1, n):.8f}\")\n\n# Radioactive decay: dN/dt = −λN. Carbon-14 has a half-life of 5730 years.\nlam = math.log(2) / 5730\nfrac = 0.30\nprint(f\"\\nCarbon dating: a bone with {frac:.0%} of its carbon-14 left is {math.log(1 / frac) / lam:.0f} years old\")\n", "rs": "// Step 2, Lesson 9: Newton's law of cooling, dT/dt = −k(T − Tₐ).\n// Solution: T(t) = Tₐ + (T₀ − Tₐ) e^(−kt). When is the chai cool enough to drink?\n\nfn main() {\n    let (t_room, t0) = (25.0_f64, 90.0_f64);\n    // It cooled from 90 °C to 75 °C in 3 minutes, which fixes k:\n    let k = ((t0 - t_room) / (75.0 - t_room)).ln() / 3.0;\n    println!(\"k = {:.4} per minute\", k);\n    let temp = |t: f64| t_room + (t0 - t_room) * (-k * t).exp();\n    for m in (0..=30).step_by(5) {\n        let t = temp(m as f64);\n        println!(\"{:2} min: {:5.1} °C {}\", m, t, \"▇\".repeat(((t - 20.0) / 3.0) as usize));\n    }\n    let drinkable = 60.0;\n    let when = ((t0 - t_room) / (drinkable - t_room)).ln() / k;\n    println!(\"Drinkable (60 °C) after {:.1} minutes\", when);\n\n    // Same answer by stepping the equation with Euler's method\n    let (mut t, mut temp_now, dt) = (0.0, t0, 0.001);\n    while temp_now > drinkable {\n        temp_now -= k * (temp_now - t_room) * dt;\n        t += dt;\n    }\n    println!(\"Euler steps agree: {:.1} minutes\", t);\n}\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => { if (r < 0 || r > n) return 0; r = Math.min(r, n - r); let c = 1; for (let i = 1; i <= r; i++) c = c * (n - r + i) / i; return Math.round(c); };
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= Math.max(1e-3 * Math.max(1, Math.abs(a)), 0.0051);
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([...new Set([right, ...wrongs])].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+// [label, slope f(x, y), exact solution through (x0, y0) or null]
+const EQS = [
+  ['dy/dx = y', (x, y) => y, (x0, y0) => x => y0 * Math.exp(x - x0)],
+  ['dy/dx = x', (x, y) => x, (x0, y0) => x => y0 + (x * x - x0 * x0) / 2],
+  ['dy/dx = −x/y', (x, y) => -x / y, (x0, y0) => { const r2_ = x0 * x0 + y0 * y0, s = Math.sign(y0) || 1; return x => x * x > r2_ ? NaN : s * Math.sqrt(r2_ - x * x); }],
+  ['dy/dx = x − y', (x, y) => x - y, (x0, y0) => x => x - 1 + (y0 - x0 + 1) * Math.exp(x0 - x)],
+  ['dy/dx = y(2 − y)/2', (x, y) => y * (2 - y) / 2, (x0, y0) => x => { if (y0 === 0) return 0; const c = (2 - y0) / y0; return 2 / (1 + c * Math.exp(-(x - x0))); }]
+];
+let ei = 0, P9 = [-2, 0.5], G9, H9 = 0.5;
+function drawS() {
+  const [, f, ex] = EQS[ei], g = G9 = graph($('gs9'), [-4, 4], [-3.5, 3.5], 520);
+  g.grid().axes(true, 1);
+  for (let x = -3.75; x <= 3.8; x += 0.5) for (let y = -3.25; y <= 3.3; y += 0.5) { const m = f(x, y); if (!isFinite(m)) continue; const dx = 0.18 / Math.sqrt(1 + m * m), dy = m * dx; g.line(x - dx, y - dy, x + dx, y + dy, 'var(--mute)', 1.5); }
+  const [x0, y0] = P9, sol = ex(x0, y0);
+  g.fn(x => { const v = sol(x); return Math.abs(v) > 50 ? NaN : v; }, 'var(--a)', 3.5);
+  let x = x0, y = y0, pts = [[x, y]];
+  for (let i = 0; i < 80 && x < 4; i++) { const m = f(x, y); if (!isFinite(m)) break; y += H9 * m; x += H9; pts.push([x, y]); if (Math.abs(y) > 50) break; }
+  for (let i = 1; i < pts.length; i++) g.line(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], 'var(--b)', 2.5);
+  pts.forEach(p => g.dot(p[0], p[1], 'var(--b)', 3.5));
+  g.dot(x0, y0, 'var(--hit)', 8).draw();
+  const xe = Math.min(x0 + 2, 4), ne = Math.round((xe - x0) / H9); let ye = y0, xx = x0; for (let i = 0; i < ne; i++) { ye += H9 * f(xx, ye); xx += H9; }
+  kv('sKv', [['Start point', `(${r2(x0)}, ${r2(y0)})`], ['Slope there', String(r2(f(x0, y0)))], [`Exact y at x = ${r2(x0 + ne * H9)}`, String(r2(sol(x0 + ne * H9)))], [`Euler y after ${ne} steps`, String(r2(ye))]].map(([k, v]) => [mm(k), mm(v)]));
+}
+function drawCool(v) {
+  const {c0, ca, ck} = v, T = t => ca + (c0 - ca) * Math.exp(-ck * t), g = graph($('gc9'), [0, 40], [0, 100], 420);
+  g.grid(10).axes(false).fn(T, 'var(--hit)', 3.5).line(0, ca, 40, ca, 'var(--b)', 2).line(0, 60, 40, 60, 'var(--a)', 1.5);
+  g.text(39, ca + 3, 'room', 'var(--b)', 'end', 13).text(39, 63, 'drinkable 60 °C', 'var(--a)', 'end', 13);
+  for (let t = 10; t <= 40; t += 10) g.text(t, -4, t + ' min', 'var(--mute)', 'middle', 13);
+  const when = c0 > 60 && ca < 60 ? Math.log((c0 - ca) / (60 - ca)) / ck : null;
+  if (when !== null && when <= 40) g.dot(when, 60, 'var(--a)', 7);
+  g.draw();
+  kv('cKv9', [['T(t)', `${ca} + ${c0 - ca}e^(−${ck}t)`], ['After 5 minutes', `${r2(T(5))} °C`], ['Drinkable (60 °C) at', when === null ? 'never: the room is too warm' : `${r2(when)} minutes`], ['Half the excess heat gone', `${r2(Math.log(2) / ck)} minutes`]]);
+}
+const L = {
+  key: 'mtp-s2-l9',
+  langs: [['Python', 'py', 'python3 diffeq.py'], ['JavaScript', 'js', 'node diffeq.js'], ['Rust', 'rs', 'rustc diffeq.rs && ./diffeq']],
+  ideas: [
+    ['dy/dx = f', 'Differential equation', 'An equation involving a function and its derivatives. Solving means finding the function.'],
+    ['order, degree', 'Order and degree', 'Order: the highest derivative. Degree: the power of that derivative, when the equation is a polynomial in the derivatives.'],
+    ['+ C', 'General and particular', 'The general solution has as many arbitrary constants as the order. A starting condition picks a particular one.'],
+    ['g(y) dy = f(x) dx', 'Variables separable', 'Put all the y on one side and all the x on the other, then integrate both sides.'],
+    ['y = vx', 'Homogeneous', 'If dy/dx = F(y/x), substitute y = vx. Then dy/dx = v + x dv/dx and the variables separate.'],
+    ['e^∫P dx', 'Linear', 'dy/dx + Py = Q: multiply by the integrating factor e^∫P dx so the left side becomes (y·IF)′.'],
+    ['kN', 'Growth and decay', 'dN/dt = kN gives N = N₀e^(kt): population, compound interest, radioactive decay.']
+  ],
+  topics: {
+    order: ['Order and degree', () => pick([
+      () => { const o = ri(1, 3), d = ri(1, 3), extra = pick(['+ y = 0', '+ sin x = 0', '− 3y′ + 2 = 0']); const D = ['y′', 'y″', 'y‴'][o - 1]; return mcq(`What are the order and degree of (${D})${d > 1 ? '^' + d : ''} ${extra}?`.replace(/\((y.)\) /, '$1 '), `Order ${o}, degree ${d}`, [`Order ${d}, degree ${o}`, `Order ${o}, degree ${d + 1}`, `Order ${o + 1}, degree ${d}`], `The highest derivative is ${D} (order ${o}), raised to the power ${d}.`); },
+      () => mcq('What is the degree of y″ + sin(y′) = 0?', 'Not defined', ['1', '2', '0'], 'It is not a polynomial in y′ (sin y′), so the degree is not defined.'),
+      () => { const n = ri(1, 4); return {q: `How many arbitrary constants are in the general solution of a differential equation of order ${n}?`, kind: 'num', ans: n, why: 'As many as the order.'}; }
+    ])()],
+    verify: ['Verifying solutions', () => pick([
+      () => { const k = ri(2, 5); return mcq(`Which function satisfies y″ + ${k * k}y = 0?`, `y = sin ${k}x`, [`y = e^${k}x`, `y = x^${k}`, `y = cos x`], `y″ = −${k * k} sin ${k}x, so y″ + ${k * k}y = 0.`); },
+      () => { const k = riNZ(-3, 3); return mcq(mm(`Which function satisfies dy/dx = ${k}y?`), mm(`y = 5e^(${term(k, 'x', true)})`), [mm(`y = ${k}x²`), mm(`y = e^x + ${k}`), mm(`y = ${k}e^x`)], `Differentiating e^(kx) brings down k.`); },
+      () => mcq('Which differential equation has y = Ae^x + Be^(−x) as its general solution?', 'y″ − y = 0', ['y″ + y = 0', 'y′ − y = 0', 'y″ = 0'], 'Two constants means order 2, and y″ = Ae^x + Be^(−x) = y.')
+    ])()],
+    sep: ['Variables separable', () => pick([
+      () => { const k = riNZ(-2, 2), y0 = ri(1, 5), x = ri(1, 2); return {q: mm(`dy/dx = ${k}y and y(0) = ${y0}. Find y(${x}) (2 decimal places).`), kind: 'num', ans: y0 * Math.exp(k * x), why: mm(`dy/y = ${k} dx, so log y = ${k}x + C and y = ${y0}e^(${k * x}).`)}; },
+      () => { const a = ri(1, 3), c = ri(-3, 3), x = ri(1, 3); return {q: mm(`dy/dx = ${2 * a}x and y(0) = ${c}. Find y(${x}).`), kind: 'num', ans: a * x * x + c, why: `y = ${a === 1 ? '' : a}x² + C, with C = ${mm(String(c))}.`}; },
+      () => { const y0 = ri(1, 3), x = ri(1, 3); return {q: `dy/dx = x/y, y(0) = ${y0}, y > 0. Find y(${x}) (2 decimal places).`, kind: 'num', ans: Math.sqrt(x * x + y0 * y0), why: `y dy = x dx, so y² = x² + ${y0 * y0}.`}; },
+      () => { return {q: `dy/dx = 1 + y², y(0) = 0. Find y(π/4).`, kind: 'num', ans: 1, why: 'dy/(1 + y²) = dx, so tan⁻¹y = x and y = tan x.'}; }
+    ])()],
+    homog: ['Homogeneous equations', () => pick([
+      () => { const t = pick([['(x² + y²)/(xy)', 'Yes'], ['(x + y)/x', 'Yes'], ['(y + x²)/x', 'No'], ['(x − y)/(x + y)', 'Yes'], ['y + 1', 'No'], ['(x³ + y³)/(x²y)', 'Yes']]); return mcq(`Is dy/dx = ${t[0]} homogeneous?`, t[1], ['Yes', 'No'], t[1] === 'Yes' ? 'Putting x → λx, y → λy leaves it unchanged: it is a function of y/x.' : 'The terms have different degrees, so it is not a function of y/x alone.'); },
+      () => mcq('For a homogeneous equation dy/dx = F(y/x), which substitution is used?', 'y = vx', ['y = v + x', 'y = e^v', 'x = vy²'], 'Then dy/dx = v + x dv/dx and the variables separate.'),
+      () => { const x = pick([2, 3, Math.E]); return {q: `Solve dy/dx = (x + y)/x with y(1) = 0. Find y(${x === Math.E ? 'e' : x}) (2 decimal places).`, kind: 'num', ans: x * Math.log(x), why: 'y = vx gives x dv/dx = 1, so v = log x and y = x log x.'}; }
+    ])()],
+    linear: ['Linear equations', () => pick([
+      () => { const P = pick([['2', x => Math.exp(2 * x), 'e^(2x)'], ['1/x', x => x, 'x'], ['−1', x => Math.exp(-x), 'e^(−x)'], ['2x', x => Math.exp(x * x), 'e^(x²)'], ['tan x', x => 1 / Math.cos(x), 'sec x']]); return mcq(`What is the integrating factor of dy/dx + (${P[0]})y = Q?`, P[2], ['e^(2x)', 'x', 'e^(−x)', 'e^(x²)', 'sec x', 'log x'].filter(o => o !== P[2]).slice(0, 3), `IF = e^∫P dx = ${P[2]}.`); },
+      () => { const x = pick([1, 2, 3]); return {q: `Solve dy/dx + y = x with y(0) = 0. Find y(${x}) (2 decimal places).`, kind: 'num', ans: x - 1 + Math.exp(-x), why: 'IF = eˣ: (yeˣ)′ = xeˣ, so yeˣ = (x − 1)eˣ + C, C = 1. y = x − 1 + e^(−x).'}; },
+      () => { const a = ri(1, 4), x = ri(1, 3); return {q: `Solve dy/dx + y/x = ${2 * a} with y(1) = ${a}. Find y(${x}).`, kind: 'num', ans: a * x, why: `IF = x: (xy)′ = ${2 * a}x, so xy = ${a}x² + C, C = 0. y = ${a}x.`}; }
+    ])()],
+    growth: ['Growth and decay', () => pick([
+      () => { const d = pick([2, 3, 5, 10]), t = d * ri(1, 4), N = 100 * ri(1, 5); return {q: `A bacteria culture doubles every ${d} hours. Starting with ${N}, how many are there after ${t} hours?`, kind: 'num', ans: N * 2 ** (t / d), why: `N = ${N}e^(kt) with e^(${d}k) = 2, so N = ${N} × 2^${t / d}.`}; },
+      () => { const h = pick([5, 10, 20, 30]), m = 8 * ri(1, 10), n = ri(1, 3); return {q: `A radioactive sample has a half-life of ${h} years. ${m} g remain now. How much remains after ${h * n} years?`, kind: 'num', ans: m / 2 ** n, why: `${n} half-lives: ${m} ÷ 2^${n}.`}; },
+      () => { const r = pick([5, 7, 10]), P = 1000 * ri(1, 9); return {q: `₹${P} grows continuously at ${r}% a year (dA/dt = ${r / 100}A). How much after 10 years (to the nearest rupee)?`, kind: 'num', ans: Math.round(P * Math.exp(r / 10)), why: `A = ${P}e^(${r / 100} × 10) = ${P}e^${r / 10}.`}; }
+    ])()]
+  },
+  world: [
+    ['Medicine', 'How fast a drug leaves the bloodstream follows dC/dt = −kC, which sets how often a patient takes a tablet.'],
+    ['Epidemiology', 'The SIR equations predicted how COVID-19 waves would grow and shrink, and how much distancing would flatten the peak.'],
+    ['Archaeology', 'Carbon dating solves dN/dt = −λN backwards: the fraction of carbon-14 left gives the age of bones, wood and cloth.'],
+    ['Engineering', 'Circuits, car suspensions and bridges are all modelled with differential equations, so engineers can see how they respond before they build.']
+  ],
+  init() {
+    const svg = $('gs9');
+    buttons('sEq', EQS.map(e => e[0]), i => { ei = i; if (i === 2 && Math.abs(P9[1]) < 0.3) P9 = [-1, 2]; drawS(); }, ei);
+    svg.addEventListener('click', e => { if (!G9) return; const r = svg.getBoundingClientRect(); const x = G9.IX((e.clientX - r.left) / r.width * 600), y = G9.IY((e.clientY - r.top) / r.height * 520); P9 = [Math.round(x * 4) / 4, Math.round(y * 4) / 4]; if (ei === 2 && P9[1] === 0) P9[1] = 0.25; drawS(); });
+    buttons('sClr', ['Reset start point'], () => { P9 = [-2, 0.5]; drawS(); });
+    const g = sliders(['sh'], v => { H9 = v.sh; drawS(); }); H9 = g().sh; drawS();
+    const c = sliders(['c0', 'ca', 'ck'], drawCool); drawCool(c());
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>

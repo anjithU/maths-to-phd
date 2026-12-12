@@ -1,0 +1,55 @@
+<!-- @meta {
+"title": "Step 2, Lesson 9: Differential equations",
+"search": "An interactive maths lesson on differential equations: order and degree, general and particular solutions, forming and verifying solutions, variables separable, homogeneous equations, and linear first-order equations with an integrating factor. Click anywhere on a slope field to release a solution curve and watch it follow the arrows, with Euler's method step by step. Includes Newton's law of cooling for a cup of chai, endless practice, code in Python, JavaScript and Rust, and Newton and Leibniz's first differential equations.",
+"kicker": "Step 2, Core tools · Lesson 9 of 13 · NCERT Class 12, Chapter 9",
+"intro": "A differential equation tells you the slope at every point instead of the function itself. Draw a tiny arrow with that slope everywhere and you get a slope field. A solution is a curve that follows the arrows. Click anywhere to start one.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 2, −1/2, e^2 or 7.39 (decimals to 2 places are fine).",
+"exercises": "Exercises 9.1 to 9.5 and the Miscellaneous Exercise",
+"worldTitle": "When can I drink my chai?",
+"codeIntro": "Python solves one equation of each type exactly and compares Euler's method with Runge–Kutta, then dates a bone with carbon-14. JavaScript runs the SIR epidemic model. Rust cools a cup of chai with Newton's law of cooling.",
+"next": "<b>Next:</b> Lesson 10, Vector algebra. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gs9" aria-label="Slope field; click to start a solution curve"></svg>
+<div class="ops" id="sEq"></div>
+</div>
+<div>
+<label>Euler step h <input type="range" id="sh" min="0.05" max="1" step="0.05" value="0.5"> <output id="shO"></output></label>
+<div class="kv" id="sKv"></div>
+<p class="mute" style="font-size:14px">The <span class="chipA">smooth curve</span> is the exact solution through the point you clicked. The <span class="chipB">broken line</span> is Euler's method: walk a step h along the arrow, look at the new arrow, repeat. Smaller steps follow the curve more closely.</p>
+<div class="ops" id="sClr"></div>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Newton's law of cooling</h3>
+<p>A hot drink loses heat at a rate proportional to how much hotter it is than the room: dT/dt = −k(T − Tₐ). Separate the variables and integrate: T(t) = Tₐ + (T₀ − Tₐ)e^(−kt).</p>
+<label>Starting temperature T₀ (°C) <input type="range" id="c0" min="60" max="100" step="1" value="90"> <output id="c0O"></output></label>
+<label>Room temperature Tₐ (°C) <input type="range" id="ca" min="0" max="40" step="1" value="25"> <output id="caO"></output></label>
+<label>Cooling constant k (per min) <input type="range" id="ck" min="0.02" max="0.3" step="0.01" value="0.09"> <output id="ckO"></output></label>
+<div class="kv" id="cKv9"></div>
+</div>
+<div><svg id="gc9" aria-label="Temperature of the drink against time"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>euler(f, x0, y0, x1, n)</code> and <code>rk4(...)</code>. Halve h repeatedly and measure how the error shrinks for each. (Euler: halves. RK4: drops by 16.)</li>
+<li>Model a falling raindrop with air resistance, dv/dt = g − kv. Find its terminal speed exactly and numerically.</li>
+<li>Fit the cooling constant k from your own kitchen: measure a cup's temperature every 2 minutes and fit log(T − Tₐ) against t with a straight line.</li>
+<li>Stretch: solve the logistic equation dP/dt = rP(1 − P/K) exactly by separating variables, and compare with India's census populations since 1901.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Newton, 1671, and Leibniz, 1691</h2>
+<blockquote>In his <i>Method of Fluxions</i> (written 1671, printed 1736) Newton classified equations by how fluxions appear in them, and solved dy/dx = 1 − 3x + y + x² + xy as an infinite series.</blockquote>
+<p>Leibniz found the method of separating variables in 1691 and solved homogeneous equations by the substitution y = vx, exactly as in this chapter. Johann Bernoulli and Leibniz solved the linear first-order equation, and Euler later introduced the integrating factor that makes it routine. Newton's own law of cooling appeared anonymously in the <i>Philosophical Transactions</i> in 1701.</p>
+<p><a href="https://archive.org/details/methodoffluxions00newt">Method of Fluxions at the Internet Archive</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Johann/">Johann Bernoulli at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Euler/">Euler at MacTutor</a></p>
+</div>
+<div>
+<h3>The language of physics</h3>
+<p>Newton's second law, F = ma, is a second-order differential equation. So are the equations of electric circuits, vibrating bridges and planetary orbits. Most real equations cannot be solved by hand, which is why the step-by-step methods in the code (Euler 1768, Runge–Kutta 1901) are used to forecast the weather and plan spacecraft paths.</p>
+</div>
