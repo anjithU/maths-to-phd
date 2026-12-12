@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 2, Lesson 6: Application of derivatives</title>
+<meta name="claude:search" content="An interactive maths lesson on applications of derivatives: rate of change, related rates, increasing and decreasing functions, critical points, local maxima and minima, the first and second derivative tests, and absolute maxima and minima on a closed interval. Fold an open box from a square sheet and find the cut that holds the most, with the volume graph coloured where it rises and falls. Includes a sliding ladder with related rates, endless practice, code in Python, JavaScript and Rust, and Fermat's method of maxima and minima.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 2, Core tools · Lesson 6 of 13 · NCERT Class 12, Chapter 6</p>
+<h1>Step 2, Lesson 6: Application of derivatives</h1>
+<p>The derivative tells you how fast something changes. Where it is positive the function climbs, where it is negative it falls, and where it is zero the function may be at a peak or a valley. Cut squares from the corners of a sheet, fold up the sides, and find the box that holds the most.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="gbox" aria-label="Square sheet with corner squares cut out, and the folded box"></svg>
+<svg id="gv6" aria-label="Graph of the volume against the cut size, coloured where it rises and falls"></svg>
+</div>
+<div>
+<label>Sheet side s (cm) <input type="range" id="bs" min="6" max="30" step="1" value="18"> <output id="bsO"></output></label>
+<label>Cut x (cm) <input type="range" id="bx" min="0" max="15" step="0.1" value="1.5"> <output id="bxO"></output></label>
+<div class="kv" id="bKv"></div>
+<p class="mute" style="font-size:14px">V(x) = x(s − 2x)². The curve is <span class="chipA">rising</span> where V′(x) &gt; 0 and <span class="chipB">falling</span> where V′(x) &lt; 0. The peak is where V′(x) = 0 and V″(x) &lt; 0.</p>
+<div class="ops" id="bBest"></div>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type numbers like 3, −1/2 or 6.28 (decimals to 2 places are fine), or expressions like 4π. Then do the exercises in your textbook: Exercises 6.1 to 6.3 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>The sliding ladder</h2>
+<div class="two">
+<div>
+<h3>Related rates</h3>
+<p>A 5 m ladder leans on a wall. Its foot is pulled away at a steady 0.5 m/s. How fast does the top slide down? From x² + y² = 25, differentiating in time gives 2x dx/dt + 2y dy/dt = 0, so dy/dt = −(x/y) dx/dt.</p>
+<label>Foot distance x (m) <input type="range" id="lx" min="0.5" max="4.9" step="0.05" value="3"> <output id="lxO"></output></label>
+<div class="kv" id="lKv"></div>
+<p class="mute" style="font-size:14px">The foot moves at a constant speed, but the top speeds up without limit as it nears the floor. Real ladders lose contact with the wall before that.</p>
+</div>
+<div><svg id="glad" aria-label="Ladder against a wall"></svg></div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>Python finds critical points by scanning for sign changes in f′ and solves the box and the drinks-can problems. JavaScript prices coffee for the biggest profit with marginal profit and gradient ascent. Rust runs Newton's method, which rides tangent lines down to a root.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Write <code>maximise(f, a, b)</code> that checks the ends and every critical point. Test it on five problems from Exercise 6.3.</li>
+<li>Find the shape of the 1-litre cylindrical can with the least metal. Then add a cost for the seams and see how the best shape shifts.</li>
+<li>Use Newton's method to solve cos x = x. How many steps does it take from x = 1 to reach 12 correct digits?</li>
+<li>Stretch: implement gradient descent for a function of two variables, f(x, y) = (x − 1)² + 3(y + 2)², and watch it walk to the minimum.</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Fermat, about 1636</h2>
+<blockquote>Pierre de Fermat's <i>Methodus ad disquirendam maximam et minimam</i> (Method for finding maxima and minima) set f(x + e) "adequal" to f(x), divided by e, and then let e vanish.</blockquote>
+<p>Fermat's first example was to split a line of length b into two parts whose product is as large as possible. His method of comparing f(x) with f(x + e) is the derivative in all but name, decades before Newton and Leibniz. Leibniz's 1684 paper <i>Nova Methodus pro Maximis et Minimis</i> (A new method for maxima and minima) then made it a routine: set dy/dx = 0.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/">Fermat at MacTutor</a> · <a href="https://www.maa.org/press/periodicals/convergence/an-investigation-of-historical-geometric-constructions-fermats-method-of-maxima-and-minima">Fermat's method at MAA Convergence</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/">Leibniz at MacTutor</a></p>
+</div>
+<div>
+<h3>Nature optimises too</h3>
+<p>Fermat also found that light travels between two points along the path that takes the least time. From that one principle you can derive the law of refraction, which is why a straw looks bent in water.</p>
+<p>Today the same idea, "find where the derivative is zero", runs airline scheduling, power-grid planning and the training of every neural network.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>Next:</b> Lesson 7, Integrals. Before moving on, reach 80% on every practice topic.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"js": "// Step 2, Lesson 6: business decisions with derivatives.\n// A cafe's daily profit at price p (₹) when demand is q(p) = 400 − 2p cups\n// and each cup costs ₹40 to make.\n\nconst q = p => Math.max(0, 400 - 2 * p);\nconst profit = p => (p - 40) * q(p);\nconst d = (f, x, h = 1e-4) => (f(x + h) - f(x - h)) / (2 * h);\n\n// Marginal profit: how much one more rupee of price changes profit\nfor (const p of [60, 100, 120, 140]) {\n  console.log(`price ₹${p}: profit ₹${profit(p)}, marginal profit ${d(profit, p).toFixed(1)} per ₹1`);\n}\n\n// Find the best price by walking uphill (gradient ascent)\nlet p = 50;\nfor (let i = 0; i < 200; i++) p += 0.1 * d(profit, p);\nconsole.log(`Best price ≈ ₹${p.toFixed(2)} for profit ₹${profit(p).toFixed(0)} (exact: p = 120 where 480 − 4p = 0)`);\n\n// Approximation by the tangent line (a use of dy/dx from older NCERT editions):\n// √x near 25: √(25 + Δ) ≈ 5 + Δ/(2·5)\nfor (const x of [25.5, 26, 30]) {\n  const approx = 5 + (x - 25) / 10;\n  console.log(`√${x} ≈ ${approx.toFixed(4)}  true ${Math.sqrt(x).toFixed(4)}`);\n}\n", "py": "\"\"\"Step 2, Lesson 6: applications of derivatives.\nRates of change, increasing/decreasing intervals, and maxima/minima.\"\"\"\nimport math\n\n\ndef d(f, x, h=1e-5):\n    return (f(x + h) - f(x - h)) / (2 * h)\n\n\ndef d2(f, x, h=1e-4):\n    return (f(x + h) - 2 * f(x) + f(x - h)) / (h * h)\n\n\ndef critical_points(f, lo, hi, n=4000):\n    \"\"\"Scan for places where f' changes sign, then refine by bisection.\"\"\"\n    pts, step = [], (hi - lo) / n\n    for i in range(n):\n        a, b = lo + i * step, lo + (i + 1) * step\n        if d(f, a) * d(f, b) < 0:\n            for _ in range(60):\n                m = (a + b) / 2\n                a, b = (m, b) if d(f, a) * d(f, m) > 0 else (a, m)\n            pts.append((a + b) / 2)\n    return pts\n\n\n# 1. Rate of change: a balloon's radius grows at 0.5 cm/s. How fast is its volume growing?\nr, drdt = 10, 0.5\nprint(f\"Balloon: dV/dt = 4πr² dr/dt = {4 * math.pi * r * r * drdt:.1f} cm³/s when r = {r} cm\")\n\n# 2. Increasing and decreasing: f(x) = x³ − 6x² + 9x + 1\nf = lambda x: x**3 - 6 * x**2 + 9 * x + 1\ncps = critical_points(f, -1, 5)\nprint(\"\\nf(x) = x³ − 6x² + 9x + 1, critical points:\", [round(c, 6) for c in cps])\nfor c in cps:\n    kind = \"local max\" if d2(f, c) < 0 else \"local min\"\n    print(f\"  x = {c:.3f}: f = {f(c):.3f}, f'' = {d2(f, c):.1f} -> {kind}\")\nedges = [-1] + cps + [5]\nfor a, b in zip(edges, edges[1:]):\n    print(f\"  on ({a:.0f}, {b:.0f}) f is {'increasing' if d(f, (a + b) / 2) > 0 else 'decreasing'}\")\n\n# 3. Closed interval: the absolute max/min is at a critical point or an end\ncands = [-1, 5] + cps\nprint(f\"  on [−1, 5]: absolute max {max(map(f, cands)):.0f}, absolute min {min(map(f, cands)):.0f}\")\n\n# 4. Optimisation: open box from an 18 cm square sheet, cutting squares of side x\nV = lambda x: x * (18 - 2 * x) ** 2\nbest = critical_points(V, 0.01, 8.99)[0]\nprint(f\"\\nBox: cut x = {best:.4f} cm, volume = {V(best):.1f} cm³ (exact answer x = 3, V = 432)\")\n\n# 5. Cheapest can: volume 330 ml, minimise metal area A = 2πr² + 2V/r\nVol = 330\nA = lambda r: 2 * math.pi * r * r + 2 * Vol / r\nr = critical_points(A, 0.5, 20)[0]\nprint(f\"Can: r = {r:.3f} cm, h = {Vol / (math.pi * r * r):.3f} cm, so h = 2r: height equals diameter\")\n", "rs": "// Step 2, Lesson 6: Newton's method uses the tangent line to find roots fast,\n// and finding where f'(x) = 0 is how we find maxima and minima.\n\nfn newton<F: Fn(f64) -> f64, G: Fn(f64) -> f64>(f: F, df: G, mut x: f64) -> f64 {\n    for i in 0..8 {\n        let next = x - f(x) / df(x);\n        println!(\"  step {}: x = {:.12}\", i + 1, next);\n        if (next - x).abs() < 1e-13 {\n            return next;\n        }\n        x = next;\n    }\n    x\n}\n\nfn main() {\n    println!(\"√2 as the root of x² − 2:\");\n    let r = newton(|x| x * x - 2.0, |x| 2.0 * x, 1.0);\n    println!(\"  result {:.12}, true {:.12}\", r, 2f64.sqrt());\n\n    // A timber problem: the strongest beam from a log of diameter 1 has\n    // strength S(w) = w(1 − w²) (width w, depth² = 1 − w²). Max where S'(w) = 0.\n    println!(\"Strongest beam: solve S'(w) = 1 − 3w² = 0\");\n    let w = newton(|w| 1.0 - 3.0 * w * w, |w| -6.0 * w, 0.8);\n    println!(\"  w = {:.6} (1/√3), depth = {:.6}, depth/width = {:.4} (√2)\", w, (1.0 - w * w).sqrt(), (1.0 - w * w).sqrt() / w);\n    println!(\"  S''(w) = −6w = {:.3} < 0, so it is a maximum\", -6.0 * w);\n}\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => { if (r < 0 || r > n) return 0; r = Math.min(r, n - r); let c = 1; for (let i = 1; i <= r; i++) c = c * (n - r + i) / i; return Math.round(c); };
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= Math.max(1e-3 * Math.max(1, Math.abs(a)), 0.0051);
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([...new Set([right, ...wrongs])].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+let BV = {bs: 18, bx: 1.5};
+function drawBox() {
+  const s = BV.bs, x = Math.min(BV.bx, s / 2 - 0.05), V = t => t * (s - 2 * t) ** 2, dV = t => (s - 2 * t) * (s - 6 * t), best = s / 6;
+  const g = graph($('gbox'), [-1, s + 1 + s * 0.9], [-1, s + 1], 260);
+  g.poly([[0, 0], [s, 0], [s, s], [0, s]], 'var(--line)', 'var(--ink)', 0.5);
+  [[0, 0], [s - x, 0], [0, s - x], [s - x, s - x]].forEach(([a, b]) => g.poly([[a, b], [a + x, b], [a + x, b + x], [a, b + x]], 'var(--bg)', 'var(--hit)', 1));
+  const ox = s + 2, w = (s - 2 * x) * 0.55, hgt = x * 0.9, dx = w * 0.45, dy = w * 0.3, y0 = s * 0.15;
+  g.poly([[ox, y0], [ox + w, y0], [ox + w + dx, y0 + dy], [ox + dx, y0 + dy]], 'var(--line)', 'var(--ink)', 0.4).poly([[ox, y0], [ox + w, y0], [ox + w, y0 + hgt], [ox, y0 + hgt]], 'var(--a)', 'var(--ink)', 0.35).poly([[ox + w, y0], [ox + w + dx, y0 + dy], [ox + w + dx, y0 + dy + hgt], [ox + w, y0 + hgt]], 'var(--b)', 'var(--ink)', 0.35).draw();
+  const vmax = V(best), gv = graph($('gv6'), [0, s / 2], [0, vmax * 1.15], 300);
+  gv.axes(false); const n = 120;
+  for (let i = 0; i < n; i++) { const a = i / n * s / 2, b = (i + 1) / n * s / 2; gv.line(a, V(a), b, V(b), dV((a + b) / 2) > 0 ? 'var(--a)' : 'var(--b)', 4); }
+  const m = dV(x), span = s / 12;
+  gv.line(x - span, V(x) - m * span, x + span, V(x) + m * span, 'var(--ink)', 2).dot(best, vmax, 'var(--hit)', 6).dot(x, V(x), 'var(--ink)', 8).text(best, vmax * 1.08, 'max', 'var(--hit)', 'middle', 14).draw();
+  kv('bKv', [['Base, height', `${r2(s - 2 * x)} × ${r2(s - 2 * x)} cm, ${r2(x)} cm tall`], ['Volume V(x)', `${r2(V(x))} cm³`], ['V′(x) = (s − 2x)(s − 6x)', `${r2(m)}: ${Math.abs(m) < 0.5 ? 'flat, at a critical point' : m > 0 ? 'rising, cut more' : 'falling, cut less'}`], ['Best cut s/6', `${r2(best)} cm gives ${r2(vmax)} cm³`]].map(([k, v]) => [k, mm(v)]));
+}
+function drawLad(v) {
+  const x = v.lx, y = Math.sqrt(25 - x * x), dxdt = 0.5, dydt = -x / y * dxdt, g = graph($('glad'), [-0.6, 5.6], [-0.4, 5.4], 460);
+  g.line(0, 0, 0, 5.3, 'var(--ink)', 5).line(0, 0, 5.5, 0, 'var(--ink)', 5).line(x, 0, 0, y, 'var(--hit)', 6).dot(x, 0, 'var(--a)', 8).dot(0, y, 'var(--b)', 8);
+  g.line(x, 0.25, x + 0.8, 0.25, 'var(--a)', 3).line(0.25, y, 0.25, Math.max(0, y + dydt * 0.8), 'var(--b)', 3).text(x / 2 + 0.2, y / 2 + 0.2, '5 m', 'var(--ink)', 'start', 15).draw();
+  const ang = Math.atan2(y, x) / deg;
+  kv('lKv', [['Top height y = √(25 − x²)', `${r2(y)} m`], ['Foot speed dx/dt', '0.5 m/s'], ['Top speed dy/dt = −(x/y)(0.5)', `${r2(dydt)} m/s`], ['Angle with floor', `${r2(ang)}°`]].map(([k, v]) => [k, mm(v)]));
+}
+const fac = a => a === 0 ? 'x' : `(x ${a < 0 ? '+' : '−'} ${Math.abs(a)})`;
+const cubic = () => { let a, b; do { a = ri(-4, 3); b = ri(-3, 5); } while (a >= b); return [a, b]; };
+const L = {
+  key: 'mtp-s2-l6',
+  langs: [['Python', 'py', 'python3 optimise.py'], ['JavaScript', 'js', 'node optimise.js'], ['Rust', 'rs', 'rustc optimise.rs && ./optimise']],
+  ideas: [
+    ['dy/dx', 'Rate of change', 'dy/dx is how fast y changes per unit of x. With time t: velocity, growth rate, marginal cost.'],
+    ['chain in t', 'Related rates', 'If two quantities are linked, differentiate the link with respect to time to connect their rates.'],
+    ['f′ > 0', 'Increasing and decreasing', 'f′ > 0 on an interval means increasing there; f′ < 0 means decreasing; f′ = 0 throughout means constant.'],
+    ['f′(c) = 0', 'Critical points', 'Points where f′(c) = 0 or f′ does not exist. Every local max or min of a nice function is one.'],
+    ['+ to −', 'First derivative test', 'f′ changes from + to − at c: local max. From − to +: local min. No change: point of inflection.'],
+    ['f″(c)', 'Second derivative test', 'f′(c) = 0 and f″(c) < 0: local max. f″(c) > 0: local min. f″(c) = 0: the test fails.'],
+    ['[a, b]', 'Absolute extremes', 'On a closed interval, compare f at every critical point and at both ends. The biggest and smallest win.'],
+    ['model', 'Optimisation', 'Write the quantity as a function of one variable, find where its derivative is zero, and check it is a max or min.']
+  ],
+  topics: {
+    rate: ['Rate of change', () => pick([
+      () => { const r = ri(2, 10), k = ri(1, 4); return {q: `A circle's radius grows at ${k} cm/s. How fast is its area growing when r = ${r} cm? (Answer in cm²/s; π is fine.)`, kind: 'num', ans: 2 * Math.PI * r * k, why: `dA/dt = 2πr dr/dt = 2π × ${r} × ${k} = ${2 * r * k}π.`}; },
+      () => { const a = ri(2, 9), k = ri(1, 5); return {q: `A cube's edge grows at ${k} cm/s. How fast is its volume growing when the edge is ${a} cm (cm³/s)?`, kind: 'num', ans: 3 * a * a * k, why: `dV/dt = 3a² da/dt = 3 × ${a * a} × ${k}.`}; },
+      () => { const c = ri(2, 6), b = ri(5, 30), x = ri(2, 12); return {q: `The cost of making x items is C(x) = ${c}x² + ${b}x + 500. Find the marginal cost when x = ${x}.`, kind: 'num', ans: 2 * c * x + b, why: `C′(x) = ${2 * c}x + ${b}.`}; },
+      () => { const [x, y, L] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10]]), k = pick([1, 2, 0.5]); return {q: `A ${L} m ladder slides: its foot moves away at ${k} m/s. How fast does the top move when the foot is ${x} m from the wall (m/s, negative = down)?`, kind: 'num', ans: -x / y * k, why: `x dx/dt + y dy/dt = 0 with y = ${y}, so dy/dt = −(${x}/${y}) × ${k}.`}; }
+    ])()],
+    incdec: ['Increasing and decreasing', () => pick([
+      () => { const [a, b] = cubic(), dec = Math.random() < 0.5; return mcq(`f′(x) = ${fac(a)}${fac(b)}. On which interval${dec ? ' is f decreasing' : 's is f increasing'}?`, mm(dec ? `(${a}, ${b})` : `(−∞, ${a}) and (${b}, ∞)`), (dec ? [`(−∞, ${a}) and (${b}, ∞)`, `(${a}, ∞)`, `(−∞, ${b})`] : [`(${a}, ${b})`, `(${b}, ∞) only`, `(−∞, ${a}) only`]).map(mm), 'The product is negative between the roots and positive outside them.'); },
+      () => { const m = riNZ(-4, 4), b = ri(-5, 5); return mcq(mm(`Is f(x) = ${poly([[m, 'x'], [b, '']])} increasing or decreasing on ℝ?`), m > 0 ? 'Strictly increasing' : 'Strictly decreasing', ['Strictly increasing', 'Strictly decreasing', 'Neither'], mm(`f′(x) = ${m}, which is ${m > 0 ? 'positive' : 'negative'} everywhere.`)); },
+      () => mcq('Is f(x) = eˣ increasing on ℝ?', 'Yes, strictly', ['No', 'Only for x > 0', 'Only for x < 0'], 'f′(x) = eˣ > 0 for every x.'),
+      () => { const c = ri(-4, 4); return {q: `f(x) = ${poly([[1, 'x²'], [-2 * c, 'x'], [7, '']])} decreases on (−∞, k) and increases on (k, ∞). Find k.`, kind: 'num', ans: c, why: `f′(x) = ${poly([[2, 'x'], [-2 * c, '']])} = 0 at x = ${mm(String(c))}.`}; },
+    ])()],
+    crit: ['Critical points', () => pick([
+      () => { const [a, b] = cubic(), w = Math.random() < 0.5; return {q: `f′(x) = 3${fac(a)}${fac(b)}. At which x does f have a local ${w ? 'maximum' : 'minimum'}?`, kind: 'num', ans: w ? a : b, why: mm(`f′ goes + → − at the smaller root ${a} (max) and − → + at the larger root ${b} (min).`)}; },
+      () => { const a = riNZ(-4, 4), b = ri(-8, 8); return {q: `f(x) = ${poly([[1, 'x²'], [-2 * a, 'x'], [b, '']])}. Find its minimum value.`, kind: 'num', ans: b - a * a, why: mm(`f′(x) = 0 at x = ${a}, and f(${a}) = ${b - a * a}.`)}; },
+      () => { const k = ri(1, 4); return {q: `f(x) = x³ − ${3 * k * k}x. Find the x of its local maximum.`, kind: 'num', ans: -k, why: `f′(x) = 3x² − ${3 * k * k} = 0 at ±${k}; f″(−${k}) = −${6 * k} < 0.`}; }
+    ])()],
+    second: ['Second derivative test', () => pick([
+      () => { const c = riNZ(-4, 4), v = riNZ(-6, 6); return mcq(mm(`f′(${c}) = 0 and f″(${c}) = ${v}. What is x = ${c}?`), v < 0 ? 'A local maximum' : 'A local minimum', ['A local maximum', 'A local minimum', 'Cannot tell'], v < 0 ? 'f″ < 0: concave down, a peak.' : 'f″ > 0: concave up, a valley.'); },
+      () => mcq('f(x) = x⁴ at x = 0: f′(0) = 0 and f″(0) = 0. What can the second derivative test say?', 'Nothing: the test fails', ['A local maximum', 'A point of inflection', 'Nothing: the test fails'], 'f″(0) = 0 is inconclusive. (The first derivative test shows it is a minimum.)'),
+      () => mcq('f(x) = x³ at x = 0 is a', 'Point of inflection', ['Local maximum', 'Local minimum', 'Point of inflection'], 'f′ = 3x² ≥ 0 does not change sign, so 0 is neither a max nor a min.')
+    ])()],
+    absolute: ['Absolute max and min', () => pick([
+      () => { const k = ri(1, 3), a = -k - ri(0, 2), b = k + ri(0, 2), f = x => x ** 3 - 3 * k * k * x, w = Math.random() < 0.5, vals = [a, b, k, -k].map(f); return {q: `Find the absolute ${w ? 'maximum' : 'minimum'} of f(x) = x³ − ${3 * k * k}x on [${mm(String(a))}, ${b}].`, kind: 'num', ans: w ? Math.max(...vals) : Math.min(...vals), why: mm(`Compare f at the ends and the critical points ±${k}: ${[a, -k, k, b].map(x => `f(${x}) = ${f(x)}`).join(', ')}.`)}; },
+      () => { const a = ri(0, 2), b = ri(3, 6); return {q: `Find the absolute maximum of f(x) = sin x + cos x on [0, π] (2 decimal places).`, kind: 'num', ans: Math.SQRT2, why: 'f′ = cos x − sin x = 0 at π/4, where f = √2; the ends give 1 and −1.'}; }
+    ])()],
+    optim: ['Optimisation problems', () => pick([
+      () => { const s = 6 * ri(1, 5); return {q: `Squares of side x are cut from the corners of a ${s} cm square sheet to fold an open box. Which x gives the largest volume (cm)?`, kind: 'num', ans: s / 6, why: `V = x(${s} − 2x)², V′ = (${s} − 2x)(${s} − 6x) = 0 at x = ${s / 6}.`}; },
+      () => { const n = 2 * ri(3, 20); return {q: `Two positive numbers add to ${n}. What is the largest possible product?`, kind: 'num', ans: n * n / 4, why: `P = x(${n} − x), P′ = ${n} − 2x = 0 at x = ${n / 2}.`}; },
+      () => { const p = 4 * ri(3, 15); return {q: `A rectangle has perimeter ${p} m. What is the largest area it can have (m²)?`, kind: 'num', ans: p * p / 16, why: `A = x(${p / 2} − x) is largest at x = ${p / 4}: a square.`}; },
+      () => { const a = 2 * ri(2, 10); return {q: `Find the minimum of x + ${a * a / 4}/x for x > 0.`, kind: 'num', ans: a, why: `f′ = 1 − ${a * a / 4}/x² = 0 at x = ${a / 2}; f = ${a / 2} + ${a / 2}.`}; }
+    ])()]
+  },
+  world: [
+    ['Business', 'Marginal cost and marginal revenue are derivatives. Profit is largest where they are equal, which is where the derivative of profit is zero.'],
+    ['Packaging', 'Can makers choose the height and radius that use the least metal for a given volume. The calculus answer is height = diameter.'],
+    ['Medicine', 'Drug doses are timed using the rate at which the concentration in blood rises and falls, so the peak stays below a toxic level.'],
+    ['Machine learning', 'Gradient descent finds the bottom of an error surface by stepping against the derivative, thousands of times.']
+  ],
+  init() {
+    const g = sliders(['bs', 'bx'], v => { BV = v; drawBox(); }); BV = g(); drawBox();
+    buttons('bBest', ['Jump to the best cut'], () => { $('bx').value = BV.bs / 6; $('bx').dispatchEvent(new Event('input')); });
+    const l = sliders(['lx'], drawLad); drawLad(l());
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>

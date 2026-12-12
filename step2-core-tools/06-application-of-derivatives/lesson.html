@@ -1,0 +1,56 @@
+<!-- @meta {
+"title": "Step 2, Lesson 6: Application of derivatives",
+"search": "An interactive maths lesson on applications of derivatives: rate of change, related rates, increasing and decreasing functions, critical points, local maxima and minima, the first and second derivative tests, and absolute maxima and minima on a closed interval. Fold an open box from a square sheet and find the cut that holds the most, with the volume graph coloured where it rises and falls. Includes a sliding ladder with related rates, endless practice, code in Python, JavaScript and Rust, and Fermat's method of maxima and minima.",
+"kicker": "Step 2, Core tools · Lesson 6 of 13 · NCERT Class 12, Chapter 6",
+"intro": "The derivative tells you how fast something changes. Where it is positive the function climbs, where it is negative it falls, and where it is zero the function may be at a peak or a valley. Cut squares from the corners of a sheet, fold up the sides, and find the box that holds the most.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 3, −1/2 or 6.28 (decimals to 2 places are fine), or expressions like 4π.",
+"exercises": "Exercises 6.1 to 6.3 and the Miscellaneous Exercise",
+"worldTitle": "The sliding ladder",
+"codeIntro": "Python finds critical points by scanning for sign changes in f′ and solves the box and the drinks-can problems. JavaScript prices coffee for the biggest profit with marginal profit and gradient ascent. Rust runs Newton's method, which rides tangent lines down to a root.",
+"next": "<b>Next:</b> Lesson 7, Integrals. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gbox" aria-label="Square sheet with corner squares cut out, and the folded box"></svg>
+<svg id="gv6" aria-label="Graph of the volume against the cut size, coloured where it rises and falls"></svg>
+</div>
+<div>
+<label>Sheet side s (cm) <input type="range" id="bs" min="6" max="30" step="1" value="18"> <output id="bsO"></output></label>
+<label>Cut x (cm) <input type="range" id="bx" min="0" max="15" step="0.1" value="1.5"> <output id="bxO"></output></label>
+<div class="kv" id="bKv"></div>
+<p class="mute" style="font-size:14px">V(x) = x(s − 2x)². The curve is <span class="chipA">rising</span> where V′(x) &gt; 0 and <span class="chipB">falling</span> where V′(x) &lt; 0. The peak is where V′(x) = 0 and V″(x) &lt; 0.</p>
+<div class="ops" id="bBest"></div>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Related rates</h3>
+<p>A 5 m ladder leans on a wall. Its foot is pulled away at a steady 0.5 m/s. How fast does the top slide down? From x² + y² = 25, differentiating in time gives 2x dx/dt + 2y dy/dt = 0, so dy/dt = −(x/y) dx/dt.</p>
+<label>Foot distance x (m) <input type="range" id="lx" min="0.5" max="4.9" step="0.05" value="3"> <output id="lxO"></output></label>
+<div class="kv" id="lKv"></div>
+<p class="mute" style="font-size:14px">The foot moves at a constant speed, but the top speeds up without limit as it nears the floor. Real ladders lose contact with the wall before that.</p>
+</div>
+<div><svg id="glad" aria-label="Ladder against a wall"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>maximise(f, a, b)</code> that checks the ends and every critical point. Test it on five problems from Exercise 6.3.</li>
+<li>Find the shape of the 1-litre cylindrical can with the least metal. Then add a cost for the seams and see how the best shape shifts.</li>
+<li>Use Newton's method to solve cos x = x. How many steps does it take from x = 1 to reach 12 correct digits?</li>
+<li>Stretch: implement gradient descent for a function of two variables, f(x, y) = (x − 1)² + 3(y + 2)², and watch it walk to the minimum.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Fermat, about 1636</h2>
+<blockquote>Pierre de Fermat's <i>Methodus ad disquirendam maximam et minimam</i> (Method for finding maxima and minima) set f(x + e) "adequal" to f(x), divided by e, and then let e vanish.</blockquote>
+<p>Fermat's first example was to split a line of length b into two parts whose product is as large as possible. His method of comparing f(x) with f(x + e) is the derivative in all but name, decades before Newton and Leibniz. Leibniz's 1684 paper <i>Nova Methodus pro Maximis et Minimis</i> (A new method for maxima and minima) then made it a routine: set dy/dx = 0.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/">Fermat at MacTutor</a> · <a href="https://www.maa.org/press/periodicals/convergence/an-investigation-of-historical-geometric-constructions-fermats-method-of-maxima-and-minima">Fermat's method at MAA Convergence</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/">Leibniz at MacTutor</a></p>
+</div>
+<div>
+<h3>Nature optimises too</h3>
+<p>Fermat also found that light travels between two points along the path that takes the least time. From that one principle you can derive the law of refraction, which is why a straw looks bent in water.</p>
+<p>Today the same idea, "find where the derivative is zero", runs airline scheduling, power-grid planning and the training of every neural network.</p>
+</div>

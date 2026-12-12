@@ -28,6 +28,7 @@ setTimeout(() => {
   for (const b of d.querySelectorAll('#play button')) b.click();
   for (const r of d.querySelectorAll('#play input[type=range], #world input[type=range]')) { r.value = r.max; r.dispatchEvent(new w.Event('input')); r.value = r.min; r.dispatchEvent(new w.Event('input')); }
   const arr = [...qs]; console.log('questions sampled:', arr.length);
+  if (process.argv[3]) arr.filter(q => q.includes(process.argv[3])).forEach(q => console.log('    ' + q));
   for (const t of d.querySelectorAll('#topics button')) { const ex = arr.filter(q => q.startsWith(t.textContent + ' |')); if (ex.length) console.log(' ', ex[0].slice(0, 160)); }
   console.log('hero text:', d.getElementById('play').textContent.replace(/\s+/g, ' ').slice(0, 200));
   console.log('code langs:', d.getElementById('langTabs').textContent);
