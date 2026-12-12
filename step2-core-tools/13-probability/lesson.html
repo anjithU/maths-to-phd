@@ -1,0 +1,55 @@
+<!-- @meta {
+"title": "Step 2, Lesson 13: Probability",
+"search": "An interactive maths lesson on probability: conditional probability, its properties, the multiplication theorem, independent events, partitions of the sample space, the theorem of total probability, and Bayes' theorem. Set a disease's rarity and a test's accuracy and see, on a grid of a thousand people, why most positive results can be false alarms. Includes a playable Monty Hall game, endless practice, code in Python, JavaScript and C++, and Thomas Bayes' 1763 essay.",
+"kicker": "Step 2, Core tools · Lesson 13 of 13 · NCERT Class 12, Chapter 13",
+"intro": "New information changes probabilities. P(A | B) is the chance of A once you know B happened: you shrink the sample space to B. Bayes' theorem turns it around, from P(positive | disease) to the question a patient actually asks, P(disease | positive). The answer often surprises doctors.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type fractions like 2/5 or decimals like 0.4 (decimals to 2 places are fine).",
+"exercises": "Exercises 13.1 to 13.3 and the Miscellaneous Exercise",
+"worldTitle": "Should you switch doors?",
+"codeIntro": "Python counts conditional probabilities exactly, checks independence, and works through a medical test with Bayes' theorem and a million-person simulation. JavaScript builds a small spam filter with naive Bayes. C++ settles the Monty Hall problem by playing it a million times.",
+"next": "<b>Step 2 complete.</b> Next is Step 3, the university bridge: proofs, linear algebra and real analysis. Before moving on, reach 80% on every practice topic here."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gb13" aria-label="Grid of 1000 people coloured by disease and test result"></svg>
+</div>
+<div>
+<label>How common is the disease? (per 1000) <input type="range" id="bp" min="1" max="200" step="1" value="10"> <output id="bpO"></output></label>
+<label>Sensitivity P(+ | ill) (%) <input type="range" id="bs" min="50" max="100" step="1" value="95"> <output id="bsO"></output></label>
+<label>False positive rate P(+ | healthy) (%) <input type="range" id="bf" min="0" max="30" step="0.5" value="5"> <output id="bfO"></output></label>
+<div class="kv" id="bKv13"></div>
+<p class="mute" style="font-size:14px"><span style="color:var(--hit);font-weight:700">■</span> ill and positive · <span style="color:var(--b);font-weight:700">■</span> healthy but positive · <span style="color:var(--a);font-weight:700">■</span> ill but missed · grey: healthy and negative. P(ill | +) = red ÷ (red + blue).</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>The Monty Hall game</h3>
+<p>A car is behind one of three doors and goats are behind the others. Pick a door. The host, who knows where the car is, opens another door with a goat and offers you the chance to switch. Play many rounds both ways and watch the win rates.</p>
+<div class="ops" id="mhAct"></div>
+<p id="mhMsg" style="font-size:17px;min-height:2.6em"></p>
+<div class="kv" id="mhKv"></div>
+<div class="ops" id="mhAuto"></div>
+</div>
+<div><svg id="gmh" aria-label="Three doors"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>bayes(prior, sensitivity, false_pos)</code> and reproduce every Bayes example in the chapter. Then apply it twice for two independent positive tests.</li>
+<li>Simulate the birthday problem: how many people do you need for a 50% chance that two share a birthday? Compare with the exact product formula.</li>
+<li>Extend the spam filter in the JavaScript file to train on a real dataset (for example the SMS Spam Collection) and measure its accuracy.</li>
+<li>Stretch: play Monty Hall with 100 doors where the host opens 98. Predict the switching win rate with Bayes first, then simulate.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Thomas Bayes, 1763</h2>
+<blockquote>"Given the number of times in which an unknown event has happened and failed: Required the chance that the probability of its happening in a single trial lies somewhere between any two degrees of probability that can be named."</blockquote>
+<p>That is the problem stated at the start of <i>An Essay towards solving a Problem in the Doctrine of Chances</i>, by the Reverend Thomas Bayes. He never published it; his friend Richard Price found it among his papers and sent it to the Royal Society two years after Bayes died. Pierre-Simon Laplace independently found the general form in 1774 and used it to estimate, among other things, the mass of Saturn.</p>
+<p><a href="https://royalsocietypublishing.org/doi/10.1098/rstl.1763.0053">Bayes' essay in the Philosophical Transactions</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Bayes/">Bayes at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Laplace/">Laplace at MacTutor</a></p>
+</div>
+<div>
+<h3>The puzzle that fooled mathematicians</h3>
+<p>When Marilyn vos Savant answered the Monty Hall question "switch" in <i>Parade</i> magazine in 1990, thousands of readers wrote in to say she was wrong, many of them with PhDs. Even Paul Erdős was only convinced after watching a computer simulation. The key is that the host's choice is not random: he knows where the car is, and that knowledge is information.</p>
+</div>
