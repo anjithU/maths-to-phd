@@ -384,7 +384,8 @@ function drawD() {
   g.draw();
   $('dMat').innerHTML = mm(`Δ = | ${m.map(r => r.join('  ')).join(' ; ')} |`);
   const [[x1, y1], [x2, y2], [x3, y3]] = TRI;
-  kv('dKv', [['Expand row 1', `${x1}(${y2} − (${y3})) − (${y1})(${x2} − (${x3})) + 1(${x2}·${y3} − (${x3})·${y2})`], ['Δ', String(D)], ['Area = ½|Δ|', D ? `${Math.abs(D) / 2} square units` : '0, the points are collinear'], ['Direction', D > 0 ? 'Anticlockwise P → Q → R' : D < 0 ? 'Clockwise P → Q → R' : 'No turn at all']].map(([k, v]) => [k, mm(v)]));
+  $('dMat').innerHTML += `<div class="mute" style="font-size:15px">${mm(`Expand row 1: ${x1}(${y2} − (${y3})) − (${y1})(${x2} − (${x3})) + 1(${x2}·${y3} − (${x3})·${y2})`)}</div>`;
+  kv('dKv', [['Δ', String(D)], ['Area = ½|Δ|', D ? `${Math.abs(D) / 2} square units` : '0, the points are collinear'], ['Turn', D > 0 ? 'Anticlockwise' : D < 0 ? 'Clockwise' : 'No turn']].map(([k, v]) => [k, mm(v)]));
 }
 function drawCr(v) {
   const {ca1: a1, cb1: b1, cc1: c1, ca2: a2, cb2: b2, cc2: c2} = v, g = graph($('gcr'), [-8, 8], [-8, 8], 500);
@@ -460,7 +461,7 @@ const L = {
     const svg = $('gd4');
     svg.addEventListener('pointerdown', e => { if (!G4) return; const r = svg.getBoundingClientRect(), x = G4.IX((e.clientX - r.left) / r.width * 600), y = G4.IY((e.clientY - r.top) / r.height * 500); let best = 1e9; TRI.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < best) { best = d; drag = i; } }); });
     draggable(svg, () => G4, (x, y) => { TRI[drag] = [Math.max(-6, Math.min(6, Math.round(x))), Math.max(-5, Math.min(5, Math.round(y)))]; drawD(); });
-    buttons('dPre', DPRE.map(p => p[0]), i => { TRI = DPRE[i][1].map(p => p.slice()); drawD(); });
+    buttons('dPre', DPRE.map(p => p[0]), i => { TRI = DPRE[i][1].map(p => p.slice()); drawD(); }, -1);
     drawD();
     const g = sliders(['ca1', 'cb1', 'cc1', 'ca2', 'cb2', 'cc2'], drawCr); drawCr(g());
   }

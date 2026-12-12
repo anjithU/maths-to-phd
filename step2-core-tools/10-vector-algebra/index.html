@@ -454,7 +454,7 @@ const L = {
     buttons('vOp', VOPS, i => { vop = i; drawV(); }, vop);
     drawV();
     const g = sliders(['ph10', 'pv10', 'wv10', 'wd10'], drawPlane); drawPlane(g());
-    buttons('pFix', ['Find the heading to fly due north'], () => { const v = g(), w = v.wv10, wd = v.wd10, s = v.pv10, e = w * Math.sin(wd * deg); if (Math.abs(e) > s) return; const h = Math.round((Math.asin(-e / s) / deg + 360) % 360); $('ph10').value = h; $('ph10').dispatchEvent(new Event('input')); });
+    buttons('pFix', ['Find the heading to fly due north'], () => { const v = g(), w = v.wv10, wd = v.wd10, s = v.pv10, e = w * Math.sin(wd * deg); if (Math.abs(e) > s) return; const h = Math.round((Math.asin(-e / s) / deg + 360) % 360); $('ph10').value = h; $('ph10').dispatchEvent(new Event('input')); }, -1);
   }
 };
 

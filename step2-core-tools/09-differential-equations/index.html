@@ -453,7 +453,7 @@ const L = {
     const svg = $('gs9');
     buttons('sEq', EQS.map(e => e[0]), i => { ei = i; if (i === 2 && Math.abs(P9[1]) < 0.3) P9 = [-1, 2]; drawS(); }, ei);
     svg.addEventListener('click', e => { if (!G9) return; const r = svg.getBoundingClientRect(); const x = G9.IX((e.clientX - r.left) / r.width * 600), y = G9.IY((e.clientY - r.top) / r.height * 520); P9 = [Math.round(x * 4) / 4, Math.round(y * 4) / 4]; if (ei === 2 && P9[1] === 0) P9[1] = 0.25; drawS(); });
-    buttons('sClr', ['Reset start point'], () => { P9 = [-2, 0.5]; drawS(); });
+    buttons('sClr', ['Reset start point'], () => { P9 = [-2, 0.5]; drawS(); }, -1);
     const g = sliders(['sh'], v => { H9 = v.sh; drawS(); }); H9 = g().sh; drawS();
     const c = sliders(['c0', 'ca', 'ck'], drawCool); drawCool(c());
   }

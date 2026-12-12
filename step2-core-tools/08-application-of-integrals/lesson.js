@@ -73,7 +73,7 @@ const L = {
   init() {
     const setAB = ([a, b]) => { $('aa').value = a; $('ab').value = b; $('aa').dispatchEvent(new Event('input')); $('ab').dispatchEvent(new Event('input')); };
     buttons('aPair', PAIRS.map(p => p[0]), i => { pi8 = i; setAB(PAIRS[i][3]); }, pi8);
-    buttons('aSnap', ['Snap to meeting points'], () => setAB(PAIRS[pi8][3]));
+    buttons('aSnap', ['Snap to meeting points'], () => setAB(PAIRS[pi8][3]), -1);
     const g = sliders(['aa', 'ab'], v => { AV = v; drawA(); }); AV = g(); drawA();
     const w = sliders(['gk'], drawG); drawG(w());
   }

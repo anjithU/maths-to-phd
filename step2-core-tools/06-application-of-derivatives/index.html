@@ -369,7 +369,7 @@ function mcq(q, right, wrongs, why) { const opts = shuffle([...new Set([right, .
 let BV = {bs: 18, bx: 1.5};
 function drawBox() {
   const s = BV.bs, x = Math.min(BV.bx, s / 2 - 0.05), V = t => t * (s - 2 * t) ** 2, dV = t => (s - 2 * t) * (s - 6 * t), best = s / 6;
-  const g = graph($('gbox'), [-1, s + 1 + s * 0.9], [-1, s + 1], 260);
+  const g = graph($('gbox'), [-1, s + 1 + s * 0.9], [-1, s + 1], Math.round(540 * (s + 2) / (1.9 * s + 2)) + 60);
   g.poly([[0, 0], [s, 0], [s, s], [0, s]], 'var(--line)', 'var(--ink)', 0.5);
   [[0, 0], [s - x, 0], [0, s - x], [s - x, s - x]].forEach(([a, b]) => g.poly([[a, b], [a + x, b], [a + x, b + x], [a, b + x]], 'var(--bg)', 'var(--hit)', 1));
   const ox = s + 2, w = (s - 2 * x) * 0.55, hgt = x * 0.9, dx = w * 0.45, dy = w * 0.3, y0 = s * 0.15;
@@ -445,7 +445,7 @@ const L = {
   ],
   init() {
     const g = sliders(['bs', 'bx'], v => { BV = v; drawBox(); }); BV = g(); drawBox();
-    buttons('bBest', ['Jump to the best cut'], () => { $('bx').value = BV.bs / 6; $('bx').dispatchEvent(new Event('input')); });
+    buttons('bBest', ['Jump to the best cut'], () => { $('bx').value = BV.bs / 6; $('bx').dispatchEvent(new Event('input')); }, -1);
     const l = sliders(['lx'], drawLad); drawLad(l());
   }
 };

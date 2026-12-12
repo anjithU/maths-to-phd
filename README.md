@@ -50,6 +50,24 @@ originals/           reading notes on the original texts
 | 13 | [Statistics](step1-foundations/13-statistics) | [open](https://claude.ai/artifact/1qGYznMcVvEJpPrpsV9vth) | Pearson, 1894 |
 | 14 | [Probability](step1-foundations/14-probability) | [open](https://claude.ai/artifact/EnrzZqQewNmwxsWQkGSaDM) | Pascal and Fermat, 1654; Kolmogorov 1933 |
 
+## Step 2 lessons (NCERT Class 12)
+
+| # | Lesson | Interactive | Original text |
+|---|---|---|---|
+| 1 | [Relations and functions](step2-core-tools/01-relations-functions) | [open](https://claude.ai/artifact/TKkveSgWbEDe3ktBxaZ5r2) | Dedekind, 1888 |
+| 2 | [Inverse trigonometric functions](step2-core-tools/02-inverse-trigonometric) | [open](https://claude.ai/artifact/FMWcaxN7eqeFRkYPpiUuWc) | Mādhava; Herschel, 1813 |
+| 3 | [Matrices](step2-core-tools/03-matrices) | [open](https://claude.ai/artifact/7z9jPPdTxttZoQMiZ9yZ25) | Cayley, 1858 |
+| 4 | [Determinants](step2-core-tools/04-determinants) | [open](https://claude.ai/artifact/Mfz39mch8ZsTMShpj9ST8A) | Seki and Leibniz, 1683 |
+| 5 | [Continuity and differentiability](step2-core-tools/05-continuity-differentiability) | [open](https://claude.ai/artifact/9yw9c6x1jaFxJZbeT9mqYK) | Cauchy, 1821 |
+| 6 | [Application of derivatives](step2-core-tools/06-application-of-derivatives) | [open](https://claude.ai/artifact/TF5771RKfGaDTZ6AWm29AG) | Fermat, c. 1636 |
+| 7 | [Integrals](step2-core-tools/07-integrals) | [open](https://claude.ai/artifact/DBeiJNxfr8PHvzuG8KLVvS) | Leibniz, 1686; Archimedes |
+| 8 | [Application of integrals](step2-core-tools/08-application-of-integrals) | [open](https://claude.ai/artifact/DNM7yu8mi6mLrFofnjMGPi) | Archimedes, Measurement of a Circle |
+| 9 | [Differential equations](step2-core-tools/09-differential-equations) | [open](https://claude.ai/artifact/E9zu6F24Jna7rvh4PWQ4ao) | Newton, 1671; Leibniz, 1691 |
+| 10 | [Vector algebra](step2-core-tools/10-vector-algebra) | [open](https://claude.ai/artifact/TQnEUifQkt9ByWyz1AERYX) | Hamilton and Grassmann, 1843–44 |
+| 11 | [Three dimensional geometry](step2-core-tools/11-three-dimensional-geometry) | [open](https://claude.ai/artifact/UAsLxTpffMRLsVQCDmPnXk) | Clairaut, 1731; Euler, 1748 |
+| 12 | [Linear programming](step2-core-tools/12-linear-programming) | [open](https://claude.ai/artifact/Vidv1TDdaaxN1wSpcLt6CT) | Kantorovich, 1939; Dantzig, 1947 |
+| 13 | [Probability](step2-core-tools/13-probability) | [open](https://claude.ai/artifact/ReBNk7wbiBJgrexs7JLcfr) | Bayes, 1763 |
+
 ## Building a lesson
 
-Lessons 2 to 14 share one engine in `engine/` (styles, practice generator, graphs, code tabs). Edit a lesson's `lesson.html` and `lesson.js`, then run `python3 engine/build.py <lesson folder>` to rebuild its `index.html`.
+Step 1 lessons 2 to 14 and all Step 2 lessons share one engine in `engine/` (styles, practice generator, graphs, code tabs). Edit a lesson's `lesson.html` and `lesson.js`, then run `python3 engine/build.py <lesson folder>` to rebuild its `index.html`.

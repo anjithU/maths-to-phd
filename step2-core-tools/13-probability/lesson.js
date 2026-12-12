@@ -84,8 +84,8 @@ const L = {
   init() {
     const g = sliders(['bp', 'bs', 'bf'], drawB); drawB(g());
     $('gmh').addEventListener('click', e => { const r = e.target.closest('rect[data-d]'); if (r) choose(+r.dataset.d); });
-    buttons('mhAct', ['New round'], newRound);
-    buttons('mhAuto', ['Play 100 rounds staying', 'Play 100 rounds switching'], i => { for (let k = 0; k < 100; k++) { const car = ri(0, 2), p = ri(0, 2), key = i ? 'swap' : 'stay'; MS[key][1]++; if (i ? p !== car : p === car) MS[key][0]++; } drawMH(); });
+    buttons('mhAct', ['New round'], newRound, -1);
+    buttons('mhAuto', ['Play 100 rounds staying', 'Play 100 rounds switching'], i => { for (let k = 0; k < 100; k++) { const car = ri(0, 2), p = ri(0, 2), key = i ? 'swap' : 'stay'; MS[key][1]++; if (i ? p !== car : p === car) MS[key][0]++; } drawMH(); }, -1);
     newRound();
   }
 };
