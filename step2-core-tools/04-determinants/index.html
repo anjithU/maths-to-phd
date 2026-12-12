@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 2, Lesson 4: Determinants</title>
+<meta name="claude:search" content="An interactive maths lesson on determinants: 2 by 2 and 3 by 3 determinants, area of a triangle, minors and cofactors, adjoint and inverse of a matrix, and solving systems of linear equations, including consistent and inconsistent systems. Drag the corners of a triangle and watch the determinant give its area and detect when the points are in line. Includes two crossing lines solved by Cramer's rule, endless practice, code in Python, JavaScript and Rust, and the history from Seki Takakazu and Leibniz to Cauchy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 2, Core tools · Lesson 4 of 13 · NCERT Class 12, Chapter 4</p>
+<h1>Step 2, Lesson 4: Determinants</h1>
+<p>A determinant is one number squeezed out of a square matrix. It tells you how much the matrix stretches area, whether it can be undone, and whether a system of equations has a single answer. Drag the corners of the triangle and watch it measure area.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="gd4" aria-label="Triangle with three draggable corners on a grid"></svg>
+<p class="mute" style="font-size:14px">Drag any corner. Corners snap to whole numbers.</p>
+</div>
+<div>
+<div id="dMat" style="font-size:20px;line-height:1.6"></div>
+<div class="kv" id="dKv"></div>
+<p class="mute" style="font-size:14px">Area = ½ |Δ|. The sign of Δ says which way you go round: positive anticlockwise, negative clockwise. When Δ = 0 the three points are in one straight line.</p>
+<div class="ops" id="dPre"></div>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type numbers like −7 or 61/2, or a matrix as its entries row by row, like (1, 2, 3, 4). For a solution (x, y) type (2, 3). Then do the exercises in your textbook: Exercises 4.1 to 4.5 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>Where do two roads cross?</h2>
+<div class="two">
+<div>
+<h3>Two equations, two roads</h3>
+<p>Each equation ax + by = c is a straight road. Where they cross is the solution. Cramer's rule finds it with three determinants: x = D<sub>x</sub>/D and y = D<sub>y</sub>/D. When D = 0 the roads are parallel: either they never meet (inconsistent) or they are the same road (infinitely many solutions).</p>
+<label>a₁ <input type="range" id="ca1" min="-4" max="4" step="1" value="2"> <output id="ca1O"></output></label>
+<label>b₁ <input type="range" id="cb1" min="-4" max="4" step="1" value="3"> <output id="cb1O"></output></label>
+<label>c₁ <input type="range" id="cc1" min="-12" max="12" step="1" value="8"> <output id="cc1O"></output></label>
+<label>a₂ <input type="range" id="ca2" min="-4" max="4" step="1" value="1"> <output id="ca2O"></output></label>
+<label>b₂ <input type="range" id="cb2" min="-4" max="4" step="1" value="-1"> <output id="cb2O"></output></label>
+<label>c₂ <input type="range" id="cc2" min="-12" max="12" step="1" value="-1"> <output id="cc2O"></output></label>
+<div class="kv" id="crKv"></div>
+</div>
+<div><svg id="gcr" aria-label="Two lines and their crossing point"></svg></div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>Python computes determinants, adjoints and inverses exactly with fractions and checks the textbook's properties. JavaScript measures a field with the surveyor's shoelace formula. Rust solves a mixing problem as X = A⁻¹B.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Write <code>det(A)</code> for any n × n matrix by expanding along a row. Time it for n = 8, 9, 10. Why does it slow down so fast? (Count the terms: n!.)</li>
+<li>Write a faster determinant using row operations (Gaussian elimination). Compare the speed with your first version.</li>
+<li>Use the shoelace formula to find the area of your campus or a park from coordinates on an online map.</li>
+<li>Stretch: find the inverse of a 4 × 4 matrix with the adjoint method and check that A A⁻¹ = I.</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Seki and Leibniz, 1683</h2>
+<blockquote>In the same year, on opposite sides of the world, Seki Takakazu in Japan and Gottfried Leibniz in Germany both wrote down determinants to decide whether a system of equations can be solved.</blockquote>
+<p>Seki's <i>Kai Fukudai no Hō</i> (Method of solving the dissimulated problems, 1683) gave rules for expanding determinants up to 5 × 5. Leibniz described the same idea in a 1693 letter to l'Hôpital, using numbered coefficients like "10, 11, 12" that are the ancestors of a<sub>ij</sub>. Gabriel Cramer published his rule in 1750, and Augustin-Louis Cauchy gave the modern theory and the name "determinant" in 1812, including |AB| = |A||B|.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/">Matrices and determinants at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Seki/">Seki at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cramer/">Cramer at MacTutor</a></p>
+</div>
+<div>
+<h3>Why it matters later</h3>
+<p>Determinants come back everywhere: the Jacobian determinant changes variables in multiple integrals, the characteristic equation |A − λI| = 0 finds eigenvalues, and in physics the determinant of a transformation tells you whether it preserves volume.</p>
+<p>Historically determinants came first and matrices about 150 years later, which is the reverse of the order you learn them in.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>Next:</b> Lesson 5, Continuity and differentiability. Before moving on, reach 80% on every practice topic.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"js": "// Step 2, Lesson 4: land surveying with determinants.\n// A surveyor walks round a plot and records the corners. The shoelace formula\n// adds the 2 × 2 determinants of consecutive corners; half of it is the area.\n\nconst det2 = ([x1, y1], [x2, y2]) => x1 * y2 - x2 * y1;\n\nfunction shoelace(pts) {\n  let s = 0;\n  for (let i = 0; i < pts.length; i++) s += det2(pts[i], pts[(i + 1) % pts.length]);\n  return s / 2; // positive when the corners go anticlockwise\n}\n\n// Triangle area with the 3 × 3 determinant from the textbook\nfunction det3(m) {\n  return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])\n       - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])\n       + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);\n}\nconst tri = (p, q, r) => Math.abs(det3([[...p, 1], [...q, 1], [...r, 1]])) / 2;\n\nconst plot = [[0, 0], [40, 0], [55, 30], [20, 45], [-5, 25]]; // metres\nconst a = shoelace(plot);\nconsole.log(`Plot corners: ${plot.map(p => `(${p})`).join(' ')}`);\nconsole.log(`Signed area: ${a} m² (${a > 0 ? 'anticlockwise' : 'clockwise'} walk)`);\nconsole.log(`Area: ${Math.abs(a)} m² = ${(Math.abs(a) / 4046.86).toFixed(3)} acres`);\n\n// Split into triangles from the first corner and check they add up\nlet total = 0;\nfor (let i = 1; i < plot.length - 1; i++) total += tri(plot[0], plot[i], plot[i + 1]);\nconsole.log(`Sum of fan triangles: ${total} m²`);\n\n// Are three fence posts in a straight line? Area zero means yes.\nfor (const [p, q, r] of [[[0, 0], [10, 4], [25, 10]], [[0, 0], [10, 4], [25, 11]]])\n  console.log(`Posts (${p}) (${q}) (${r}): ${tri(p, q, r) === 0 ? 'in line' : `off line, triangle area ${tri(p, q, r)}`}`);\n\n// Cramer's rule for 2 equations: where do two straight roads cross?\n// 2x + 3y = 120 and x - y = 10\nconst [a1, b1, c1, a2, b2, c2] = [2, 3, 120, 1, -1, 10];\nconst D = det2([a1, b1], [a2, b2]);\nconsole.log(`Roads cross at x = ${det2([c1, b1], [c2, b2]) / D}, y = ${det2([a1, c1], [a2, c2]) / D}`);\n", "py": "\"\"\"Step 2, Lesson 4: Determinants, written by hand with exact fractions.\"\"\"\nfrom fractions import Fraction as F\n\n\ndef minor(A, i, j):\n    \"\"\"Delete row i and column j.\"\"\"\n    return [row[:j] + row[j + 1:] for k, row in enumerate(A) if k != i]\n\n\ndef det(A):\n    \"\"\"Expand along the first row (works for any square size).\"\"\"\n    if len(A) == 1:\n        return A[0][0]\n    return sum((-1) ** j * A[0][j] * det(minor(A, 0, j)) for j in range(len(A)))\n\n\ndef cofactor(A, i, j):\n    return (-1) ** (i + j) * det(minor(A, i, j))\n\n\ndef adj(A):\n    \"\"\"Adjoint: transpose of the matrix of cofactors.\"\"\"\n    n = len(A)\n    return [[cofactor(A, j, i) for j in range(n)] for i in range(n)]\n\n\ndef inverse(A):\n    d = det(A)\n    if d == 0:\n        raise ValueError(\"singular matrix: |A| = 0, no inverse\")\n    return [[F(x, d) for x in row] for row in adj(A)]\n\n\ndef mul(A, B):\n    return [[sum(a * b for a, b in zip(r, c)) for c in zip(*B)] for r in A]\n\n\ndef solve(A, b):\n    \"\"\"X = A⁻¹ B for a system AX = B.\"\"\"\n    return [row[0] for row in mul(inverse(A), [[x] for x in b])]\n\n\ndef area(p, q, r):\n    \"\"\"Area of a triangle from the 3 × 3 determinant with a column of 1s.\"\"\"\n    return abs(F(det([[p[0], p[1], 1], [q[0], q[1], 1], [r[0], r[1], 1]]), 2))\n\n\ndef show(M):\n    return \"[\" + \", \".join(\"[\" + \", \".join(str(x) for x in r) + \"]\" for r in M) + \"]\"\n\n\nif __name__ == \"__main__\":\n    A = [[1, -1, 2], [0, 2, -3], [3, -2, 4]]\n    print(\"A        =\", show(A))\n    print(\"|A|      =\", det(A))\n    print(\"adj A    =\", show(adj(A)))\n    print(\"A⁻¹      =\", show(inverse(A)))\n    print(\"A·A⁻¹    =\", show(mul(A, inverse(A))), \"(the identity)\")\n\n    # Property checks on the textbook's list\n    B = [[2, 1, 0], [1, 3, -1], [0, 4, 5]]\n    At = [list(c) for c in zip(*A)]\n    print(\"|Aᵀ| = |A|        :\", det(At) == det(A))\n    print(\"|AB| = |A||B|     :\", det(mul(A, B)) == det(A) * det(B))\n    print(\"swap rows flips   :\", det([A[1], A[0], A[2]]) == -det(A))\n    print(\"equal rows give 0 :\", det([A[0], A[0], A[2]]) == 0)\n    print(\"A adj A = |A| I   :\", mul(A, adj(A)) == [[det(A) * (i == j) for j in range(3)] for i in range(3)])\n\n    # NCERT style system: x - y + 2z = 7, 3x + 4y - 5z = -5, 2x - y + 3z = 12\n    S = [[1, -1, 2], [3, 4, -5], [2, -1, 3]]\n    print(\"solve  ->\", [str(v) for v in solve(S, [7, -5, 12])])\n\n    print(\"area of (3,8), (-4,2), (5,1) =\", area((3, 8), (-4, 2), (5, 1)))\n    print(\"collinear (1,2), (3,6), (5,10)?\", area((1, 2), (3, 6), (5, 10)) == 0)\n", "rs": "// Step 2, Lesson 4: a mixing problem solved as AX = B with X = A⁻¹B.\n// A shop sells three snack packs. Each pack holds different amounts of\n// nuts, raisins and oats. Given how much of each was used in a day,\n// how many of each pack were sold?\n\ntype M3 = [[f64; 3]; 3];\n\nfn det(a: &M3) -> f64 {\n    a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1])\n        - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])\n        + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0])\n}\n\nfn cofactor(a: &M3, i: usize, j: usize) -> f64 {\n    // the 2 × 2 minor left after deleting row i and column j\n    let r: Vec<usize> = (0..3).filter(|&k| k != i).collect();\n    let c: Vec<usize> = (0..3).filter(|&k| k != j).collect();\n    let m = a[r[0]][c[0]] * a[r[1]][c[1]] - a[r[0]][c[1]] * a[r[1]][c[0]];\n    if (i + j) % 2 == 0 { m } else { -m }\n}\n\nfn inverse(a: &M3) -> Option<M3> {\n    let d = det(a);\n    if d.abs() < 1e-12 {\n        return None;\n    }\n    let mut inv = [[0.0; 3]; 3];\n    for i in 0..3 {\n        for j in 0..3 {\n            inv[i][j] = cofactor(a, j, i) / d; // adjoint is the transpose of cofactors\n        }\n    }\n    Some(inv)\n}\n\nfn main() {\n    // rows: grams of nuts, raisins, oats; columns: packs P, Q, R\n    let a: M3 = [[30.0, 20.0, 10.0], [10.0, 30.0, 20.0], [20.0, 10.0, 40.0]];\n    let used = [1150.0, 1150.0, 1550.0];\n    println!(\"|A| = {}\", det(&a));\n    match inverse(&a) {\n        Some(inv) => {\n            let x: Vec<f64> = (0..3).map(|i| (0..3).map(|k| inv[i][k] * used[k]).sum()).collect();\n            println!(\"Packs sold: P = {:.0}, Q = {:.0}, R = {:.0}\", x[0], x[1], x[2]);\n            for i in 0..3 {\n                let back: f64 = (0..3).map(|k| a[i][k] * x[k]).sum();\n                println!(\"  check row {}: {:.0} g (expected {})\", i + 1, back, used[i]);\n            }\n        }\n        None => println!(\"No unique answer: the determinant is zero.\"),\n    }\n\n    // A singular system: the third pack is just the first two mixed.\n    let s: M3 = [[1.0, 2.0, 3.0], [2.0, 1.0, 3.0], [1.0, 1.0, 2.0]];\n    println!(\"Second recipe |A| = {} so inverse exists: {}\", det(&s), inverse(&s).is_some());\n}\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => { if (r < 0 || r > n) return 0; r = Math.min(r, n - r); let c = 1; for (let i = 1; i <= r; i++) c = c * (n - r + i) / i; return Math.round(c); };
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= Math.max(1e-3 * Math.max(1, Math.abs(a)), 0.0051);
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([...new Set([right, ...wrongs])].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+let TRI = [[-3, -2], [4, -1], [1, 4]], G4, drag = 0;
+const det2 = (a, b, c, d) => a * d - b * c;
+const det3 = m => m[0][0] * det2(m[1][1], m[1][2], m[2][1], m[2][2]) - m[0][1] * det2(m[1][0], m[1][2], m[2][0], m[2][2]) + m[0][2] * det2(m[1][0], m[1][1], m[2][0], m[2][1]);
+const fm3 = m => '[' + m.map(r => '[' + r.join(', ') + ']').join(', ') + ']';
+const fm2 = m => `[[${m[0]}, ${m[1]}], [${m[2]}, ${m[3]}]]`;
+const fr2 = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(Math.abs(p), q) || 1; return q / g === 1 ? String(p / g) : `${p / g}/${q / g}`; };
+const DPRE = [['Right triangle', [[0, 0], [4, 0], [0, 3]]], ['Clockwise', [[0, 0], [0, 3], [4, 0]]], ['In a line', [[-4, -2], [0, 0], [4, 2]]], ['Big triangle', [[-5, -4], [5, -4], [0, 4]]]];
+function drawD() {
+  const g = G4 = graph($('gd4'), [-6, 6], [-5, 5], 500), m = TRI.map(p => [p[0], p[1], 1]), D = det3(m);
+  g.grid().axes(true, 2).poly(TRI, D ? 'var(--hit)' : 'var(--mute)', 'var(--ink)', 0.35);
+  TRI.forEach((p, i) => g.dot(p[0], p[1], ['var(--a)', 'var(--b)', 'var(--ink)'][i], 9).text(p[0] + 0.3, p[1] + 0.35, mm('PQR'[i] + `(${p[0]}, ${p[1]})`), 'var(--ink)', 'start', 15));
+  if (!D) g.line(TRI[0][0], TRI[0][1], TRI[2][0], TRI[2][1], 'var(--hit)', 3);
+  g.draw();
+  $('dMat').innerHTML = mm(`Δ = | ${m.map(r => r.join('  ')).join(' ; ')} |`);
+  const [[x1, y1], [x2, y2], [x3, y3]] = TRI;
+  kv('dKv', [['Expand row 1', `${x1}(${y2} − (${y3})) − (${y1})(${x2} − (${x3})) + 1(${x2}·${y3} − (${x3})·${y2})`], ['Δ', String(D)], ['Area = ½|Δ|', D ? `${Math.abs(D) / 2} square units` : '0, the points are collinear'], ['Direction', D > 0 ? 'Anticlockwise P → Q → R' : D < 0 ? 'Clockwise P → Q → R' : 'No turn at all']].map(([k, v]) => [k, mm(v)]));
+}
+function drawCr(v) {
+  const {ca1: a1, cb1: b1, cc1: c1, ca2: a2, cb2: b2, cc2: c2} = v, g = graph($('gcr'), [-8, 8], [-8, 8], 500);
+  g.grid(2).axes(true, 4);
+  const ln = (a, b, c, col) => { if (b) g.fn(x => (c - a * x) / b, col, 3.5); else if (a) g.line(c / a, -8, c / a, 8, col, 3.5); };
+  ln(a1, b1, c1, 'var(--a)'); ln(a2, b2, c2, 'var(--b)');
+  const D = det2(a1, b1, a2, b2), Dx = det2(c1, b1, c2, b2), Dy = det2(a1, c1, a2, c2);
+  let res;
+  if (D) { const x = Dx / D, y = Dy / D; g.dot(x, y, 'var(--hit)', 9); res = `One solution: x = ${fr2(Dx, D)}, y = ${fr2(Dy, D)}`; }
+  else if (!Dx && !Dy && (a1 || b1) && (a2 || b2)) res = 'D = 0 and Dₓ = D_y = 0: the same road, infinitely many solutions';
+  else res = 'D = 0: parallel roads, no solution (inconsistent)';
+  g.draw();
+  kv('crKv', [['Road 1', `${a1}x + ${b1}y = ${c1}`], ['Road 2', `${a2}x + ${b2}y = ${c2}`], ['D = |a b; a b|', String(D)], ['Dₓ, D_y', `${Dx}, ${Dy}`], ['Result', res]].map(([k, v]) => [k, mm(v.replace(/\+ -/g, '− '))]));
+}
+const r3 = () => range(0, 2).map(() => range(0, 2).map(() => ri(-3, 4)));
+const L = {
+  key: 'mtp-s2-l4',
+  langs: [['Python', 'py', 'python3 determinants.py'], ['JavaScript', 'js', 'node determinants.js'], ['Rust', 'rs', 'rustc determinants.rs && ./determinants']],
+  ideas: [
+    ['ad − bc', '2 × 2 determinant', '|a b; c d| = ad − bc. It is the area scale of the matrix as a transformation.'],
+    ['expand', '3 × 3 determinant', 'Expand along any row or column: each entry times its cofactor, with signs + − + .'],
+    ['|Aᵀ| = |A|', 'Properties', 'Swapping two rows flips the sign; two equal rows give 0; |kA| = kⁿ|A|; |AB| = |A||B|.'],
+    ['½|Δ|', 'Area of a triangle', 'Put the points in a 3 × 3 determinant with a column of 1s. Area = ½|Δ|; Δ = 0 means collinear.'],
+    ['Mᵢⱼ, Aᵢⱼ', 'Minors and cofactors', 'Minor Mᵢⱼ: delete row i and column j. Cofactor Aᵢⱼ = (−1)ⁱ⁺ʲ Mᵢⱼ.'],
+    ['adj A', 'Adjoint', 'The transpose of the matrix of cofactors. A(adj A) = |A| I.'],
+    ['A⁻¹', 'Inverse', 'A⁻¹ = adj A / |A|, which exists exactly when |A| ≠ 0 (A is non-singular).'],
+    ['X = A⁻¹B', 'Solving systems', 'Write the equations as AX = B. If |A| ≠ 0, X = A⁻¹B is the unique solution.'],
+    ['(adj A)B', 'Consistency', 'If |A| = 0: (adj A)B ≠ O means no solution; (adj A)B = O means none or infinitely many.']
+  ],
+  topics: {
+    d2: ['2 × 2 determinants', () => pick([
+      () => { const [a, b, c, d] = [ri(-6, 9), ri(-6, 9), ri(-6, 9), ri(-6, 9)]; return {q: `Find |${a} ${b}; ${c} ${d}|.`, kind: 'num', ans: a * d - b * c, why: `${a}×${d} − ${b}×${c} = ${a * d - b * c}.`}; },
+      () => { const a = ri(2, 5), b = ri(1, 9), x = ri(-6, 6), c = ri(1, 4); return {q: `Find x if |x ${b}; ${c} ${a}| = ${a * x - b * c}.`, kind: 'num', ans: x, why: `${a}x − ${b * c} = ${a * x - b * c}, so x = ${x}.`}; },
+      () => { const k = pick([2, 3]), x = k * ri(1, 3), c = x * x / k; return {q: `Find the positive x with |x ${k}; ${c} x| = 0.`, kind: 'num', ans: x, why: `x² − ${k} × ${c} = 0, so x² = ${x * x}.`}; }
+    ])()],
+    d3: ['3 × 3 determinants', () => pick([
+      () => { const m = r3(); return {q: `Find the determinant of ${mm(fm3(m))} (rows).`, kind: 'num', ans: det3(m), why: `Expand along row 1: ${m[0][0]}×(${det2(m[1][1], m[1][2], m[2][1], m[2][2])}) − ${m[0][1]}×(${det2(m[1][0], m[1][2], m[2][0], m[2][2])}) + ${m[0][2]}×(${det2(m[1][0], m[1][1], m[2][0], m[2][1])}).`}; },
+      () => { const a = ri(-4, 6), b = ri(-4, 6), c = riNZ(-4, 6), d = ri(-5, 5), e = ri(-5, 5), f = ri(-5, 5); return {q: `Find the determinant of the upper triangular matrix ${mm(fm3([[a, d, e], [0, b, f], [0, 0, c]]))}.`, kind: 'num', ans: a * b * c, why: 'For a triangular matrix the determinant is the product of the diagonal.'}; }
+    ])()],
+    props: ['Properties', () => pick([
+      () => { const D = riNZ(-6, 9), k = pick([2, 3, -1, -2]), n = pick([2, 3]); return {q: `A is ${n} × ${n} with |A| = ${D}. Find |${k}A|.`, kind: 'num', ans: k ** n * D, why: `Each of the ${n} rows is multiplied by ${k}, so |kA| = kⁿ|A| = ${k ** n} × ${D}.`}; },
+      () => { const D = riNZ(-6, 9), E = riNZ(-5, 6); return {q: `|A| = ${D} and |B| = ${E} (both 3 × 3). Find |AB|.`, kind: 'num', ans: D * E, why: '|AB| = |A||B|.'}; },
+      () => { const D = riNZ(-9, 9); return {q: `|A| = ${D}. Two rows of A are swapped. What is the new determinant?`, kind: 'num', ans: -D, why: 'A swap changes the sign.'}; },
+      () => { const D = riNZ(-6, 9); return {q: `A is 3 × 3 with |A| = ${D}. Find |adj A|.`, kind: 'num', ans: D * D, why: '|adj A| = |A|ⁿ⁻¹ = |A|² for n = 3.'}; },
+      () => mcq('A 3 × 3 matrix has two identical columns. Its determinant is', '0', ['1', 'Twice the diagonal product', 'Cannot tell'], 'Swapping the equal columns changes nothing yet flips the sign, so Δ = −Δ = 0.'),
+      () => { const m = r3(), k = riNZ(-3, 3); const n = m.map(r => r.slice()); n[1] = n[1].map((x, j) => x + k * m[0][j]); return {q: `|A| = ${det3(m)}. Add ${k} times row 1 to row 2. What is the new determinant?`, kind: 'num', ans: det3(n), why: 'Adding a multiple of one row to another does not change the determinant.'}; }
+    ])()],
+    area: ['Area of a triangle', () => pick([
+      () => { let P; do { P = range(0, 2).map(() => [ri(-6, 6), ri(-6, 6)]); } while (!det3(P.map(p => [...p, 1]))); const D = det3(P.map(p => [...p, 1])); return {q: `Find the area of the triangle with vertices (${P[0]}), (${P[1]}), (${P[2]}).`, kind: 'num', ans: Math.abs(D) / 2, why: `Δ = ${D}, and area = ½|Δ| = ${fr2(Math.abs(D), 2)}.`}; },
+      () => { const a = riNZ(-3, 3), b = ri(-3, 3), x1 = ri(-4, 0), x2 = ri(1, 4), x3 = ri(-5, 6); return {q: `Find k so that (${x1}, ${a * x1 + b}), (${x2}, ${a * x2 + b}) and (${x3}, k) are collinear.`, kind: 'num', ans: a * x3 + b, why: `The line through the first two points is y = ${a}x + ${b}; collinear means Δ = 0, so k = ${a * x3 + b}.`}; }
+    ])()],
+    cof: ['Minors and cofactors', () => { const m = r3(), i = ri(0, 2), j = ri(0, 2), sub = m.filter((_, r) => r !== i).map(r => r.filter((_, c) => c !== j)), M = det2(sub[0][0], sub[0][1], sub[1][0], sub[1][1]), C = (-1) ** (i + j) * M, w = Math.random() < 0.5;
+      return {q: `For ${mm(fm3(m))}, find the ${w ? 'minor' : 'cofactor'} of the entry in row ${i + 1}, column ${j + 1} (it is ${m[i][j]}).`, kind: 'num', ans: w ? M : C, why: `Delete row ${i + 1} and column ${j + 1}: |${sub[0].join(' ')}; ${sub[1].join(' ')}| = ${M}.${w ? '' : ` The sign is (−1)^${i + j + 2}, so the cofactor is ${C}.`}`}; }],
+    inv: ['Adjoint and inverse', () => pick([
+      () => { const [a, b, c, d] = [ri(-5, 6), ri(-5, 6), ri(-5, 6), ri(-5, 6)]; return {q: `A = ${mm(fm2([a, b, c, d]))}. Find adj A, entries row by row.`, kind: 'tuple', ans: [d, -b, -c, a], why: 'For 2 × 2: swap the diagonal, change the signs of the other two.'}; },
+      () => { let a, b, c, d, D; do { [a, b, c, d] = [ri(-4, 6), ri(-4, 6), ri(-4, 6), ri(-4, 6)]; D = a * d - b * c; } while (Math.abs(D) !== 1 && Math.abs(D) !== 2); return {q: `A = ${mm(fm2([a, b, c, d]))}. Find A⁻¹, entries row by row (fractions allowed).`, kind: 'tuple', ans: [d / D, -b / D, -c / D, a / D], why: `|A| = ${D}, so A⁻¹ = adj A / ${D} = ${mm(fm2([d, -b, -c, a]))} / ${D}.`}; },
+      () => { const a = ri(1, 4), b = ri(1, 4); return {q: `For which k is ${mm(fm2(['k', a * 2, b, 2]))} singular (no inverse)?`, kind: 'num', ans: a * b, why: `|A| = 2k − ${2 * a * b} = 0 gives k = ${a * b}.`}; }
+    ])()],
+    sys: ['Solving systems', () => pick([
+      () => { const x = ri(-5, 5), y = ri(-5, 5); let a, b, c, d; do { [a, b, c, d] = [riNZ(-4, 5), riNZ(-4, 5), riNZ(-4, 5), riNZ(-4, 5)]; } while (!det2(a, b, c, d)); const e = (p, q, r) => mm(`${p}x ${q < 0 ? '−' : '+'} ${Math.abs(q)}y = ${r}`);
+        return {q: `Solve ${e(a, b, a * x + b * y)} and ${e(c, d, c * x + d * y)}. Give (x, y).`, kind: 'tuple', ans: [x, y], why: `D = ${det2(a, b, c, d)}, so there is one solution; x = Dₓ/D = ${x}, y = D_y/D = ${y}.`}; },
+      () => { const a = riNZ(-4, 4), b = riNZ(-4, 4), k = pick([2, 3, -2]), c = ri(-6, 6), same = Math.random() < 0.5; const c2 = same ? k * c : k * c + riNZ(-3, 3);
+        return mcq(mm(`How many solutions: ${a}x + ${b}y = ${c} and ${k * a}x + ${k * b}y = ${c2}?`), same ? 'Infinitely many' : 'None', ['Exactly one', 'None', 'Infinitely many'], `D = 0, since the second left side is ${k} times the first. ${same ? 'The right sides match too, so it is the same line.' : 'The right sides do not match, so the lines are parallel: inconsistent.'}`); }
+    ])()]
+  },
+  world: [
+    ['Surveying and GIS', 'Map software finds the area of any field, lake or country from its boundary coordinates with the shoelace formula: a sum of 2 × 2 determinants.'],
+    ['Computer graphics', 'The sign of a 2 × 2 determinant tells a renderer whether a triangle faces the camera or away from it, so the hidden half is skipped.'],
+    ['Engineering', 'Circuit currents (Kirchhoff\'s laws) and forces in a bridge truss are systems AX = B; |A| ≠ 0 means the structure has one definite answer.'],
+    ['Robotics', 'When the determinant of a robot arm\'s Jacobian matrix hits zero, the arm is at a singularity and loses the ability to move in some direction.']
+  ],
+  init() {
+    const svg = $('gd4');
+    svg.addEventListener('pointerdown', e => { if (!G4) return; const r = svg.getBoundingClientRect(), x = G4.IX((e.clientX - r.left) / r.width * 600), y = G4.IY((e.clientY - r.top) / r.height * 500); let best = 1e9; TRI.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < best) { best = d; drag = i; } }); });
+    draggable(svg, () => G4, (x, y) => { TRI[drag] = [Math.max(-6, Math.min(6, Math.round(x))), Math.max(-5, Math.min(5, Math.round(y)))]; drawD(); });
+    buttons('dPre', DPRE.map(p => p[0]), i => { TRI = DPRE[i][1].map(p => p.slice()); drawD(); });
+    drawD();
+    const g = sliders(['ca1', 'cb1', 'cc1', 'ca2', 'cb2', 'cc2'], drawCr); drawCr(g());
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>

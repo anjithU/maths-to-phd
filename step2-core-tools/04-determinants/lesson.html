@@ -1,0 +1,59 @@
+<!-- @meta {
+"title": "Step 2, Lesson 4: Determinants",
+"search": "An interactive maths lesson on determinants: 2 by 2 and 3 by 3 determinants, area of a triangle, minors and cofactors, adjoint and inverse of a matrix, and solving systems of linear equations, including consistent and inconsistent systems. Drag the corners of a triangle and watch the determinant give its area and detect when the points are in line. Includes two crossing lines solved by Cramer's rule, endless practice, code in Python, JavaScript and Rust, and the history from Seki Takakazu and Leibniz to Cauchy.",
+"kicker": "Step 2, Core tools · Lesson 4 of 13 · NCERT Class 12, Chapter 4",
+"intro": "A determinant is one number squeezed out of a square matrix. It tells you how much the matrix stretches area, whether it can be undone, and whether a system of equations has a single answer. Drag the corners of the triangle and watch it measure area.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like −7 or 61/2, or a matrix as its entries row by row, like (1, 2, 3, 4). For a solution (x, y) type (2, 3).",
+"exercises": "Exercises 4.1 to 4.5 and the Miscellaneous Exercise",
+"worldTitle": "Where do two roads cross?",
+"codeIntro": "Python computes determinants, adjoints and inverses exactly with fractions and checks the textbook's properties. JavaScript measures a field with the surveyor's shoelace formula. Rust solves a mixing problem as X = A⁻¹B.",
+"next": "<b>Next:</b> Lesson 5, Continuity and differentiability. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gd4" aria-label="Triangle with three draggable corners on a grid"></svg>
+<p class="mute" style="font-size:14px">Drag any corner. Corners snap to whole numbers.</p>
+</div>
+<div>
+<div id="dMat" style="font-size:20px;line-height:1.6"></div>
+<div class="kv" id="dKv"></div>
+<p class="mute" style="font-size:14px">Area = ½ |Δ|. The sign of Δ says which way you go round: positive anticlockwise, negative clockwise. When Δ = 0 the three points are in one straight line.</p>
+<div class="ops" id="dPre"></div>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Two equations, two roads</h3>
+<p>Each equation ax + by = c is a straight road. Where they cross is the solution. Cramer's rule finds it with three determinants: x = D<sub>x</sub>/D and y = D<sub>y</sub>/D. When D = 0 the roads are parallel: either they never meet (inconsistent) or they are the same road (infinitely many solutions).</p>
+<label>a₁ <input type="range" id="ca1" min="-4" max="4" step="1" value="2"> <output id="ca1O"></output></label>
+<label>b₁ <input type="range" id="cb1" min="-4" max="4" step="1" value="3"> <output id="cb1O"></output></label>
+<label>c₁ <input type="range" id="cc1" min="-12" max="12" step="1" value="8"> <output id="cc1O"></output></label>
+<label>a₂ <input type="range" id="ca2" min="-4" max="4" step="1" value="1"> <output id="ca2O"></output></label>
+<label>b₂ <input type="range" id="cb2" min="-4" max="4" step="1" value="-1"> <output id="cb2O"></output></label>
+<label>c₂ <input type="range" id="cc2" min="-12" max="12" step="1" value="-1"> <output id="cc2O"></output></label>
+<div class="kv" id="crKv"></div>
+</div>
+<div><svg id="gcr" aria-label="Two lines and their crossing point"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>det(A)</code> for any n × n matrix by expanding along a row. Time it for n = 8, 9, 10. Why does it slow down so fast? (Count the terms: n!.)</li>
+<li>Write a faster determinant using row operations (Gaussian elimination). Compare the speed with your first version.</li>
+<li>Use the shoelace formula to find the area of your campus or a park from coordinates on an online map.</li>
+<li>Stretch: find the inverse of a 4 × 4 matrix with the adjoint method and check that A A⁻¹ = I.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Seki and Leibniz, 1683</h2>
+<blockquote>In the same year, on opposite sides of the world, Seki Takakazu in Japan and Gottfried Leibniz in Germany both wrote down determinants to decide whether a system of equations can be solved.</blockquote>
+<p>Seki's <i>Kai Fukudai no Hō</i> (Method of solving the dissimulated problems, 1683) gave rules for expanding determinants up to 5 × 5. Leibniz described the same idea in a 1693 letter to l'Hôpital, using numbered coefficients like "10, 11, 12" that are the ancestors of a<sub>ij</sub>. Gabriel Cramer published his rule in 1750, and Augustin-Louis Cauchy gave the modern theory and the name "determinant" in 1812, including |AB| = |A||B|.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/">Matrices and determinants at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Seki/">Seki at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cramer/">Cramer at MacTutor</a></p>
+</div>
+<div>
+<h3>Why it matters later</h3>
+<p>Determinants come back everywhere: the Jacobian determinant changes variables in multiple integrals, the characteristic equation |A − λI| = 0 finds eigenvalues, and in physics the determinant of a transformation tells you whether it preserves volume.</p>
+<p>Historically determinants came first and matrices about 150 years later, which is the reverse of the order you learn them in.</p>
+</div>
