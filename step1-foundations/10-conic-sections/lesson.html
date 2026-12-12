@@ -1,0 +1,64 @@
+<!-- @meta {
+"title": "Lesson 10: Conic sections",
+"search": "An interactive maths lesson on conic sections: circles, parabolas, ellipses and hyperbolas, with their foci, directrices, eccentricity and latus rectum. Change the shape with sliders, move a point around the curve and watch the focal distances add up, or morph one conic into another with eccentricity. Includes planetary orbits and a satellite dish reflector, endless practice, code in Python, JavaScript and C++, and Apollonius' names for the curves.",
+"kicker": "Step 1, Foundations · Lesson 10 of 14 · NCERT Class 11, Chapter 10",
+"intro": "Slice a cone with a flat plane and you get one of four curves: a circle, an ellipse, a parabola or a hyperbola. Each one is defined by distances to special points called foci. Pick a curve and move the point round it.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 4, 4/5 or √7, and points like (3, 0).",
+"exercises": "Exercises 10.1 to 10.4 and the Miscellaneous Exercise",
+"worldTitle": "Conics in orbit and in your dish",
+"codeIntro": "Python classifies any second-degree equation and checks the focal property. JavaScript simulates gravity and an ellipse appears on its own. C++ compares an ellipse's perimeter with Ramanujan's astonishing approximation.",
+"next": "<b>Next:</b> Lesson 11, Introduction to three-dimensional geometry. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gk" aria-label="The chosen conic with foci and a moving point"></svg>
+<div class="ops" id="kType"></div>
+</div>
+<div>
+<div class="res" id="kEq"></div>
+<p class="mute" id="kNote"></p>
+<div class="ctl">
+<label for="ka" id="kaL">a <output id="kaO"></output></label><input type="range" id="ka" min="1" max="6" step="0.5" value="5">
+<label for="kb" id="kbL">b <output id="kbO"></output></label><input type="range" id="kb" min="1" max="6" step="0.5" value="3">
+<label for="kt">Move the point P <output id="ktO"></output></label><input type="range" id="kt" min="0" max="360" step="2" value="50">
+</div>
+<div class="kv" id="kKv"></div>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Orbits are ellipses</h3>
+<p>Kepler found in 1609 that planets move on ellipses with the Sun at one focus. Most are almost circles; comets are long and thin. Pick a body to draw its orbit to scale.</p>
+<div class="ops" id="orb"></div>
+<svg id="go" aria-label="Orbit with the Sun at a focus"></svg>
+<div class="kv" id="oKv"></div>
+</div>
+<div>
+<h3>Why dishes are parabolas</h3>
+<p>Every ray coming in parallel to the axis of a parabola bounces off it and passes through the focus. That's why satellite dishes, car headlights and solar cookers are parabolic. Change the focal length and watch the rays.</p>
+<div class="ctl"><label for="df">Focal length a <output id="dfO"></output></label><input type="range" id="df" min="0.5" max="4" step="0.25" value="1.5"></div>
+<svg id="gd" aria-label="Parallel rays reflecting off a parabola to its focus"></svg>
+</div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>circle_from(D, E, F)</code> that returns the centre and radius of x² + y² + Dx + Ey + F = 0, or says it isn't a real circle.</li>
+<li>For the parabola y² = 4ax, pick 100 points and check that each is the same distance from the focus as from the directrix.</li>
+<li>Change the starting speed in the JavaScript orbit simulation. Which speed gives a circle? Which gives a parabola, where the planet escapes?</li>
+<li>Stretch: draw all four conics as slices of a cone in 3D, using any plotting library.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Apollonius of Perga, around 200 BCE</h2>
+<blockquote>Ellipse means "falling short", parabola "laid alongside", hyperbola "going beyond".</blockquote>
+<p>Apollonius wrote eight books of <i>Conics</i> and gave the curves the names we still use. They come from an old Greek way of comparing areas: for a parabola a certain rectangle exactly matches a square, for an ellipse it falls short, and for a hyperbola it overshoots. The same words became "ellipsis" (words left out) and "hyperbole" (exaggeration).</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Apollonius/">Apollonius at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/">Kepler at MacTutor</a></p>
+</div>
+<div>
+<h3>1,800 years later</h3>
+<p>For centuries the conics were pure geometry with no obvious use. Then in 1609, in <i>Astronomia Nova</i>, Johannes Kepler showed from Tycho Brahe's observations that Mars moves on an ellipse with the Sun at a focus. In 1687 Newton proved that any object moving under gravity follows a conic: an ellipse if it's bound, a parabola or hyperbola if it escapes.</p>
+<p>Your eccentricity slider shows the same family: e = 0 is a circle, 0 &lt; e &lt; 1 an ellipse, e = 1 a parabola, e &gt; 1 a hyperbola. One number, four curves.</p>
+</div>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8: Sequences and series</title>
+<meta name="claude:search" content="An interactive maths lesson on sequences and series: arithmetic and geometric progressions, nth terms, sums, infinite geometric series, the arithmetic and geometric mean, and sums of squares and cubes. Build a sequence with sliders and watch its terms and running total grow on a chart. Includes a monthly savings planner, endless practice, code in Python, JavaScript and C++, and Archimedes' 2,200-year-old infinite series.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 1, Foundations · Lesson 8 of 14 · NCERT Class 11, Chapter 8</p>
+<h1>Lesson 8: Sequences and series</h1>
+<p>A sequence is a list that follows a rule; a series is what you get when you add it up. Add the same amount each time and you grow steadily. Multiply by the same amount and you explode, or shrink towards a limit. Try both.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="gs" aria-label="Terms and running totals of the sequence"></svg>
+<div class="ops" id="sType"></div>
+</div>
+<div>
+<div class="res" id="sSeq" style="font-size:clamp(18px,2.2vw,22px)"></div>
+<div class="ctl" style="margin-top:10px">
+<label for="sa">First term a <output id="saO"></output></label><input type="range" id="sa" min="-10" max="20" step="1" value="2">
+<label for="sd" id="sdL">Common ratio r <output id="sdO"></output></label><input type="range" id="sd" min="-3" max="3" step="0.25" value="0.5">
+<label for="sn">Number of terms n <output id="snO"></output></label><input type="range" id="sn" min="1" max="20" step="1" value="10">
+</div>
+<div class="kv" id="sKv"></div>
+<p class="mute" style="font-size:14px"><span class="chipA">Bars</span> are the terms. <span class="chipB">Dots</span> are the running total Sₙ. For a GP with r between −1 and 1, the dashed line is where the total is heading.</p>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type numbers like 1275, 4/3 or 2^10. Then do the exercises in your textbook: Exercises 8.1 and 8.2 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>Series grow your money</h2>
+<div class="two">
+<div>
+<h3>Monthly savings</h3>
+<p>Put away the same amount every month and each payment earns interest for a different number of months. The total is a geometric series: P((1 + i)ⁿ − 1)/i, where i is the monthly rate.</p>
+<div class="ctl">
+<label for="mP">Monthly saving (₹) <output id="mPO"></output></label><input type="range" id="mP" min="500" max="20000" step="500" value="5000">
+<label for="mR">Yearly interest (%) <output id="mRO"></output></label><input type="range" id="mR" min="0" max="15" step="0.5" value="10">
+<label for="mY">Years <output id="mYO"></output></label><input type="range" id="mY" min="1" max="30" step="1" value="15">
+</div>
+<div class="kv" id="mKv"></div>
+</div>
+<div><svg id="gm" aria-label="Savings growth over time"></svg></div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>Python and JavaScript generators produce a sequence one term at a time, forever if you like. The C++ version watches the Fibonacci ratios converge to the golden ratio and fills a chessboard with rice.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Write a generator for any sequence given by a rule, like aₙ = n² + 1, and print its first 10 terms and their sum.</li>
+<li>Find the smallest n for which 1 + 2 + 4 + … + 2ⁿ⁻¹ passes one million. Then work it out with logarithms.</li>
+<li>Write an EMI calculator: loan, rate, years in; monthly payment and total interest out. Compare a 20-year and a 30-year home loan.</li>
+<li>Stretch: compute the Fibonacci number F(1000) exactly with big integers, then check that consecutive ratios agree with the golden ratio to 50 digits.</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Archimedes, around 250 BCE</h2>
+<blockquote>"Given a series of areas A, B, C, D, … Z, of which A is the greatest, and each is equal to four times the next in order, then A + B + C + … + Z + ⅓Z = 4/3 A."</blockquote>
+<p class="mute">Archimedes, <i>Quadrature of the Parabola</i>, Proposition 23, in T. L. Heath's 1897 English translation.</p>
+<p>Archimedes filled the area under a parabola with triangles: one big one, then two each a quarter of its size, then four smaller still. That's 1 + ¼ + 1/16 + …, and he proved it adds up to exactly 4/3 of the first triangle. It is one of the first infinite series ever summed.</p>
+<div class="bars" id="arch"></div>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/">Archimedes at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/">Fibonacci at MacTutor</a></p>
+</div>
+<div>
+<h3>Read it like a mathematician</h3>
+<p>Look at the "+ ⅓Z" at the end. Archimedes had no idea of a limit or of infinity, so he proved a finite statement that's true for any number of terms, then showed the area could be neither more nor less than 4/3. That trick, called the method of exhaustion, is the ancestor of the limits you'll meet in Lesson 12.</p>
+<p>In modern terms: a + ar + ar² + … = a/(1 − r) when |r| &lt; 1. With a = 1 and r = ¼, that's 1/(¾) = 4/3. Your textbook's Historical Note adds that Āryabhaṭa gave formulas for the sums of squares and cubes around 499 CE, and Fibonacci's rabbits arrived in 1202.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>Next:</b> Lesson 9, Straight lines. Before moving on, reach 80% on every practice topic.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"cpp": "// Lesson 8: Sequences and series, in C++17.\n// Run: g++ -std=c++17 sequences.cpp -o seq && ./seq\n#include <cstdio>\n#include <cmath>\n\nint main() {\n    // Fibonacci and the golden ratio: F(n+1)/F(n) -> φ = (1 + √5)/2\n    unsigned long long a = 1, b = 1;\n    for (int n = 2; n <= 40; ++n) {\n        unsigned long long c = a + b; a = b; b = c;\n        if (n % 8 == 0) std::printf(\"F(%d) = %llu, ratio %.10f\\n\", n + 1, b, (double)b / a);\n    }\n    std::printf(\"golden ratio φ = %.10f\\n\", (1 + std::sqrt(5.0)) / 2);\n\n    // Doubling grows faster than you think: a grain of rice on square 1,\n    // two on square 2, four on square 3 … of a chessboard. Total = 2^64 − 1.\n    unsigned long long total = 0, grains = 1;\n    for (int sq = 1; sq <= 64; ++sq) { total += grains; grains *= 2; }\n    std::printf(\"rice on the chessboard: %llu grains\\n\", total);\n}\n", "js": "// Lesson 8: Sequences and series, in JavaScript. Run: node sequences.js\n// JS generators work just like Python's.\nfunction* gp(a, r) { for (;;) { yield a; a *= r; } }\nfunction* take(gen, n) { for (const x of gen) { if (n-- <= 0) return; yield x; } }\n\nconsole.log([...take(gp(1, 3), 10)].join(\", \"));\n\n// A bouncing ball dropped from 10 m rebounds to 3/5 of its height each time.\n// Total distance = 10 + 2(6 + 3.6 + 2.16 + …) = 10 + 2 × 6/(1 − 3/5)\nlet h = 10, total = 10;\nfor (let b = 0; b < 50; b++) { h *= 0.6; total += 2 * h; }\nconsole.log(\"ball travels about\", total.toFixed(4), \"m; formula gives\", 10 + 2 * 6 / (1 - 0.6));\n\n// Loan EMI: the payments form a GP. EMI = P·i(1+i)ⁿ / ((1+i)ⁿ − 1)\nconst P = 500000, i = 0.09 / 12, n = 60;\nconst emi = P * i * (1 + i) ** n / ((1 + i) ** n - 1);\nconsole.log(`₹5 lakh at 9% for 5 years: EMI ₹${emi.toFixed(0)}, total interest ₹${(emi * n - P).toFixed(0)}`);\n", "py": "# Lesson 8: Sequences and series, in Python. Run: python3 sequences.py\nfrom fractions import Fraction as F\nfrom itertools import accumulate, islice\n\n# Generators produce sequences lazily, one term at a time\ndef ap(a, d):\n    while True:\n        yield a\n        a += d\n\ndef gp(a, r):\n    while True:\n        yield a\n        a *= r\n\ndef fibonacci():\n    x, y = 1, 1\n    while True:\n        yield x\n        x, y = y, x + y\n\nprint(\"AP 3, 7, 11 …:\", list(islice(ap(3, 4), 8)))\nprint(\"GP 5, 10, 20 …:\", list(islice(gp(5, 2), 8)))\nprint(\"Fibonacci:\", list(islice(fibonacci(), 12)))\nprint(\"partial sums of the GP:\", list(accumulate(islice(gp(5, 2), 8))))\n\n# Formulas vs brute force\na, r, n = 5, 2, 8\nprint(\"GP sum formula a(rⁿ − 1)/(r − 1) =\", a * (r ** n - 1) // (r - 1))\n\n# Infinite GP with |r| < 1: Archimedes' 1 + 1/4 + 1/16 + … = 4/3\ns = F(0)\nfor k in range(12):\n    s += F(1, 4) ** k\nprint(\"Archimedes after 12 terms:\", float(s), \"-> limit\", F(1) / (1 - F(1, 4)))\n\n# Āryabhaṭa's sums of squares and cubes\nn = 10\nassert sum(k * k for k in range(1, n + 1)) == n * (n + 1) * (2 * n + 1) // 6\nassert sum(k ** 3 for k in range(1, n + 1)) == (n * (n + 1) // 2) ** 2\nprint(\"Σk² and Σk³ formulas check out for n = 10\")\n\n# AM ≥ GM\nx, y = 4, 25\nprint(f\"AM = {(x + y) / 2}, GM = {(x * y) ** 0.5}\")\n\n# Real world: ₹5,000 invested every month at 12% a year (1% a month) for 10 years\nmonthly, i, months = 5000, 0.01, 120\nfv = monthly * ((1 + i) ** months - 1) / i       # a GP sum\nprint(f\"You pay in ₹{monthly * months:,}; it grows to ₹{fv:,.0f}\")\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => { if (r < 0 || r > n) return 0; r = Math.min(r, n - r); let c = 1; for (let i = 1; i <= r; i++) c = c * (n - r + i) / i; return Math.round(c); };
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= 1e-3 * Math.max(1, Math.abs(a));
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([...new Set([right, ...wrongs])].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+let sT = 1;
+const TYPES = ['Arithmetic (AP)', 'Geometric (GP)', 'Fibonacci', 'Squares'];
+const ord = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+function terms(t, a, d, n) {
+  if (t === 0) return range(0, n - 1).map(k => a + k * d);
+  if (t === 1) return range(0, n - 1).map(k => a * d ** k);
+  if (t === 2) { const f = [1, 1]; while (f.length < n) f.push(f.at(-1) + f.at(-2)); return f.slice(0, n); }
+  return range(1, n).map(k => k * k);
+}
+function drawS(v) {
+  const {sa: a, sd: d, sn: n} = v, T = terms(sT, a, d, n), S = []; T.reduce((s, x, i) => (S[i] = s + x), 0);
+  $('sdL').firstChild.textContent = sT === 0 ? 'Common difference d ' : sT === 1 ? 'Common ratio r ' : 'Not used for this sequence ';
+  $('sa').disabled = $('sd').disabled = sT > 1;
+  const all = [...T, ...S, 0], lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * 0.1 || 1;
+  const g = graph($('gs'), [0.3, n + 0.7], [lo - pad, hi + pad], 420); g.axes(false);
+  T.forEach((x, i) => g.poly([[i + 0.7, 0], [i + 1.3, 0], [i + 1.3, x], [i + 0.7, x]], 'var(--a)'));
+  S.forEach((x, i) => { if (i) g.line(i, S[i - 1], i + 1, x, 'var(--b)', 2); });
+  S.forEach((x, i) => g.dot(i + 1, x, 'var(--b)', 5));
+  if (sT === 1 && Math.abs(d) < 1) { const inf = a / (1 - d); g.line(0.3, inf, n + 0.7, inf, 'var(--b)', 1.5, '6 5'); }
+  g.text(0.4, hi + pad * 0.5, mm(String(r2(hi))), 'var(--mute)', 'start', 13).text(0.4, lo - pad * 0.3, mm(String(r2(lo))), 'var(--mute)', 'start', 13).draw();
+  $('sSeq').textContent = mm(T.slice(0, 8).map(r2).join(', ') + (n > 8 ? ', …' : ''));
+  const items = [[`${ord(n)} term`, mm(String(r2(T[n - 1])))], [`Sum of ${n} terms`, mm(String(r2(S[n - 1])))]];
+  if (sT === 0) items.unshift(['Rule', mm(`aₙ = ${a} + (n − 1)·${d}`)]);
+  if (sT === 1) { items.unshift(['Rule', mm(`aₙ = ${a}·(${d})ⁿ⁻¹`)]); items.push(['Sum to infinity', Math.abs(d) < 1 ? mm(String(r2(a / (1 - d)))) : 'none, since |r| ≥ 1']); }
+  if (sT === 2) items.unshift(['Rule', 'aₙ = aₙ₋₁ + aₙ₋₂'], ['Ratio of last two', n > 1 ? r2(T[n - 1] / T[n - 2]) : '—']);
+  if (sT === 3) items.unshift(['Rule', 'aₙ = n²'], ['Formula for the sum', `n(n+1)(2n+1)/6 = ${n * (n + 1) * (2 * n + 1) / 6}`]);
+  kv('sKv', items);
+}
+const L = {
+  key: 'mtp-l8',
+  langs: [['Python', 'py', 'python3 sequences.py'], ['JavaScript', 'js', 'node sequences.js'], ['C++', 'cpp', 'g++ -std=c++17 sequences.cpp -o seq && ./seq']],
+  ideas: [
+    ['aₙ', 'Sequence', 'A function from the natural numbers: a₁, a₂, a₃, … Each term follows a rule.'],
+    ['Σ', 'Series', 'The sum of the terms: a₁ + a₂ + … + aₙ, written Sₙ.'],
+    ['+d', 'Arithmetic progression', 'Add d each time: aₙ = a + (n − 1)d and Sₙ = n/2 (2a + (n − 1)d).'],
+    ['×r', 'Geometric progression', 'Multiply by r each time: aₙ = arⁿ⁻¹.'],
+    ['Sₙ', 'Sum of a GP', 'Sₙ = a(rⁿ − 1)/(r − 1) when r ≠ 1. If r = 1, Sₙ = na.'],
+    ['S∞', 'Infinite GP', 'If |r| < 1, the sum approaches a/(1 − r). Otherwise it has no finite sum.'],
+    ['(a+b)/2', 'Arithmetic mean', 'The middle of an AP: A = (a + b)/2.'],
+    ['√ab', 'Geometric mean', 'The middle of a GP: G = √(ab) for positive a, b.'],
+    ['A ≥ G', 'AM–GM inequality', 'For positive numbers, AM ≥ GM, with equality only when a = b.'],
+    ['Σk²', 'Special sums', 'Σk = n(n+1)/2, Σk² = n(n+1)(2n+1)/6, Σk³ = (n(n+1)/2)².']
+  ],
+  topics: {
+    ap: ['Arithmetic progressions', () => pick([
+      () => { const a = ri(-10, 20), d = riNZ(-5, 8), n = ri(8, 40); return {q: `Find the ${ord(n)} term of the AP ${a}, ${a + d}, ${a + 2 * d}, …`, kind: 'num', ans: a + (n - 1) * d, why: `a + (n − 1)d = ${a} + ${n - 1} × ${d}.`}; },
+      () => { const a = ri(-10, 20), d = riNZ(-4, 6), n = ri(6, 30); return {q: `Find the sum of the first ${n} terms of the AP ${a}, ${a + d}, ${a + 2 * d}, …`, kind: 'num', ans: n * (2 * a + (n - 1) * d) / 2, why: `n/2 (2a + (n − 1)d) = ${n}/2 × (${2 * a} + ${(n - 1) * d}).`}; }
+    ])()],
+    gp: ['Geometric progressions', () => pick([
+      () => { const a = riNZ(-5, 6), r = pick([2, 3, -2, 1 / 2, -3]), n = ri(4, 9); return {q: `Find the ${ord(n)} term of the GP ${[0, 1, 2].map(k => fr(a * r ** k * 8, 8)).join(', ')}, …`, kind: 'num', ans: a * r ** (n - 1), why: `arⁿ⁻¹ = ${a} × (${fr(r * 2, 2)})^${n - 1}.`}; },
+      () => { const a = ri(1, 6), r = pick([2, 3, 4, -2]), n = ri(4, 9); return {q: `Find the sum of the first ${n} terms of the GP ${a}, ${a * r}, ${a * r * r}, …`, kind: 'num', ans: a * (r ** n - 1) / (r - 1), why: `a(rⁿ − 1)/(r − 1) = ${a}((${r})^${n} − 1)/(${r} − 1).`}; },
+      () => { const a = ri(1, 5), r = pick([2, 3, -2]), p = ri(2, 3), q = p + ri(2, 3); return {q: `The ${ord(p)} term of a GP is ${a * r ** (p - 1)} and the ${ord(q)} term is ${a * r ** (q - 1)}. Find the common ratio r.`, kind: 'num', ans: r, why: `Divide: r^${q - p} = ${a * r ** (q - 1)}/${a * r ** (p - 1)} = ${r ** (q - p)}, so r = ${r}.`}; },
+      () => { const a = ri(1, 4), r = pick([2, 3]), t = a * r ** ri(4, 8); let n = 1; while (a * r ** (n - 1) !== t) n++; return {q: `Which term of the GP ${a}, ${a * r}, ${a * r * r}, … is ${t}?`, kind: 'num', ans: n, why: `${a} × ${r}ⁿ⁻¹ = ${t} gives ${r}ⁿ⁻¹ = ${t / a}, so n − 1 = ${n - 1}.`}; }
+    ])()],
+    inf: ['Infinite series', () => pick([
+      () => { const a = ri(1, 12), [p, q] = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [-1, 2], [-1, 3]]); return {q: `Find the sum to infinity of the GP with first term ${a} and common ratio ${fr(p, q)}.`, kind: 'num', ans: a / (1 - p / q), why: `a/(1 − r) = ${a}/(1 − ${fr(p, q)}) = ${fr(a * q, q - p)}.`}; },
+      () => { const h = ri(5, 20), [p, q] = pick([[1, 2], [3, 5], [2, 3], [3, 4]]); return {q: `A ball dropped from ${h} m bounces back to ${fr(p, q)} of its height each time. What total distance does it travel before stopping?`, kind: 'num', ans: h + 2 * (h * p / q) / (1 - p / q), why: `${h} down, then each bounce goes up and down: ${h} + 2 × (${fr(h * p, q)})/(1 − ${fr(p, q)}).`}; },
+      () => { const d = ri(1, 9); return {q: `Write 0.${d}${d}${d}… (recurring) as a fraction.`, kind: 'num', ans: d / 9, why: `${d}/10 + ${d}/100 + … = (${d}/10)/(1 − 1/10) = ${fr(d, 9)}.`}; }
+    ])()],
+    means: ['AM and GM', () => pick([
+      () => { const x = ri(1, 9) ** 2, y = ri(1, 9) ** 2, w = pick(['AM', 'GM']); return {q: `Find the ${w} of ${x} and ${y}.`, kind: 'num', ans: w === 'AM' ? (x + y) / 2 : Math.sqrt(x * y), why: w === 'AM' ? `(${x} + ${y})/2.` : `√(${x} × ${y}) = √${x * y}.`}; },
+      () => { const a = ri(1, 4), r = pick([2, 3]), k = ri(1, 3); const b = a * r ** (k + 1); return {q: `Insert ${k} geometric mean${k > 1 ? 's' : ''} between ${a} and ${b}. What is the ${k > 1 ? 'first' : ''} mean?`.replace('  ', ' ').replace('the  mean', 'the mean'), kind: 'num', ans: a * r, why: `There are ${k + 2} terms, so r^${k + 1} = ${b}/${a} = ${r ** (k + 1)} and r = ${r}.`}; },
+      () => { const s = 2 * ri(2, 12); return {q: `Two positive numbers add up to ${s}. What is the largest their product can be?`, kind: 'num', ans: (s / 2) ** 2, why: `AM ≥ GM: √(xy) ≤ ${s}/2, so xy ≤ ${(s / 2) ** 2}, reached when both are ${s / 2}.`}; }
+    ])()],
+    sums: ['Special sums', () => { const n = ri(5, 30), t = pick([['1 + 2 + 3 + … + ' + n, n * (n + 1) / 2, 'n(n + 1)/2'], [`1² + 2² + … + ${n}²`, n * (n + 1) * (2 * n + 1) / 6, 'n(n + 1)(2n + 1)/6'], [`1³ + 2³ + … + ${n}³`, (n * (n + 1) / 2) ** 2, '(n(n + 1)/2)²'], [`1 + 3 + 5 + … (the first ${n} odd numbers)`, n * n, 'n²']]);
+      return {q: `Find ${t[0]}.`, kind: 'num', ans: t[1], why: `Use ${t[2]} with n = ${n}.`}; }]
+  },
+  world: [
+    ['Loans', 'Every EMI is a geometric series in disguise. Banks set the payment so the present values of all instalments add up to the loan.'],
+    ['Epidemics', 'If each infected person infects R others, cases grow like a GP with ratio R. Getting R below 1 makes the total finite.'],
+    ['Depreciation', 'A car losing 15% of its value a year is worth P(0.85)ⁿ after n years, a GP heading towards zero.'],
+    ['Computer science', 'Doubling an array when it fills up costs 1 + 2 + 4 + … + n < 2n copies in total, so adding items stays fast on average.']
+  ],
+  init() {
+    const get = sliders(['sa', 'sd', 'sn'], drawS);
+    buttons('sType', TYPES, i => { sT = i; if (i === 0) { $('sd').min = -5; $('sd').max = 5; $('sd').step = 1; $('sd').value = 3; } if (i === 1) { $('sd').min = -3; $('sd').max = 3; $('sd').step = 0.25; $('sd').value = 0.5; } $('sdO').textContent = mm($('sd').value); drawS(get()); }, sT);
+    drawS(get());
+    const sav = v => { const {mP: P, mR: R, mY: Y} = v, i = R / 1200, n = Y * 12, fv = k => i ? P * ((1 + i) ** k - 1) / i : P * k, F = fv(n);
+      const g = graph($('gm'), [0, Y], [0, F * 1.1], 380); g.axes(false);
+      g.poly([[0, 0], ...range(0, n).map(k => [k / 12, fv(k)]), [Y, 0]], 'var(--hit)').poly([[0, 0], [Y, P * n], [Y, 0]], 'var(--a)');
+      g.text(Y * 0.04, F * 1.03, `₹${Math.round(F).toLocaleString('en-IN')}`, 'var(--ink)', 'start', 15).text(Y * 0.98, P * n * 0.45, 'what you paid in', '#fff', 'end', 14).draw();
+      kv('mKv', [['You pay in', '₹' + (P * n).toLocaleString('en-IN')], ['Interest earned', '₹' + Math.round(F - P * n).toLocaleString('en-IN')], ['Final amount', '₹' + Math.round(F).toLocaleString('en-IN')]]); };
+    const gm = sliders(['mP', 'mR', 'mY'], sav); sav(gm());
+    let s = 0; $('arch').innerHTML = range(0, 5).map(k => { s += 0.25 ** k; return `<div><span>${k + 1} term${k ? 's' : ''}</span><i style="background:var(--line)"><span style="width:${100 * s / (4 / 3)}%;background:var(--a)"></span></i><span>${s.toFixed(4)}</span></div>`; }).join('') + `<div><span><b>Limit</b></span><i style="background:var(--line)"><span style="width:100%;background:var(--hit)"></span></i><span><b>4/3</b></span></div>`;
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>

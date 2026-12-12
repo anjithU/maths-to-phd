@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10: Conic sections</title>
+<meta name="claude:search" content="An interactive maths lesson on conic sections: circles, parabolas, ellipses and hyperbolas, with their foci, directrices, eccentricity and latus rectum. Change the shape with sliders, move a point around the curve and watch the focal distances add up, or morph one conic into another with eccentricity. Includes planetary orbits and a satellite dish reflector, endless practice, code in Python, JavaScript and C++, and Apollonius' names for the curves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 1, Foundations · Lesson 10 of 14 · NCERT Class 11, Chapter 10</p>
+<h1>Lesson 10: Conic sections</h1>
+<p>Slice a cone with a flat plane and you get one of four curves: a circle, an ellipse, a parabola or a hyperbola. Each one is defined by distances to special points called foci. Pick a curve and move the point round it.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="gk" aria-label="The chosen conic with foci and a moving point"></svg>
+<div class="ops" id="kType"></div>
+</div>
+<div>
+<div class="res" id="kEq"></div>
+<p class="mute" id="kNote"></p>
+<div class="ctl">
+<label for="ka" id="kaL">a <output id="kaO"></output></label><input type="range" id="ka" min="1" max="6" step="0.5" value="5">
+<label for="kb" id="kbL">b <output id="kbO"></output></label><input type="range" id="kb" min="1" max="6" step="0.5" value="3">
+<label for="kt">Move the point P <output id="ktO"></output></label><input type="range" id="kt" min="0" max="360" step="2" value="50">
+</div>
+<div class="kv" id="kKv"></div>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type numbers like 4, 4/5 or √7, and points like (3, 0). Then do the exercises in your textbook: Exercises 10.1 to 10.4 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>Conics in orbit and in your dish</h2>
+<div class="two">
+<div>
+<h3>Orbits are ellipses</h3>
+<p>Kepler found in 1609 that planets move on ellipses with the Sun at one focus. Most are almost circles; comets are long and thin. Pick a body to draw its orbit to scale.</p>
+<div class="ops" id="orb"></div>
+<svg id="go" aria-label="Orbit with the Sun at a focus"></svg>
+<div class="kv" id="oKv"></div>
+</div>
+<div>
+<h3>Why dishes are parabolas</h3>
+<p>Every ray coming in parallel to the axis of a parabola bounces off it and passes through the focus. That's why satellite dishes, car headlights and solar cookers are parabolic. Change the focal length and watch the rays.</p>
+<div class="ctl"><label for="df">Focal length a <output id="dfO"></output></label><input type="range" id="df" min="0.5" max="4" step="0.25" value="1.5"></div>
+<svg id="gd" aria-label="Parallel rays reflecting off a parabola to its focus"></svg>
+</div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>Python classifies any second-degree equation and checks the focal property. JavaScript simulates gravity and an ellipse appears on its own. C++ compares an ellipse's perimeter with Ramanujan's astonishing approximation.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Write <code>circle_from(D, E, F)</code> that returns the centre and radius of x² + y² + Dx + Ey + F = 0, or says it isn't a real circle.</li>
+<li>For the parabola y² = 4ax, pick 100 points and check that each is the same distance from the focus as from the directrix.</li>
+<li>Change the starting speed in the JavaScript orbit simulation. Which speed gives a circle? Which gives a parabola, where the planet escapes?</li>
+<li>Stretch: draw all four conics as slices of a cone in 3D, using any plotting library.</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Apollonius of Perga, around 200 BCE</h2>
+<blockquote>Ellipse means "falling short", parabola "laid alongside", hyperbola "going beyond".</blockquote>
+<p>Apollonius wrote eight books of <i>Conics</i> and gave the curves the names we still use. They come from an old Greek way of comparing areas: for a parabola a certain rectangle exactly matches a square, for an ellipse it falls short, and for a hyperbola it overshoots. The same words became "ellipsis" (words left out) and "hyperbole" (exaggeration).</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Apollonius/">Apollonius at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/">Kepler at MacTutor</a></p>
+</div>
+<div>
+<h3>1,800 years later</h3>
+<p>For centuries the conics were pure geometry with no obvious use. Then in 1609, in <i>Astronomia Nova</i>, Johannes Kepler showed from Tycho Brahe's observations that Mars moves on an ellipse with the Sun at a focus. In 1687 Newton proved that any object moving under gravity follows a conic: an ellipse if it's bound, a parabola or hyperbola if it escapes.</p>
+<p>Your eccentricity slider shows the same family: e = 0 is a circle, 0 &lt; e &lt; 1 an ellipse, e = 1 a parabola, e &gt; 1 a hyperbola. One number, four curves.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>Next:</b> Lesson 11, Introduction to three-dimensional geometry. Before moving on, reach 80% on every practice topic.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"cpp": "// Lesson 10: Conic sections, in C++17.\n// Run: g++ -std=c++17 conics.cpp -o conics && ./conics\n// An ellipse has no simple perimeter formula. Compare a numerical integral with Ramanujan's 1914 approximation.\n#include <cmath>\n#include <cstdio>\n\ndouble perimeter_numeric(double a, double b, int n = 1000000) {\n    // add up tiny straight segments around the curve\n    const double PI = std::acos(-1.0);\n    double total = 0, px = a, py = 0;\n    for (int i = 1; i <= n; ++i) {\n        double t = 2 * PI * i / n, x = a * std::cos(t), y = b * std::sin(t);\n        total += std::hypot(x - px, y - py);\n        px = x; py = y;\n    }\n    return total;\n}\n\ndouble perimeter_ramanujan(double a, double b) {\n    const double PI = std::acos(-1.0);\n    double h = (a - b) * (a - b) / ((a + b) * (a + b));\n    return PI * (a + b) * (1 + 3 * h / (10 + std::sqrt(4 - 3 * h)));\n}\n\nint main() {\n    double shapes[][2] = {{5, 5}, {5, 3}, {10, 1}, {1.0, 0.9998}};\n    for (auto& s : shapes)\n        std::printf(\"a=%-6g b=%-7g numeric %.6f  Ramanujan %.6f\\n\", s[0], s[1],\n                    perimeter_numeric(s[0], s[1]), perimeter_ramanujan(s[0], s[1]));\n}\n", "js": "// Lesson 10: Conic sections, in JavaScript. Run: node conics.js\n// Simulate a planet pulled by the Sun (gravity ∝ 1/r²). The orbit comes out as an ellipse,\n// which is exactly what Newton proved from Kepler's laws.\nlet [x, y, vx, vy] = [1, 0, 0, 1.2];        // position and velocity (units where GM = 1)\nconst dt = 0.0005;\nlet minR = Infinity, maxR = 0;\nfor (let step = 0; step < 40000; step++) {\n  const r = Math.hypot(x, y), a = -1 / (r * r * r);\n  vx += a * x * dt; vy += a * y * dt;          // update velocity from gravity\n  x += vx * dt; y += vy * dt;                  // then position\n  minR = Math.min(minR, r); maxR = Math.max(maxR, r);\n}\nconst semiMajor = (minR + maxR) / 2, e = (maxR - minR) / (maxR + minR);\nconsole.log(`perihelion ${minR.toFixed(4)}, aphelion ${maxR.toFixed(4)}`);\nconsole.log(`semi-major axis ${semiMajor.toFixed(4)}, eccentricity ${e.toFixed(4)}`);\n// Theory for this start: e = v²r/GM − 1 = 1.44 − 1 = 0.44\nconsole.log(\"theory says e = 0.44\");\n", "py": "# Lesson 10: Conic sections, in Python. Run: python3 conics.py\nimport math\n\ndef classify(A, B, C, D=0, E=0, F=0):\n    \"\"\"Ax² + Bxy + Cy² + Dx + Ey + F = 0: the discriminant B² − 4AC decides the type.\"\"\"\n    disc = B * B - 4 * A * C\n    if disc < 0:\n        return \"circle\" if A == C and B == 0 else \"ellipse\"\n    return \"parabola\" if disc == 0 else \"hyperbola\"\n\nfor coeffs in [(1, 0, 1, -4, 6, -3), (4, 0, 9), (0, 0, 1, -8), (1, 0, -1, 0, 0, -1)]:\n    print(coeffs, \"->\", classify(*coeffs))\n\n# Circle x² + y² + Dx + Ey + F = 0: complete the square\nD, E, F = -4, 6, -3\nh, k = -D / 2, -E / 2\nprint(f\"centre ({h}, {k}), radius {math.sqrt(h*h + k*k - F)}\")\n\n# Ellipse x²/a² + y²/b² = 1 with a > b\na, b = 5, 3\nc = math.sqrt(a * a - b * b)\nprint(f\"ellipse a={a}, b={b}: foci (±{c}, 0), e = {c/a}, latus rectum {2*b*b/a}\")\n\n# Check the focal property: PF₁ + PF₂ = 2a for points all round the ellipse\nfor t in (0.3, 1.2, 2.5, 4.0):\n    x, y = a * math.cos(t), b * math.sin(t)\n    s = math.dist((x, y), (c, 0)) + math.dist((x, y), (-c, 0))\n    print(f\"  P({x:6.2f}, {y:6.2f}): PF₁ + PF₂ = {s:.6f}\")\n\n# Hyperbola x²/a² − y²/b² = 1: c² = a² + b²\na, b = 3, 4\nprint(f\"hyperbola a={a}, b={b}: c = {math.hypot(a, b)}, e = {math.hypot(a, b)/a:.4f}, asymptotes y = ±{b/a:.3f}x\")\n\n# Real world: Earth's orbit, a = 1 AU, e = 0.0167\na, e = 1.0, 0.0167\nprint(f\"Earth: closest {a*(1-e):.4f} AU (January), farthest {a*(1+e):.4f} AU (July)\")\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => { if (r < 0 || r > n) return 0; r = Math.min(r, n - r); let c = 1; for (let i = 1; i <= r; i++) c = c * (n - r + i) / i; return Math.round(c); };
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= 1e-3 * Math.max(1, Math.abs(a));
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = mm($(id).value); });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([...new Set([right, ...wrongs])].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+let kT = 2;
+const KT = ['Circle', 'Parabola', 'Ellipse', 'Hyperbola', 'Eccentricity e'];
+function drawK() {
+  const a = +$('ka').value, b = +$('kb').value, t = +$('kt').value * deg, g = graph($('gk'), [-9, 9], [-9, 9], 600);
+  g.grid().axes(true, 2);
+  const lab = (k, s) => { $(k).firstChild.textContent = s + ' '; };
+  let P, items = [], eq = '', note = '';
+  $('kb').disabled = kT === 0 || kT === 1;
+  if (kT === 0) { lab('kaL', 'Radius r'); lab('kbL', 'Not used'); g.circle(0, 0, a, 'var(--a)', 3.5); P = [a * Math.cos(t), a * Math.sin(t)]; g.line(0, 0, P[0], P[1], 'var(--b)', 2.5).dot(0, 0, 'var(--ink)', 6);
+    eq = `x² + y² = ${r2(a * a)}`; note = 'Every point is the same distance r from the centre.'; items = [['Centre', '(0, 0)'], ['Radius', a], ['Eccentricity', 0], ['|OP|', r2(Math.hypot(...P))]]; }
+  if (kT === 1) { lab('kaL', 'Focal distance a'); lab('kbL', 'Not used'); const s = Math.tan((t / 2) - Math.PI / 2) * 0 + (t / Math.PI - 1) * 4; // parameter along curve
+    g.param(u => a * u * u, u => 2 * a * u, -4, 4, 'var(--a)', 3.5).line(-a, -9, -a, 9, 'var(--mute)', 2, '7 5').dot(a, 0, 'var(--b)', 8);
+    const u = Math.max(-9 / (2 * a), Math.min(9 / (2 * a), s)); P = [a * u * u, 2 * a * u];
+    g.line(P[0], P[1], a, 0, 'var(--b)', 2.5).line(P[0], P[1], -a, P[1], 'var(--hit)', 2.5);
+    eq = `y² = ${r2(4 * a)}x`; note = 'Every point is as far from the focus as from the directrix (dashed).';
+    items = [['Focus', `(${a}, 0)`], ['Directrix', `x = −${a}`], ['Latus rectum', r2(4 * a)], ['PF', r2(Math.hypot(P[0] - a, P[1]))], ['P to directrix', r2(P[0] + a)]]; }
+  if (kT === 2) { lab('kaL', 'Semi-major a'); lab('kbL', 'Semi-minor b'); const A = Math.max(a, b), B = Math.min(a, b), c = Math.sqrt(A * A - B * B);
+    g.param(u => A * Math.cos(u), u => B * Math.sin(u), 0, 2 * Math.PI, 'var(--a)', 3.5).dot(c, 0, 'var(--b)', 8).dot(-c, 0, 'var(--b)', 8);
+    P = [A * Math.cos(t), B * Math.sin(t)]; const d1 = Math.hypot(P[0] - c, P[1]), d2 = Math.hypot(P[0] + c, P[1]);
+    g.line(P[0], P[1], c, 0, 'var(--b)', 2.5).line(P[0], P[1], -c, 0, 'var(--hit)', 2.5);
+    eq = `x²/${r2(A * A)} + y²/${r2(B * B)} = 1`; note = 'The two distances to the foci always add up to 2a, the length of the major axis.';
+    items = [['Foci', `(±${r2(c)}, 0)`], ['c = √(a² − b²)', r2(c)], ['Eccentricity c/a', r2(c / A)], ['Latus rectum 2b²/a', r2(2 * B * B / A)], ['PF₁ + PF₂', `${r2(d1)} + ${r2(d2)} = ${r2(d1 + d2)}`]]; }
+  if (kT === 3) { lab('kaL', 'a'); lab('kbL', 'b'); const c = Math.hypot(a, b);
+    g.param(u => a * Math.cosh(u), u => b * Math.sinh(u), -3, 3, 'var(--a)', 3.5).param(u => -a * Math.cosh(u), u => b * Math.sinh(u), -3, 3, 'var(--a)', 3.5);
+    g.fn(x => b / a * x, 'var(--mute)', 1.5, -9, 9, '6 5').fn(x => -b / a * x, 'var(--mute)', 1.5, -9, 9, '6 5').dot(c, 0, 'var(--b)', 8).dot(-c, 0, 'var(--b)', 8);
+    const u = (t / Math.PI - 1) * 2; P = [a * Math.cosh(u), b * Math.sinh(u)]; const d1 = Math.hypot(P[0] - c, P[1]), d2 = Math.hypot(P[0] + c, P[1]);
+    g.line(P[0], P[1], c, 0, 'var(--b)', 2.5).line(P[0], P[1], -c, 0, 'var(--hit)', 2.5);
+    eq = `x²/${r2(a * a)} − y²/${r2(b * b)} = 1`; note = 'The difference of the distances to the foci is always 2a. The dashed lines are asymptotes.';
+    items = [['Foci', `(±${r2(c)}, 0)`], ['c = √(a² + b²)', r2(c)], ['Eccentricity c/a', r2(c / a)], ['Asymptotes', `y = ±${r2(b / a)}x`], ['|PF₂ − PF₁|', `${r2(Math.abs(d2 - d1))}`]]; }
+  if (kT === 4) { lab('kaL', 'Eccentricity e'); lab('kbL', 'Not used'); const e = a, d = 3;
+    $('kb').disabled = true; // r = ed / (1 + e cos θ), focus at origin, directrix x = d
+    const pts = []; for (let i = 0; i <= 720; i++) { const th = -Math.PI + 2 * Math.PI * i / 720, den = 1 + e * Math.cos(th); if (den > 0.02) pts.push([e * d / den * Math.cos(th) * -1, e * d / den * Math.sin(th)]); else pts.push(null); }
+    let path = '', pen = false; pts.forEach(p => { if (!p || Math.abs(p[0]) > 30 || Math.abs(p[1]) > 30) { pen = false; return; } path += (pen ? 'L' : 'M') + g.X(p[0]).toFixed(1) + ' ' + g.Y(p[1]).toFixed(1); pen = true; });
+    if (e === 0) g.circle(0, 0, 3, 'var(--a)', 3.5); else g.raw(`<path d="${path}" fill="none" stroke="var(--a)" stroke-width="3.5"/>`).line(-d, -9, -d, 9, 'var(--mute)', 2, '7 5');
+    g.dot(0, 0, 'var(--b)', 8);
+    P = null; const kind = e === 0 ? 'circle' : e < 1 ? 'ellipse' : e === 1 ? 'parabola' : 'hyperbola';
+    eq = `e = ${r2(e)}: ${kind}`; note = 'Every conic is the set of points whose distance to the focus is e times the distance to the directrix.';
+    items = [['e', r2(e)], ['Shape', kind]]; }
+  if (P) g.dot(P[0], P[1], 'var(--ink)', 9).text(P[0] + 0.4, P[1] + 0.4, 'P', 'var(--ink)', 'start', 17);
+  g.draw(); $('kEq').textContent = eq; $('kNote').textContent = note; kv('kKv', items.map(([k, v]) => [k, mm(String(v))]));
+  $('kt').disabled = kT === 4;
+}
+const ORB = [['Earth', 1, 0.0167], ['Mars', 1.524, 0.0934], ['Mercury', 0.387, 0.2056], ['Pluto', 39.5, 0.2488], ["Halley's comet", 17.8, 0.967]];
+function drawO(i) {
+  const [name, A, e] = ORB[i], c = A * e, B = A * Math.sqrt(1 - e * e), s = 1 / (A * (1 + e)), g = graph($('go'), [-1.15, 1.15], [-0.75, 0.75], 380);
+  g.param(u => (A * Math.cos(u) - c) * s, u => B * Math.sin(u) * s, 0, 2 * Math.PI, 'var(--a)', 3).dot(0, 0, 'var(--hit)', 12).dot(-2 * c * s, 0, 'var(--mute)', 4).dot((A - c) * s, 0, 'var(--b)', 6).draw();
+  kv('oKv', [['Eccentricity', e], ['Closest to Sun', r2(A * (1 - e)) + ' AU'], ['Farthest', r2(A * (1 + e)) + ' AU']]);
+}
+function drawD() {
+  const a = +$('df').value, g = graph($('gd'), [-5, 5], [-0.5, 7], 380);
+  g.fn(x => x * x / (4 * a), 'var(--a)', 4).dot(0, a, 'var(--b)', 9).text(0.3, a + 0.3, 'focus', 'var(--b)', 'start', 14);
+  for (let x = -4.5; x <= 4.5; x += 0.75) { if (Math.abs(x) < 0.1) continue; const y = x * x / (4 * a); if (y > 7) continue; g.line(x, 7, x, y, 'var(--hit)', 1.8).line(x, y, 0, a, 'var(--hit)', 1.8); }
+  g.draw();
+}
+const L = {
+  key: 'mtp-l10',
+  langs: [['Python', 'py', 'python3 conics.py'], ['JavaScript', 'js', 'node conics.js'], ['C++', 'cpp', 'g++ -std=c++17 conics.cpp -o conics && ./conics']],
+  ideas: [
+    ['◯', 'Circle', '(x − h)² + (y − k)² = r²: every point at distance r from the centre (h, k).'],
+    ['x²+y²+Dx…', 'General circle', 'Complete the square: centre (−D/2, −E/2), radius √(D²/4 + E²/4 − F).'],
+    ['y² = 4ax', 'Parabola', 'Points equidistant from the focus (a, 0) and the directrix x = −a.'],
+    ['4a', 'Latus rectum', 'The chord through the focus perpendicular to the axis. For y² = 4ax it has length 4a.'],
+    ['x²/a² + y²/b²', 'Ellipse', 'PF₁ + PF₂ = 2a. Foci at (±c, 0) with c² = a² − b².'],
+    ['x²/a² − y²/b²', 'Hyperbola', '|PF₁ − PF₂| = 2a. Foci at (±c, 0) with c² = a² + b².'],
+    ['e', 'Eccentricity', 'e = c/a. Circle 0, ellipse between 0 and 1, parabola 1, hyperbola above 1.'],
+    ['2b²/a', 'Latus rectum of ellipse and hyperbola', 'Both have latus rectum of length 2b²/a.'],
+    ['y = ±(b/a)x', 'Asymptotes', 'A hyperbola approaches these lines but never touches them.'],
+    ['⌒', 'Reflection property', 'Rays parallel to a parabola\'s axis reflect through its focus; an ellipse reflects from one focus to the other.']
+  ],
+  topics: {
+    circ: ['Circles', () => pick([
+      () => { const h = ri(-6, 6), k = ri(-6, 6), r = ri(1, 9), D = -2 * h, E = -2 * k, F = h * h + k * k - r * r; return {q: `Find the radius of the circle ${poly([[1, 'x²'], [1, 'y²'], [D, 'x'], [E, 'y'], [F, '']])} = 0.`, kind: 'num', ans: r, why: `Centre (${h}, ${k}), and r² = ${h}² + ${k}² − (${F}) = ${r * r}.`}; },
+      () => { const h = ri(-6, 6), k = ri(-6, 6), r = ri(1, 9), D = -2 * h, E = -2 * k, F = h * h + k * k - r * r; return {q: `Find the centre of the circle ${poly([[1, 'x²'], [1, 'y²'], [D, 'x'], [E, 'y'], [F, '']])} = 0.`, kind: 'tuple', ans: [h, k], why: `Centre (−D/2, −E/2) = (${h}, ${k}).`}; },
+      () => { const [dx, dy, r] = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [0, 7, 7]]), h = ri(-4, 4), k = ri(-4, 4); return {q: `A circle has centre (${h}, ${k}) and passes through (${h + dx}, ${k + dy}). Find its radius.`, kind: 'num', ans: r, why: `The radius is the distance from the centre: √(${dx}² + ${dy}²).`}; }
+    ])()],
+    para: ['Parabolas', () => { const a = pick([1, 2, 3, 4, 5, 1.5, 0.5]) * pick([1, -1]), ax = pick(['x', 'y']), lhs = ax === 'x' ? 'y²' : 'x²', four = 4 * a, eq = `${lhs} = ${four < 0 ? '−' : ''}${Math.abs(four)}${ax}`;
+      return pick([{q: `Find the length of the latus rectum of ${eq}.`, kind: 'num', ans: Math.abs(four), why: `Compare with ${lhs} = 4a${ax}: 4a = ${four}, and the latus rectum is |4a|.`},
+        {q: `Find the focus of ${eq}.`, kind: 'tuple', ans: ax === 'x' ? [a, 0] : [0, a], why: `4a = ${four} so a = ${a}. The focus is on the ${ax}-axis at distance a.`},
+        mcq(`Find the directrix of ${eq}.`, `${ax} = ${mm(String(-a))}`, [`${ax} = ${mm(String(a))}`, `${ax === 'x' ? 'y' : 'x'} = ${mm(String(-a))}`, `${ax} = ${mm(String(-four))}`], `a = ${a}, and the directrix is ${ax} = −a.`)]); }],
+    ell: ['Ellipses', () => { const [b, c, a] = pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [6, 8, 10], [8, 6, 10], [8, 15, 17]]), eq = `x²/${a * a} + y²/${b * b} = 1`;
+      return pick([{q: `Find the eccentricity of the ellipse ${eq}.`, kind: 'num', ans: c / a, why: `c = √(${a * a} − ${b * b}) = ${c}, so e = c/a = ${fr(c, a)}.`},
+        {q: `Find the positive x-coordinate of a focus of ${eq}.`, kind: 'num', ans: c, why: `c² = a² − b² = ${a * a} − ${b * b} = ${c * c}.`},
+        {q: `Find the length of the latus rectum of ${eq}.`, kind: 'num', ans: 2 * b * b / a, why: `2b²/a = ${2 * b * b}/${a}.`},
+        {q: `Find the length of the major axis of ${eq}.`, kind: 'num', ans: 2 * a, why: `2a = 2 × ${a}.`}]); }],
+    hyp: ['Hyperbolas', () => { const [a, b, c] = pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [6, 8, 10], [8, 15, 17]]), eq = `x²/${a * a} − y²/${b * b} = 1`;
+      return pick([{q: `Find the eccentricity of the hyperbola ${eq}.`, kind: 'num', ans: c / a, why: `c = √(${a * a} + ${b * b}) = ${c}, so e = ${fr(c, a)}.`},
+        {q: `Find the positive x-coordinate of a focus of ${eq}.`, kind: 'num', ans: c, why: `c² = a² + b² = ${c * c}.`},
+        {q: `Find the slope of the asymptote with positive slope for ${eq}.`, kind: 'num', ans: b / a, why: `Asymptotes are y = ±(b/a)x = ±(${fr(b, a)})x.`}]); }],
+    which: ['Identify the conic', () => { const t = pick([['x² + y² = 25', 'Circle'], ['y² = 12x', 'Parabola'], ['x²/9 + y²/4 = 1', 'Ellipse'], ['x²/9 − y²/16 = 1', 'Hyperbola'], ['4x² + 9y² = 36', 'Ellipse'], ['x² = −8y', 'Parabola'], ['y² − x² = 1', 'Hyperbola'], ['x² + y² − 6x + 4y = 3', 'Circle'], ['3x² + 3y² = 12', 'Circle'], ['16x² − 9y² = 144', 'Hyperbola']]);
+      return mcq(`Which conic is ${t[0]}?`, t[1], ['Circle', 'Parabola', 'Ellipse', 'Hyperbola'], 'Only one squared term: parabola. Both squared with the same sign: ellipse, or a circle if the coefficients are equal. Opposite signs: hyperbola.'); }]
+  },
+  world: [
+    ['Bridges and arches', 'A cable hanging under a uniform load, like a suspension bridge deck, takes the shape of a parabola.'],
+    ['Whispering galleries', 'In an elliptical room, a whisper at one focus is heard clearly at the other. St Paul\'s Cathedral and the US Capitol have famous examples.'],
+    ['Navigation', 'Before GPS, the LORAN system found ships by timing signals from two stations, putting the ship on a hyperbola.'],
+    ['Medicine', 'Lithotripsy machines break kidney stones with shock waves fired from one focus of an ellipse to the stone at the other.']
+  ],
+  init() {
+    buttons('kType', KT, i => { kT = i; if (i === 4) { $('ka').min = 0; $('ka').max = 2; $('ka').step = 0.05; $('ka').value = 0.5; } else { $('ka').min = 1; $('ka').max = 6; $('ka').step = 0.5; $('ka').value = Math.max(1, Math.min(6, +$('ka').value)); } $('kaO').textContent = $('ka').value; drawK(); }, kT);
+    sliders(['ka', 'kb', 'kt'], drawK); drawK();
+    buttons('orb', ORB.map(o => o[0]), drawO, 0); drawO(0);
+    sliders(['df'], drawD); drawD();
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>

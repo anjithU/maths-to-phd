@@ -1,0 +1,64 @@
+<!-- @meta {
+"title": "Lesson 8: Sequences and series",
+"search": "An interactive maths lesson on sequences and series: arithmetic and geometric progressions, nth terms, sums, infinite geometric series, the arithmetic and geometric mean, and sums of squares and cubes. Build a sequence with sliders and watch its terms and running total grow on a chart. Includes a monthly savings planner, endless practice, code in Python, JavaScript and C++, and Archimedes' 2,200-year-old infinite series.",
+"kicker": "Step 1, Foundations · Lesson 8 of 14 · NCERT Class 11, Chapter 8",
+"intro": "A sequence is a list that follows a rule; a series is what you get when you add it up. Add the same amount each time and you grow steadily. Multiply by the same amount and you explode, or shrink towards a limit. Try both.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 1275, 4/3 or 2^10.",
+"exercises": "Exercises 8.1 and 8.2 and the Miscellaneous Exercise",
+"worldTitle": "Series grow your money",
+"codeIntro": "Python and JavaScript generators produce a sequence one term at a time, forever if you like. The C++ version watches the Fibonacci ratios converge to the golden ratio and fills a chessboard with rice.",
+"next": "<b>Next:</b> Lesson 9, Straight lines. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gs" aria-label="Terms and running totals of the sequence"></svg>
+<div class="ops" id="sType"></div>
+</div>
+<div>
+<div class="res" id="sSeq" style="font-size:clamp(18px,2.2vw,22px)"></div>
+<div class="ctl" style="margin-top:10px">
+<label for="sa">First term a <output id="saO"></output></label><input type="range" id="sa" min="-10" max="20" step="1" value="2">
+<label for="sd" id="sdL">Common ratio r <output id="sdO"></output></label><input type="range" id="sd" min="-3" max="3" step="0.25" value="0.5">
+<label for="sn">Number of terms n <output id="snO"></output></label><input type="range" id="sn" min="1" max="20" step="1" value="10">
+</div>
+<div class="kv" id="sKv"></div>
+<p class="mute" style="font-size:14px"><span class="chipA">Bars</span> are the terms. <span class="chipB">Dots</span> are the running total Sₙ. For a GP with r between −1 and 1, the dashed line is where the total is heading.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Monthly savings</h3>
+<p>Put away the same amount every month and each payment earns interest for a different number of months. The total is a geometric series: P((1 + i)ⁿ − 1)/i, where i is the monthly rate.</p>
+<div class="ctl">
+<label for="mP">Monthly saving (₹) <output id="mPO"></output></label><input type="range" id="mP" min="500" max="20000" step="500" value="5000">
+<label for="mR">Yearly interest (%) <output id="mRO"></output></label><input type="range" id="mR" min="0" max="15" step="0.5" value="10">
+<label for="mY">Years <output id="mYO"></output></label><input type="range" id="mY" min="1" max="30" step="1" value="15">
+</div>
+<div class="kv" id="mKv"></div>
+</div>
+<div><svg id="gm" aria-label="Savings growth over time"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write a generator for any sequence given by a rule, like aₙ = n² + 1, and print its first 10 terms and their sum.</li>
+<li>Find the smallest n for which 1 + 2 + 4 + … + 2ⁿ⁻¹ passes one million. Then work it out with logarithms.</li>
+<li>Write an EMI calculator: loan, rate, years in; monthly payment and total interest out. Compare a 20-year and a 30-year home loan.</li>
+<li>Stretch: compute the Fibonacci number F(1000) exactly with big integers, then check that consecutive ratios agree with the golden ratio to 50 digits.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Archimedes, around 250 BCE</h2>
+<blockquote>"Given a series of areas A, B, C, D, … Z, of which A is the greatest, and each is equal to four times the next in order, then A + B + C + … + Z + ⅓Z = 4/3 A."</blockquote>
+<p class="mute">Archimedes, <i>Quadrature of the Parabola</i>, Proposition 23, in T. L. Heath's 1897 English translation.</p>
+<p>Archimedes filled the area under a parabola with triangles: one big one, then two each a quarter of its size, then four smaller still. That's 1 + ¼ + 1/16 + …, and he proved it adds up to exactly 4/3 of the first triangle. It is one of the first infinite series ever summed.</p>
+<div class="bars" id="arch"></div>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/">Archimedes at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/">Fibonacci at MacTutor</a></p>
+</div>
+<div>
+<h3>Read it like a mathematician</h3>
+<p>Look at the "+ ⅓Z" at the end. Archimedes had no idea of a limit or of infinity, so he proved a finite statement that's true for any number of terms, then showed the area could be neither more nor less than 4/3. That trick, called the method of exhaustion, is the ancestor of the limits you'll meet in Lesson 12.</p>
+<p>In modern terms: a + ar + ar² + … = a/(1 − r) when |r| &lt; 1. With a = 1 and r = ¼, that's 1/(¾) = 4/3. Your textbook's Historical Note adds that Āryabhaṭa gave formulas for the sums of squares and cubes around 499 CE, and Fibonacci's rabbits arrived in 1202.</p>
+</div>

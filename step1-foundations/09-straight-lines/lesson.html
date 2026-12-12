@@ -1,0 +1,52 @@
+<!-- @meta {
+"title": "Lesson 9: Straight lines",
+"search": "An interactive maths lesson on straight lines in coordinate geometry: slope, angle of inclination, the point-slope, two-point, slope-intercept and intercept forms, the general equation, parallel and perpendicular lines, and the distance from a point to a line. Drag points on a grid and watch every equation and measurement update. Includes a line-of-best-fit tool where you add data points, endless practice, code in Python, JavaScript and Rust, and Fermat's 1636 idea that equations are curves.",
+"kicker": "Step 1, Foundations · Lesson 9 of 14 · NCERT Class 11, Chapter 9",
+"intro": "Coordinate geometry turns pictures into equations and back. A straight line is the simplest case: one number for its steepness and one for where it crosses the axis. Drag P and Q to make a line, and R to measure how far it is from the line.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 3/4, −2 or √2, and angles in degrees.",
+"exercises": "Exercises 9.1 to 9.3 and the Miscellaneous Exercise",
+"worldTitle": "Lines make predictions",
+"codeIntro": "Python finds equations, distances and a line of best fit. JavaScript tests whether two segments cross, which games and maps do constantly. Rust draws a line on a pixel grid with Bresenham's algorithm, the way every screen does.",
+"next": "<b>Next:</b> Lesson 10, Conic sections. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div><svg id="gl" aria-label="Coordinate grid with a line through P and Q"></svg></div>
+<div>
+<div class="res" id="lEq"></div>
+<div class="kv" id="lKv"></div>
+<p class="mute" style="font-size:14px">Drag near <span class="chipA">P</span>, <span class="chipA">Q</span> or <span class="chipB">R</span> to move it. The dashed red segment is the shortest distance from R to the line, which always meets the line at a right angle.</p>
+<div class="ops" id="lShow"></div>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Line of best fit</h3>
+<p>Real data never lies exactly on a line. The least-squares line is the one that makes the total of the squared vertical gaps as small as possible. Its slope tells you the trend: here, extra marks per hour of study. Tap the graph to add a student; tap a point to remove it.</p>
+<div class="kv" id="fitKv"></div>
+<div class="ops"><button type="button" id="fitReset">Reset sample data</button></div>
+<p class="mute" style="font-size:14px">Sample data for illustration.</p>
+</div>
+<div><svg id="gfit" aria-label="Scatter plot with line of best fit"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>slope_intercept(p, q)</code> that returns m and c as exact fractions, and handles vertical lines.</li>
+<li>Given three points, decide if they are collinear without dividing (so no division-by-zero errors).</li>
+<li>Find where two lines meet with Cramer's rule, then use it to find the break-even point of two phone plans.</li>
+<li>Stretch: fit a line to a real dataset you care about, such as temperature by month or your screen time by day, and plot it.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Pierre de Fermat, 1636</h2>
+<blockquote>"Whenever in a final equation two unknown quantities are found, we have a locus, the extremity of one of these describing a line, straight or curved."</blockquote>
+<p class="mute">Fermat, <i>Ad locos planos et solidos isagoge</i> (Introduction to plane and solid loci), written around 1636, in Joseph Seidlin's English translation in D. E. Smith's <i>A Source Book in Mathematics</i> (1929).</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/">Fermat at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/">Descartes at MacTutor</a></p>
+</div>
+<div>
+<h3>Read it like a mathematician</h3>
+<p>This sentence is the birth of coordinate geometry. An equation in two unknowns, x and y, isn't a puzzle with one answer: it's a whole set of points, a curve. Fermat went on to show that every equation of the first degree, like Ax + By + C = 0, is a straight line, and every second-degree equation is a conic, the subject of Lesson 10.</p>
+<p>René Descartes published the same idea in <i>La Géométrie</i> in 1637, an appendix to his <i>Discourse on Method</i>, and the "Cartesian" plane is named after him. Fermat's work only circulated in letters and was printed in 1679, after his death. Neither of them drew the two perpendicular axes you use today; those came later.</p>
+</div>
