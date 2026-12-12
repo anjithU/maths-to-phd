@@ -1,0 +1,54 @@
+<!-- @meta {
+"title": "Step 2, Lesson 2: Inverse trigonometric functions",
+"search": "An interactive maths lesson on inverse trigonometric functions: why sine, cosine and tangent must be restricted to be inverted, principal value branches, domains and ranges, and key identities. Slide x and see sin inverse, cos inverse or tan inverse as a reflection of the restricted graph in the line y = x. Includes a two-link robot arm you drag to a target, endless practice, code in Python, JavaScript and Rust, and Madhava's 600-year-old series for pi.",
+"kicker": "Step 2, Core tools · Lesson 2 of 13 · NCERT Class 12, Chapter 2",
+"intro": "Sine turns an angle into a number. To go backwards, from the number to the angle, you hit a problem: infinitely many angles share each sine. So you keep only one stretch of the graph, the principal branch, and flip it in the line y = x. Slide x to see.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type angles in radians, like π/6, 2π/3 or −π/4.",
+"exercises": "Exercises 2.1 and 2.2 and the Miscellaneous Exercise",
+"worldTitle": "Inverse trig moves robots",
+"codeIntro": "Python lists principal values and shows why atan2 beats atan. JavaScript solves a robot arm's joint angles with acos and atan2. Rust inverts sine by bisection, which only works because the branch is restricted.",
+"next": "<b>Next:</b> Lesson 3, Matrices. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gi" aria-label="Restricted trig graph and its inverse reflected in y = x"></svg>
+<div class="ops" id="iFn"></div>
+</div>
+<div>
+<div class="res" id="iRes"></div>
+<div class="ctl"><label for="ix">x <output id="ixO"></output></label><input type="range" id="ix" min="-1" max="1" step="0.01" value="0.5"></div>
+<div class="kv" id="iKv"></div>
+<p class="mute" style="font-size:14px"><span class="chipB">Red</span>: the trig function on its principal branch. <span class="chipA">Blue</span>: its inverse, the mirror image in the dashed line y = x. The faint curve is the rest of the trig graph that had to be thrown away.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Reach for it: a robot arm</h3>
+<p>A robot arm with two segments needs to put its hand on a target. Given where the target is, the joint angles come from cos⁻¹ (via the law of cosines) and tan⁻¹. Engineers call it inverse kinematics. Drag the target.</p>
+<div class="kv" id="aKv"></div>
+<div class="ops"><button type="button" id="aFlip">Elbow up / down</button></div>
+</div>
+<div><svg id="garm" aria-label="Two-link robot arm reaching a target"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Print a table of sin⁻¹x, cos⁻¹x and tan⁻¹x for x from −1 to 1 in steps of 0.25, in degrees.</li>
+<li>Check that sin⁻¹x + cos⁻¹x = π/2 and tan⁻¹x + cot⁻¹x = π/2 for 1,000 random x.</li>
+<li>Write <code>angle_of(x, y)</code> using only <code>atan</code> that gives the same answers as <code>atan2</code> in all four quadrants.</li>
+<li>Stretch: compute π to 15 digits with Mādhava's series π = √12 (1 − 1/(3·3) + 1/(5·3²) − …). How many terms do you need?</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the originals: Mādhava, around 1400, and Herschel, 1813</h2>
+<blockquote>π/4 = 1 − 1/3 + 1/5 − 1/7 + …</blockquote>
+<p>Mādhava of Saṅgamagrāma, founder of the Kerala school of astronomy, found the infinite series for the arctangent around 1400, nearly three centuries before Gregory and Leibniz in Europe. Putting x = 1 in tan⁻¹x = x − x³/3 + x⁵/5 − … gives the series above. His followers recorded it in texts such as Jyeṣṭhadeva's <i>Yuktibhāṣā</i> (around 1530).</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Madhava/">Mādhava at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Herschel/">Herschel at MacTutor</a></p>
+</div>
+<div>
+<h3>The notation sin⁻¹</h3>
+<p>The symbol sin⁻¹x was introduced by John Herschel in 1813, in a paper in the <i>Philosophical Transactions of the Royal Society</i>. He warned straight away that it must not be read as 1/sin x. Students have been confusing the two ever since, which is why many books and programming languages write arcsin, asin or arctan instead.</p>
+<p>"Arc" makes sense on the unit circle: arcsin x is the length of arc, the angle in radians, whose sine is x. That's why principal values are given in radians, and why your calculator's mode matters.</p>
+</div>

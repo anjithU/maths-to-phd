@@ -1,0 +1,56 @@
+<!-- @meta {
+"title": "Step 2, Lesson 1: Relations and functions",
+"search": "An interactive maths lesson on types of relations and functions: reflexive, symmetric and transitive relations, equivalence relations and classes, one-one, onto and bijective functions, composition and inverses. Click cells of a relation grid and see which properties hold, with counterexamples, then practise with endless generated questions. Includes a hash-function collision demo, code in Python, JavaScript and C++, and Dedekind's definition of a mapping.",
+"kicker": "Step 2, Core tools · Lesson 1 of 13 · NCERT Class 12, Chapter 1",
+"intro": "In Class 11 a relation was just a set of pairs. Now you sort relations by how they behave: is everything related to itself, does the relation run both ways, does it chain? The ones that do all three split a set into neat groups. Click the grid to build a relation.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 64, sets like {1, 4}, or tap an option.",
+"exercises": "Exercises 1.1 and 1.2 and the Miscellaneous Exercise",
+"worldTitle": "Functions that can't be undone",
+"codeIntro": "Python checks the three properties of any relation and finds equivalence classes. JavaScript shows why hash functions can't be one-one, and builds an invertible cipher. C++ counts functions by brute force to confirm the formulas.",
+"next": "<b>Next:</b> Lesson 2, Inverse trigonometric functions. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gr" aria-label="Relation grid on the set 1 to 6"></svg>
+<div class="ops" id="rPre"></div>
+</div>
+<div>
+<div class="res" id="rName"></div>
+<div class="kv" id="rKv"></div>
+<p id="rWhy"></p>
+<p class="mute" style="font-size:14px">A filled cell in row a, column b means a R b. Click cells to switch them on or off. The diagonal (outlined) is where a R a.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Hashing: a function that can't be one-one</h3>
+<p>Programs find data fast by hashing: a function from words to a small number of buckets. With more words than buckets, two words must land together, so the function can't be one-one. That's the pigeonhole principle, and it's why hash tables have to handle collisions.</p>
+<label for="hw">Words, separated by commas</label><input type="text" id="hw" value="apple, mango, guava, papaya, banana, cherry, grape, lemon, lime, kiwi">
+<div class="ctl"><label for="hm">Buckets <output id="hmO"></output></label><input type="range" id="hm" min="2" max="16" value="8"></div>
+<p class="res" id="hOut"></p>
+</div>
+<div id="hBuckets" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;align-content:start"></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>props(R, A)</code> that returns which of reflexive, symmetric and transitive hold, plus a counterexample pair for each that fails.</li>
+<li>Compute the equivalence classes of "same remainder mod k" on {0, …, 20} for k = 2 to 5.</li>
+<li>Write <code>inverse(f)</code> for a function stored as a dict. Make it raise an error when f isn't a bijection.</li>
+<li>Stretch: count the equivalence relations on a set of n elements for n = 1 to 6. Look up the sequence you get: the Bell numbers.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Richard Dedekind, 1888</h2>
+<blockquote>A mapping of a system S is a law by which to every element s of S there belongs a definite thing, its image.</blockquote>
+<p class="mute">Dedekind's definition, paraphrased, from <i>Was sind und was sollen die Zahlen?</i> (What are numbers and what should they be?), 1888. English translation by W. W. Beman, 1901.</p>
+<p>In this short book Dedekind built the natural numbers from scratch, using only sets and mappings. He defined what it means for a mapping to be one-to-one ("similar", in his word), and used it to give the first precise definition of an infinite set: one that can be mapped one-to-one onto a part of itself.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/">Dedekind at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/">Gauss at MacTutor</a></p>
+</div>
+<div>
+<h3>Read it like a mathematician</h3>
+<p>Try Dedekind's test on the natural numbers: n ↦ 2n is one-one, and its image is only the even numbers, a part of the whole. So the natural numbers are infinite. No finite set can do this, by the pigeonhole principle you saw in the hashing demo.</p>
+<p>Equivalence relations have an older history. Gauss's <i>Disquisitiones Arithmeticae</i> (1801) introduced congruence, a ≡ b (mod n), and the classes it creates are how modern cryptography, clocks and check digits all work. The relation "same remainder mod 3" on the grid above is Gauss's idea.</p>
+</div>
