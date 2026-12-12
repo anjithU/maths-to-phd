@@ -1,0 +1,54 @@
+<!-- @meta {
+"title": "Step 2, Lesson 11: Three dimensional geometry",
+"search": "An interactive maths lesson on three dimensional geometry: direction cosines and direction ratios of a line, the equation of a line in space in vector and Cartesian form, the angle between two lines, and the shortest distance between skew lines and between parallel lines. Rotate a 3D view of two lines and see the shortest segment joining them, with presets for skew, parallel, intersecting and perpendicular lines. Includes air traffic control for two planes, endless practice, code in Python, JavaScript and Rust, and Descartes, Fermat and Clairaut on coordinates in space.",
+"kicker": "Step 2, Core tools · Lesson 11 of 13 · NCERT Class 12, Chapter 11",
+"intro": "In space, two straight lines can cross, run parallel, or miss each other entirely without being parallel: skew lines, like a road and a flyover. The shortest distance between them is along the one segment that is perpendicular to both. Drag to rotate the view.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 3/7, 22.5 or 10/√59 (decimals to 2 places are fine).",
+"exercises": "Exercises 11.1 and 11.2 and the Miscellaneous Exercise",
+"worldTitle": "Air traffic control",
+"codeIntro": "Python finds direction cosines, angles and the shortest distance between skew and parallel lines, and checks it by brute force. JavaScript tests whether two planes' paths, and the planes themselves, come too close. Rust plans a drone route leg by leg.",
+"next": "<b>Next:</b> Lesson 12, Linear programming. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="g3d" aria-label="Rotatable 3D view of two lines and their shortest connecting segment" style="touch-action:none;cursor:grab"></svg>
+<div class="ops" id="lPre"></div>
+</div>
+<div>
+<label>Slide line 2 upward (c) <input type="range" id="lc" min="-3" max="3" step="0.5" value="2"> <output id="lcO"></output></label>
+<label>Tilt line 2 (direction z) <input type="range" id="lt" min="-2" max="2" step="0.5" value="0"> <output id="ltO"></output></label>
+<div class="kv" id="lKv11"></div>
+<p class="mute" style="font-size:14px">Line 1: r = a₁ + λb₁ (<span class="chipB">blue</span>). Line 2: r = a₂ + μb₂ (<span class="chipA">orange</span>). The <span style="color:var(--hit);font-weight:700">red segment</span> is the common perpendicular. Its length is |(a₂ − a₁) · (b₁ × b₂)| / |b₁ × b₂|.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Two planes, two straight paths</h3>
+<p>Plane A starts at (0, 0, 10) km and moves (8, 6, 0) km per minute. Plane B starts at (60, −10, 11) and moves (−2, 9, −0.05). Their paths come within metres of each other, but what matters is whether the planes are near the same point at the same time.</p>
+<label>Time (minutes) <input type="range" id="at" min="0" max="12" step="0.1" value="3"> <output id="atO"></output></label>
+<div class="kv" id="aKv11"></div>
+<p class="mute" style="font-size:14px">Top view: east to the right, north up. Controllers require at least 5 nautical miles (9.26 km) between planes at the same height.</p>
+</div>
+<div><svg id="gat" aria-label="Top view of two planes and their paths"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>shortest_distance(a1, b1, a2, b2)</code> that handles skew, parallel and intersecting lines. Test it on every pair in Exercise 11.2.</li>
+<li>Also return the two closest points (the feet of the common perpendicular) by solving two equations in λ and μ.</li>
+<li>Write a function that decides whether two lines intersect, and if so where.</li>
+<li>Stretch: find the shortest distance between two line segments (not infinite lines). This is how games test whether two capsules collide.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Clairaut and Euler, 1731–1748</h2>
+<blockquote>Descartes and Fermat set up coordinates in the plane in the 1630s, and both remarked that the same idea should work in three dimensions, but neither developed it.</blockquote>
+<p>Alexis Clairaut, aged 18, published <i>Recherches sur les courbes à double courbure</i> (Research on curves of double curvature, 1731), the first systematic study of curves in space using three coordinates. Euler worked out the equations of planes and lines in the appendix to his <i>Introductio in analysin infinitorum</i> (1748), and Joseph-Louis Lagrange gave the vector-style formulas with direction cosines in 1773.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Clairaut/">Clairaut at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Cartesian_coordinates/">The history of coordinates at MacTutor</a> · <a href="https://scholarlycommons.pacific.edu/euler-works/102/">Euler's Introductio, volume 2, at the Euler Archive</a></p>
+</div>
+<div>
+<h3>Why 3D is harder than 2D</h3>
+<p>In the plane, two lines either meet or are parallel. Space adds a third option, skew lines, which is why the shortest distance formula needs the cross product from Lesson 10 to find the direction perpendicular to both.</p>
+</div>
