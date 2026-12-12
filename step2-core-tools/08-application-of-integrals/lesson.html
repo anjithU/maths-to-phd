@@ -1,0 +1,56 @@
+<!-- @meta {
+"title": "Step 2, Lesson 8: Application of integrals",
+"search": "An interactive maths lesson on areas with integrals: the area under a simple curve, area between a curve and the y-axis, areas of circles and ellipses, area when the curve goes below the axis, and the area between two curves. Pick two curves and shade the region between them with vertical strips, comparing the signed integral with the true area. Includes the Lorenz curve and Gini coefficient for income inequality, endless practice, code in Python, JavaScript and C++, and Archimedes on the area of a circle.",
+"kicker": "Step 2, Core tools · Lesson 8 of 13 · NCERT Class 12, Chapter 8",
+"intro": "An integral adds up strips of height × width. If the height is top curve minus bottom curve, the sum is the area between them. Pick two curves and the limits and see the region, the integral, and the area, which differ whenever the curves swap places.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 8/3, 4.5 or 6π (decimals to 2 places are fine).",
+"exercises": "Exercise 8.1 and the Miscellaneous Exercise",
+"worldTitle": "Measuring inequality with an area",
+"codeIntro": "Python finds areas under curves, of circles and ellipses, and shows why area needs |f|. JavaScript computes the Gini coefficient of income inequality. C++ prices a lens-shaped window between two parabolas and checks it by throwing a million random points.",
+"next": "<b>Next:</b> Lesson 9, Differential equations. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="ga8" aria-label="Two curves with the region between them shaded"></svg>
+<div class="ops" id="aPair"></div>
+</div>
+<div>
+<label>From a <input type="range" id="aa" min="-3" max="3" step="0.25" value="0"> <output id="aaO"></output></label>
+<label>To b <input type="range" id="ab" min="-3" max="3" step="0.25" value="1"> <output id="abO"></output></label>
+<div class="ops" id="aSnap"></div>
+<div class="kv" id="aKv"></div>
+<p class="mute" style="font-size:14px">Where the <span class="chipA">first curve</span> is on top the strip counts as positive; where the <span class="chipB">second</span> is on top it counts as negative. Area adds both as positive, so split the integral at each crossing.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>The Gini coefficient</h3>
+<p>Line everyone up from poorest to richest. The Lorenz curve L(p) is the share of all income earned by the poorest fraction p. If everyone earned the same, it would be the straight line L = p. The Gini coefficient is the shaded area between the line and the curve, divided by the whole triangle under the line: G = 1 − 2∫₀¹ L(p) dp.</p>
+<label>Inequality k in L(p) = pᵏ <input type="range" id="gk" min="1" max="6" step="0.1" value="2"> <output id="gkO"></output></label>
+<div class="kv" id="gKv"></div>
+<p class="mute" style="font-size:14px">Real values: Nordic countries are around 0.25 to 0.28, India about 0.33 (consumption) and South Africa about 0.63. Different surveys measure income or spending, so compare like with like.</p>
+</div>
+<div><svg id="gg8" aria-label="Lorenz curve with the area to the equality line shaded"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>area_between(f, g, a, b)</code> that finds every crossing point in [a, b] and adds |∫| over each piece. Test it on y = sin x and y = cos x on [0, 2π].</li>
+<li>Find the area of the region inside the ellipse x²/16 + y²/9 = 1 and above the line x/4 + y/3 = 1, by hand and in code.</li>
+<li>Download income-share data for two countries from the World Bank and compute their Gini coefficients with the trapezium rule.</li>
+<li>Stretch: estimate π by computing the area of a quarter circle with 10, 100 and 1000 strips, then with Monte Carlo. Which converges faster?</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Archimedes, Measurement of a Circle</h2>
+<blockquote>"Every circle is equal to a right-angled triangle, of which one of the sides about the right angle is equal to the radius, and the other to the circumference of the circle."</blockquote>
+<p>That is Proposition 1 of Archimedes' short book <i>Measurement of a Circle</i> (about 250 BCE): area = ½ × r × 2πr = πr². He proved it by squeezing the circle between inscribed and circumscribed polygons with 96 sides, which also gave 3 10/71 &lt; π &lt; 3 1/7. The same "exhaust the area with simple shapes" idea is behind every integral in this lesson.</p>
+<p><a href="https://www.wilbourhall.org/pdfs/archimedes/archimedesHeath.pdf">The Works of Archimedes, Heath translation (PDF)</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/">Archimedes at MacTutor</a></p>
+</div>
+<div>
+<h3>Kepler's wine barrels</h3>
+<p>In 1615 Johannes Kepler wrote <i>Nova stereometria doliorum vinariorum</i> (New solid geometry of wine barrels) after noticing that wine merchants measured barrel volume with a single dipstick. He sliced the barrels into thin discs and summed them, an early use of infinitesimals for volumes and areas.</p>
+<p>The Italian statistician Corrado Gini introduced his coefficient in 1912.</p>
+</div>
