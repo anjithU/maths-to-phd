@@ -33,4 +33,5 @@ originals/           reading notes on the original texts
 
 ## Progress
 
-- [ ] Lesson 1: Sets
+- [x] Lesson 1: Sets ([lesson](step1-foundations/01-sets), [live](https://claude.ai/artifact/GkA5Fhe8jDVMLmstuEQPgk))
+- [ ] Lesson 2: Relations and functions
