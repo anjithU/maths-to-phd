@@ -1,0 +1,68 @@
+<!-- @meta {
+"title": "Lesson 4: Complex numbers",
+"search": "An interactive maths lesson on complex numbers and quadratic equations: the imaginary unit i, adding, multiplying and dividing complex numbers, conjugates, modulus, argument and polar form, and quadratics with complex roots. Drag points on an Argand plane, watch multiplication rotate and stretch, solve quadratics with sliders, and zoom into the Mandelbrot set. Includes endless practice, code in Python, JavaScript and Rust, and Cardano's 1545 first use of square roots of negatives.",
+"kicker": "Step 1, Foundations · Lesson 4 of 14 · NCERT Class 11, Chapter 4",
+"intro": "No real number squares to −1, so mathematicians invented one: i. A complex number a + bi is a point on a plane, and multiplying by i turns it 90°. Drag the points and pick an operation to see where the answer lands.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type complex numbers like 3 + 4i, −2i or 3/25 − 4/25i, and plain numbers like 5 or π/4.",
+"exercises": "Exercises 4.1 and 4.2 and the Miscellaneous Exercise",
+"worldTitle": "Complex numbers in the real world",
+"codeIntro": "Python has complex numbers built in (it writes i as j). In JavaScript you build a complex class yourself, which teaches you the rules. Rust's operator overloading lets you write z * w and compute the Mandelbrot set fast.",
+"next": "<b>Next:</b> Lesson 5, Linear inequalities. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="ga" aria-label="Argand plane with complex numbers z and w"></svg>
+<div class="ops" id="cop"></div>
+</div>
+<div>
+<div class="res" id="cRes"></div>
+<p class="mute" id="cNote"></p>
+<div class="kv" id="cKv"></div>
+<p class="mute" style="font-size:14px">Drag near <span class="chipA">z</span> or <span class="chipB">w</span> to move it. The yellow point is the result.</p>
+</div>
+</div>
+<div class="hero" style="margin-top:34px">
+<div><svg id="gq" aria-label="Graph of the quadratic"></svg></div>
+<div>
+<h3>Quadratics that never touch the axis</h3>
+<p>y = ax² + bx + c. When the discriminant D = b² − 4ac is negative, the parabola misses the x-axis and the roots are complex: (−b ± i√(−D)) / 2a.</p>
+<div class="ctl">
+<label for="qa">a <output id="qaO"></output></label><input type="range" id="qa" min="-3" max="3" step="0.5" value="1">
+<label for="qb">b <output id="qbO"></output></label><input type="range" id="qb" min="-6" max="6" step="0.5" value="2">
+<label for="qc">c <output id="qcO"></output></label><input type="range" id="qc" min="-6" max="8" step="0.5" value="5">
+</div>
+<div class="kv" id="qKv"></div>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>The Mandelbrot set</h3>
+<p>Take a complex number c and repeat z → z² + c, starting from 0. If z stays small forever, c is in the set and drawn dark. The edge is infinitely detailed. Tap anywhere to zoom in.</p>
+<div class="ops"><button type="button" id="mReset">Reset zoom</button></div>
+<p class="mute" id="mInfo" style="font-size:14px"></p>
+</div>
+<div><canvas id="mand" width="600" height="420" style="width:100%;height:auto;border-radius:14px;display:block;cursor:zoom-in" aria-label="Mandelbrot set, tap to zoom"></canvas></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Finish the JavaScript <code>C</code> class with <code>pow(n)</code> and check that i⁴ⁿ = 1 for n up to 20.</li>
+<li>Write a quadratic solver that prints roots exactly as p ± qi, not as decimals.</li>
+<li>Prove with code that |z·w| = |z|·|w| and arg(z·w) = arg z + arg w for 1,000 random pairs.</li>
+<li>Stretch, in Rust: render the Mandelbrot set to a PPM image file with colours by escape time.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Gerolamo Cardano, 1545</h2>
+<blockquote>"Putting aside the mental tortures involved, multiply 5 + √−15 by 5 − √−15 …"</blockquote>
+<p class="mute">Cardano, <i>Ars Magna</i>, Chapter 37 (1545), in T. Richard Witmer's English translation. The problem: divide 10 into two parts whose product is 40.</p>
+<p>Check it yourself: the parts add to 10, and the product is 25 − (√−15)² = 25 + 15 = 40. Cardano called the result "as refined as it is useless." Two centuries later it was neither.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cardan/">Cardano at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Bombelli/">Bombelli at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Argand/">Argand at MacTutor</a></p>
+</div>
+<div>
+<h3>Read it like a mathematician</h3>
+<p>The two parts are the roots of x² − 10x + 40 = 0, whose discriminant is −60. Cardano could see the answer worked but had no meaning for it. Rafael Bombelli (1572) wrote down the rules for calculating with these numbers. Descartes called them "imaginary" in 1637, as an insult, and the name stuck.</p>
+<p>Euler introduced the symbol i in 1777. The breakthrough was the picture: Caspar Wessel in 1797 and Jean-Robert Argand in 1806 drew complex numbers as points on a plane, so multiplying became rotating and stretching. Gauss later said that if they had been called "lateral" numbers instead, nobody would have found them mysterious.</p>
+</div>

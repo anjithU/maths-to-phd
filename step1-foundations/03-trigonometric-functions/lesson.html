@@ -1,0 +1,60 @@
+<!-- @meta {
+"title": "Lesson 3: Trigonometric functions",
+"search": "An interactive maths lesson on trigonometric functions: radians, the unit circle, sine, cosine and tangent, their graphs, signs in each quadrant, and compound angle identities. Drag a point around the unit circle and watch the sine and cosine waves draw themselves, then practise with endless generated questions. Includes a wave mixer showing noise cancelling, code in Python, JavaScript and C++, and Aryabhata's 1,500-year-old sine table.",
+"kicker": "Step 1, Foundations · Lesson 3 of 14 · NCERT Class 11, Chapter 3",
+"intro": "Sine and cosine are just the coordinates of a point walking around a circle of radius 1. Everything else in this chapter, from radians to identities to waves, follows from that one picture. Drag the point round the circle.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "You can type exact answers like √3/2, 1/√2, 5π/6 or −4/5, or decimals.",
+"exercises": "Exercises 3.1 to 3.3 and the Miscellaneous Exercise",
+"worldTitle": "Waves are trigonometry",
+"codeIntro": "Programming languages measure angles in radians, so converting is the first thing you'll do. The C++ version builds sine from scratch with its power series, which is roughly how a maths library computes it.",
+"next": "<b>Next:</b> Lesson 4, Complex numbers and quadratic equations. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="gc" aria-label="Unit circle with a point at the chosen angle"></svg>
+</div>
+<div>
+<div class="res" id="tAng"></div>
+<div class="kv" id="tKv"></div>
+<svg id="gw" aria-label="Sine and cosine waves up to the chosen angle"></svg>
+<div class="ops" id="spec"></div>
+<p class="mute" style="font-size:14px">Drag on the circle, or jump to a standard angle. The <span class="chipB">red</span> length is sin θ, the <span class="chipA">blue</span> length is cos θ.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>Mix two sound waves</h3>
+<p>Every sound is a sum of sine waves y = A sin(2πft + φ). Noise-cancelling headphones record the noise and play the same wave shifted by 180°, so the two add up to almost nothing. Set both frequencies equal and the phase to 180 to hear silence.</p>
+<div class="ctl">
+<label for="w1">Wave 1 frequency <output id="w1O"></output></label><input type="range" id="w1" min="1" max="6" step="0.5" value="2">
+<label for="w2">Wave 2 frequency <output id="w2O"></output></label><input type="range" id="w2" min="1" max="6" step="0.5" value="2">
+<label for="wp">Wave 2 phase shift (degrees) <output id="wpO"></output></label><input type="range" id="wp" min="0" max="360" step="15" value="180">
+</div>
+<p class="res" id="wOut"></p>
+</div>
+<div><svg id="gMix" aria-label="Two waves and their sum"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>to_radians</code> and <code>to_degrees</code> yourself, then print a table of 0° to 360° in steps of 30° with sin, cos and tan.</li>
+<li>Write your own <code>my_cos(x)</code> from the series 1 − x²/2! + x⁴/4! − … and compare it with the built-in one. How many terms do you need for 6 decimal places?</li>
+<li>Check the identity sin 3x = 3 sin x − 4 sin³ x for 1,000 random angles. Print the largest error.</li>
+<li>Rebuild Āryabhaṭa's sine table from his 24 differences and plot it next to the true sine curve.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Āryabhaṭa, 499 CE</h2>
+<blockquote>The word "sine" began as the Sanskrit jyā, a bowstring.</blockquote>
+<p>In the <i>Āryabhaṭīya</i>, Āryabhaṭa listed 24 values of the half-chord, the jyā or ardha-jyā, for every 3.75° on a circle of radius 3438. Arab scholars wrote it as <i>jiba</i>, later read as <i>jaib</i>, meaning a fold or pocket. Translators into Latin rendered that as <i>sinus</i>, and we've said "sine" ever since.</p>
+<p>Below are his values divided by 3438, against the true sine. He was right to about 3 decimal places, 1,500 years before calculators.</p>
+<div class="bars" id="arya" style="--x:1"></div>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/">Āryabhaṭa at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Euler/">Euler at MacTutor</a></p>
+</div>
+<div>
+<h3>Read it like a mathematician</h3>
+<p>Why 3438? Āryabhaṭa measured the radius in the same units as the circumference: 21,600 arc-minutes round the circle, divided by 2π, gives about 3438. That's exactly the idea of the radian, where you measure an angle by arc length divided by radius.</p>
+<p>The modern view came from Euler's <i>Introductio</i> (1748): take the radius as 1, and sine and cosine become functions of a number, not ratios in a triangle. That's why your textbook draws the unit circle, why sin²x + cos²x = 1 is just Pythagoras, and why sine can describe sound, light and tides.</p>
+</div>

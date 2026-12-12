@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="claude:search" content="{{search}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+{{css}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">{{kicker}}</p>
+<h1>{{title}}</h1>
+<p>{{intro}}</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+{{hero}}
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>{{ideasTitle}}</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. {{answerHelp}} Then do the exercises in your textbook: {{exercises}}.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>{{worldTitle}}</h2>
+{{world}}
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>{{codeIntro}}</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+{{challenges}}
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+{{origin}}
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0">{{next}}</p>
+</div></footer>
+
+<script>
+{
+const CODE = {{code}};
+{{engine}}
+{{lessonjs}}
+boot();
+}
+</script>
+</body>
+</html>

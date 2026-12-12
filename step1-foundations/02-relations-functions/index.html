@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: Relations and functions</title>
+<meta name="claude:search" content="An interactive maths lesson on relations and functions: Cartesian products, domain and range, the vertical line test, and the textbook's special functions like modulus, signum and greatest integer. Drag a vertical line across live graphs, stretch and shift them with sliders, and answer endless generated practice questions. Includes a taxi-fare step function, code in Python, JavaScript and Rust, and Euler's original definition of a function.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 1, Foundations · Lesson 2 of 14 · NCERT Class 11, Chapter 2</p>
+<h1>Lesson 2: Relations and functions</h1>
+<p>A function is a rule that gives exactly one output for every input. It's the idea behind every formula, every graph and every line of code you'll write. Pick a function, drag the red line across it, and stretch or shift it with the sliders.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="g2" aria-label="Graph of the chosen function"></svg>
+<div class="ops" id="fam"></div>
+</div>
+<div>
+<div class="res" id="fName"></div>
+<p class="mute" id="fNote"></p>
+<div class="kv" id="fKv"></div>
+<div class="ctl">
+<label for="pa">Stretch a <output id="paO"></output></label><input type="range" id="pa" min="-3" max="3" step="0.5" value="1">
+<label for="ph">Shift right h <output id="phO"></output></label><input type="range" id="ph" min="-4" max="4" step="0.5" value="0">
+<label for="pk">Shift up k <output id="pkO"></output></label><input type="range" id="pk" min="-4" max="4" step="0.5" value="0">
+</div>
+<p class="mute" style="font-size:14px">Drag on the graph to move the red line. If a vertical line ever hits the curve twice, it isn't a function.</p>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type numbers like 3/4 or −2, pairs like (2, 5), and sets like {1, 2, 3}. Then do the exercises in your textbook: Exercises 2.1 to 2.3 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>Functions run the real world</h2>
+<div class="two">
+<div>
+<h3>A taxi fare is a function</h3>
+<p>The first 2 km cost a base fare, then every started kilometre adds a charge. That makes the fare a step function built from the ceiling of the distance, a cousin of the textbook's greatest integer function.</p>
+<div class="ctl">
+<label for="tb">Base fare (₹) <output id="tbO"></output></label><input type="range" id="tb" min="20" max="100" step="5" value="50">
+<label for="tp">Per started km (₹) <output id="tpO"></output></label><input type="range" id="tp" min="5" max="40" step="1" value="15">
+<label for="tk">Trip length (km) <output id="tkO"></output></label><input type="range" id="tk" min="0" max="12" step="0.1" value="5.4">
+</div>
+<p class="res" id="tOut"></p>
+</div>
+<div><svg id="gTaxi" aria-label="Taxi fare against distance"></svg></div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>In code, a function is literally a function. Python and JavaScript let you pass functions around and compose them; Rust shows that a HashMap is a function from keys to values.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Write <code>is_one_one(rel)</code> and <code>is_onto(rel, codomain)</code> for a relation stored as a list of pairs.</li>
+<li>Print a table of values for <code>f(x) = |x − 2| + 1</code> from −3 to 5, then sketch it by hand from the table.</li>
+<li>Write <code>compose(f, g)</code> and show with an example that f∘g and g∘f are usually different.</li>
+<li>Build a mobile data plan function: the first 2 GB free, then ₹10 per started 500 MB. Plot it with your table.</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Leonhard Euler, 1748</h2>
+<blockquote>"A function of a variable quantity is an analytic expression composed in any way whatsoever of the variable quantity and numbers or constant quantities."</blockquote>
+<p class="mute">Euler, <i>Introductio in analysin infinitorum</i>, Book 1, Chapter 1 (1748), in John Blanton's English translation. This book made the function the central object of mathematics.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Euler/">Euler's life and work at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Dirichlet/">Dirichlet at MacTutor</a></p>
+</div>
+<div>
+<h3>Read it like a mathematician</h3>
+<p>Euler's function had to be a formula. That turned out to be too narrow. In 1837 Peter Dirichlet gave the modern idea: y is a function of x if each value of x is matched with exactly one value of y, by any rule at all, even one with no formula. His famous example is 1 for rational x and 0 for irrational x, which is impossible to draw.</p>
+<p>Your textbook's definition goes one step further, the set-based version from the 1900s: a function is a special relation, a set of ordered pairs where no first element repeats. In 1970 Edgar Codd used exactly this idea of a relation to invent relational databases, which is why SQL tables are called relations.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>Next:</b> Lesson 3, Trigonometric functions. Before moving on, reach 80% on every practice topic.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"js": "// Lesson 2: Relations and functions, in JavaScript. Run: node relations.js\nconst A = [1, 2, 3], B = [\"a\", \"b\"];\nconst AxB = A.flatMap(x => B.map(y => [x, y]));          // Cartesian product\nconsole.log(\"n(A × B) =\", AxB.length, AxB.map(p => `(${p})`).join(\" \"));\n\n// A relation as an array of pairs; a function as a Map (one output per input)\nconst R = [[1, 1], [2, 4], [3, 9], [4, 16]];\nconst isFunction = rel => new Set(rel.map(p => p[0])).size === rel.length;\nconst isOneOne = rel => isFunction(rel) && new Set(rel.map(p => p[1])).size === rel.length;\nconsole.log(\"function?\", isFunction(R), \"| one-one?\", isOneOne(R));\n\n// Functions are values in JS, so composing them is natural.\nconst f = x => x * x, g = x => 2 * x + 1;\nconst compose = (p, q) => x => p(q(x));\nconsole.log(\"f(g(2)) =\", compose(f, g)(2), \"| g(f(2)) =\", compose(g, f)(2));\n\n// Textbook special functions\nconst signum = x => Math.sign(x), greatest = x => Math.floor(x), modulus = Math.abs;\nconsole.log([-2.5, 0, 3.7].map(x => `x=${x}: |x|=${modulus(x)} [x]=${greatest(x)} sgn=${signum(x)}`).join(\"\\n\"));\n\n// A table of values, the first step to any graph\nfor (let x = -3; x <= 3; x++) console.log(x.toString().padStart(3), \"→\", f(x));\n", "py": "# Lesson 2: Relations and functions, in Python. Run: python3 relations.py\nimport math\nfrom itertools import product\n\nA, B = [1, 2, 3], [\"a\", \"b\"]\nAxB = list(product(A, B))                     # Cartesian product A × B\nprint(\"A × B =\", AxB, \"| n =\", len(AxB))      # n(A×B) = n(A)·n(B)\nprint(\"Relations from A to B:\", 2 ** len(AxB))  # every subset of A×B is a relation\n\n# A relation is just a set of ordered pairs.\nR = {(1, 1), (2, 4), (3, 9), (4, 16)}\ndomain = {x for x, _ in R}\nrng = {y for _, y in R}\nprint(\"domain\", sorted(domain), \"range\", sorted(rng))\n\ndef is_function(rel):\n    \"\"\"Each first element appears with exactly one second element.\"\"\"\n    firsts = [x for x, _ in rel]\n    return len(firsts) == len(set(firsts))\n\nprint(\"R is a function:\", is_function(R))\nprint(\"{(1,2),(1,3)} is a function:\", is_function({(1, 2), (1, 3)}))\n\n# Real-valued functions from the textbook\nsignum = lambda x: (x > 0) - (x < 0)\nfloor = math.floor                            # greatest integer function [x]\nf = lambda x: x ** 2\ng = lambda x: 2 * x + 1\nprint(\"[−2.3] =\", floor(-2.3), \"| signum(−5) =\", signum(-5))\nprint(\"(f+g)(3) =\", f(3) + g(3), \"| (fg)(3) =\", f(3) * g(3), \"| (f/g)(3) =\", f(3) / g(3))\n\n# Real world: a taxi fare is a step function of distance.\ndef fare(km, base=50, per_km=15):\n    return base + per_km * math.ceil(max(km - 2, 0))  # first 2 km included\nfor km in [1, 2.5, 4, 7.2]:\n    print(f\"{km:>4} km -> ₹{fare(km)}\")\n", "rs": "// Lesson 2: Relations and functions, in Rust. Run: rustc relations.rs && ./relations\nuse std::collections::{HashMap, HashSet};\n\n// A relation is a set of pairs. It's a function if no input repeats.\nfn is_function(rel: &[(i32, i32)]) -> bool {\n    let firsts: HashSet<i32> = rel.iter().map(|p| p.0).collect();\n    firsts.len() == rel.len()\n}\n\nfn main() {\n    let a = [1, 2, 3];\n    let b = ['x', 'y'];\n    let axb: Vec<(i32, char)> = a.iter().flat_map(|&p| b.iter().map(move |&q| (p, q))).collect();\n    println!(\"A × B = {:?} (n = {})\", axb, axb.len());\n\n    let r = [(1, 1), (2, 4), (3, 9)];\n    println!(\"function? {}\", is_function(&r));\n    println!(\"function? {}\", is_function(&[(1, 2), (1, 3)]));\n\n    // A HashMap *is* a function from keys to values: one value per key, by design.\n    let price: HashMap<&str, u32> = HashMap::from([(\"tea\", 20), (\"coffee\", 35), (\"cake\", 60)]);\n    println!(\"price(coffee) = {}\", price[\"coffee\"]);\n\n    // Functions as values, and composition\n    let f = |x: f64| x * x;\n    let g = |x: f64| 2.0 * x + 1.0;\n    let fog = |x: f64| f(g(x));\n    println!(\"(f∘g)(2) = {}, floor(-2.3) = {}, signum(-5) = {}\", fog(2.0), (-2.3f64).floor(), (-5.0f64).signum());\n}\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => r < 0 || r > n ? 0 : Math.round(fact(n) / (fact(r) * fact(n - r)));
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= 1e-3 * Math.max(1, Math.abs(a));
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = $(id).value; cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = $(id).value; });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([right, ...wrongs.filter(w => w !== right)].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+const FAM = [
+  ['Identity', x => x, 'f(x) = x', 'R', 'R', 'Every input comes straight back out.'],
+  ['Constant', x => 2, 'f(x) = 2', 'R', '{2}', 'Same output for every input.'],
+  ['Square', x => x * x, 'f(x) = x²', 'R', '[0, ∞)', 'A polynomial function. Not one-one, since f(2) = f(−2).'],
+  ['Reciprocal', x => 1 / x, 'f(x) = 1/x', 'R − {0}', 'R − {0}', 'A rational function. You can never divide by zero, so 0 is out of the domain.'],
+  ['Modulus', x => Math.abs(x), 'f(x) = |x|', 'R', '[0, ∞)', 'Distance from zero: negative inputs flip to positive.'],
+  ['Signum', x => Math.sign(x), 'f(x) = sgn x', 'R', '{−1, 0, 1}', 'Only the sign survives: −1, 0 or 1.'],
+  ['Greatest integer', x => Math.floor(x), 'f(x) = [x]', 'R', 'Z', 'The largest integer not more than x. [2.7] = 2 and [−2.3] = −3.']
+];
+let fi = 2, cx0 = 1.5, P = {pa: 1, ph: 0, pk: 0};
+const G2 = () => graph($('g2'), [-6, 6], [-5, 7], 420);
+function drawF() {
+  const [name, f0, label, dom, ran, note] = FAM[fi], {pa: a, ph: h, pk: k} = P;
+  const f = x => a * f0(x - h) + k, g = G2();
+  g.grid().axes(true, 2);
+  if (fi === 5 || fi === 6) {
+    // draw step pieces with open/closed ends
+    if (fi === 6) for (let n = -7; n <= 6; n++) { const y = a * n + k; g.line(n + h, y, n + 1 + h, y, 'var(--a)', 3.5).dot(n + h, y, 'var(--a)', 5).ring(n + 1 + h, y, 'var(--a)', 5); }
+    else { g.line(-7, -a + k, h, -a + k, 'var(--a)', 3.5).line(h, a + k, 7, a + k, 'var(--a)', 3.5).ring(h, -a + k, 'var(--a)', 5).ring(h, a + k, 'var(--a)', 5).dot(h, k, 'var(--a)', 5); }
+  } else if (fi === 3) { g.fn(f, 'var(--a)', 3.5, -6, h - 0.01).fn(f, 'var(--a)', 3.5, h + 0.01, 6).line(h, -5, h, 7, 'var(--mute)', 1, '5 5'); }
+  else g.fn(f, 'var(--a)', 3.5);
+  const y = f(cx0);
+  g.line(cx0, -5, cx0, 7, 'var(--b)', 2.5);
+  if (isFinite(y) && y > -5 && y < 7) g.dot(cx0, y, 'var(--hit)', 8);
+  g.draw();
+  const lab = (a === 1 ? '' : a === -1 ? '−' : a) + label.replace('f(x) = ', '').replace(/x/g, h ? `(x ${h > 0 ? '−' : '+'} ${Math.abs(h)})` : 'x') + (k ? ` ${k > 0 ? '+' : '−'} ${Math.abs(k)}` : '');
+  $('fName').textContent = mm(`f(x) = ${lab}`);
+  $('fNote').textContent = note + (a !== 1 || h || k ? ' The sliders change the graph, so the domain and range below are for the plain version.' : '');
+  kv('fKv', [['Domain', dom], ['Range', ran], [`f(${r2(cx0)})`, isFinite(y) ? r2(y) : 'undefined']]);
+}
+const L = {
+  key: 'mtp-l2',
+  langs: [['Python', 'py', 'python3 relations.py'], ['JavaScript', 'js', 'node relations.js'], ['Rust', 'rs', 'rustc relations.rs && ./relations']],
+  ideas: [
+    ['(a, b)', 'Ordered pair', 'Order matters: (1, 2) ≠ (2, 1). Two pairs are equal only when both parts match.'],
+    ['A × B', 'Cartesian product', 'All pairs (a, b) with a from A and b from B. n(A × B) = n(A) · n(B).'],
+    ['R ⊆ A×B', 'Relation', 'Any subset of A × B. With n(A) = p and n(B) = q there are 2^(pq) relations.'],
+    ['dom, ran', 'Domain and range', 'Domain: the first elements used. Range: the second elements produced. Codomain: all of B.'],
+    ['f: A→B', 'Function', 'A relation where every element of A has exactly one image in B.'],
+    ['|', 'Vertical line test', 'A graph is a function exactly when no vertical line crosses it twice.'],
+    ['|x|', 'Modulus', '|x| = x when x ≥ 0 and −x when x < 0. The range is [0, ∞).'],
+    ['[x]', 'Greatest integer', 'The largest integer ≤ x. Watch negatives: [−1.5] = −2.'],
+    ['f ± g', 'Algebra of functions', '(f + g)(x) = f(x) + g(x), and the same for −, × and ÷, provided g(x) ≠ 0.'],
+    ['1/x', 'Domain restrictions', 'Remove inputs that divide by zero or take square roots of negatives.']
+  ],
+  topics: {
+    cart: ['Cartesian products', () => pick([
+      () => { const p = ri(2, 6), q = ri(2, 6); return {q: `n(A) = ${p} and n(B) = ${q}. How many elements does A × B have?`, kind: 'num', ans: p * q, why: `n(A × B) = n(A) × n(B) = ${p} × ${q}.`}; },
+      () => { const p = ri(1, 3), q = ri(1, 3); return {q: `n(A) = ${p} and n(B) = ${q}. How many relations are there from A to B?`, kind: 'num', ans: 2 ** (p * q), why: `A × B has ${p * q} pairs, and each relation is a subset of it: 2^${p * q}.`}; },
+      () => { const n = ri(2, 4); return {q: `If A × A has ${n * n} elements, how many elements does A have?`, kind: 'num', ans: n, why: `n(A)² = ${n * n}, so n(A) = ${n}.`}; },
+      () => { const A = sample(range(1, 6), 3), B = sample(['p', 'q', 'r', 's'], 2), a = pick(A), b = pick(B), wa = pick(B), wb = pick(A);
+        return mcq(`A = ${fmt(A)}, B = ${fmt(B)}. Which pair is in A × B?`, `(${a}, ${b})`, [`(${b}, ${a})`, `(${wa}, ${wb})`, `(${ri(7, 9)}, ${b})`], 'The first entry must come from A and the second from B. Order matters.'); }
+    ])()],
+    pairs: ['Ordered pairs', () => { const x = ri(-5, 8), y = ri(-5, 8), b = riNZ(-5, 5), c = riNZ(-4, 4);
+      return {q: `If (x ${b < 0 ? '−' : '+'} ${Math.abs(b)}, ${c === 1 ? '' : c === -1 ? '−' : c}y) = (${x + b}, ${c * y}), find (x, y).`, kind: 'tuple', ans: [x, y], why: 'Equal ordered pairs have equal first parts and equal second parts. Solve each separately.'}; }],
+    rel: ['Domain and range', () => { const xs = sample(range(1, 9), ri(3, 5)), k = ri(1, 4), t = pick([[x => x + k, `x + ${k}`], [x => x * x, 'x²'], [x => k * x, `${k}x`]]), which = pick(['domain', 'range']);
+      const R = xs.map(x => `(${x}, ${t[0](x)})`).join(', ');
+      return {q: `R = {${R}}. Find the ${which} of R.`, kind: 'set', ans: which === 'domain' ? xs.map(String) : xs.map(x => String(t[0](x))), why: `The ${which} is the set of all ${which === 'domain' ? 'first' : 'second'} elements.`}; }],
+    func: ['Is it a function?', () => { const xs = sample(range(1, 7), 4), ys = xs.map(() => ri(1, 9)), bad = Math.random() < 0.5;
+      const pairs = xs.map((x, i) => [x, ys[i]]); if (bad) pairs.push([xs[0], ys[0] + ri(1, 3)]);
+      return {q: `Is {${shuffle(pairs).map(p => `(${p[0]}, ${p[1]})`).join(', ')}} a function?`, kind: 'tf', ans: !bad, why: bad ? `${xs[0]} is paired with two different values, so it isn't a function.` : 'Every first element appears once, so each input has exactly one output.'}; }],
+    eval: ['Evaluating', () => pick([
+      () => { const a = riNZ(-3, 3), b = ri(-5, 5), c = ri(-6, 6), x = ri(-4, 4); return {q: `f(x) = ${poly([[a, 'x²'], [b, 'x'], [c, '']])}. Find f(${x}).`, kind: 'num', ans: a * x * x + b * x + c, why: `Substitute x = ${x}: ${a}(${x})² + ${b}(${x}) + ${c}.`}; },
+      () => { const a = ri(1, 4), b = ri(-5, 5), c = ri(1, 3), d = ri(-4, 4), x = ri(-3, 4), f = a * x + b, g = c * x + d, op = pick(['+', '−', '×']);
+        return {q: `f(x) = ${poly([[a, 'x'], [b, '']])} and g(x) = ${poly([[c, 'x'], [d, '']])}. Find (f ${op} g)(${x}).`, kind: 'num', ans: op === '+' ? f + g : op === '−' ? f - g : f * g, why: `f(${x}) = ${f} and g(${x}) = ${g}, then combine them.`}; },
+      () => { const a = ri(1, 3), b = ri(-3, 3), x = ri(-3, 3); const f = t => a * t + b; return {q: `f(x) = ${poly([[a, 'x'], [b, '']])}. Find f(f(${x})).`, kind: 'num', ans: f(f(x)), why: `First f(${x}) = ${f(x)}, then f(${f(x)}) = ${f(f(x))}.`}; }
+    ])()],
+    special: ['Special functions', () => { const x = r2(ri(-90, 90) / 10 + (Math.random() < 0.5 ? 0 : 0.5)), t = pick([['[' + x + ']', Math.floor(x), 'The greatest integer not more than the number. For negatives, go down.'], ['|' + x + '|', Math.abs(x), 'Distance from zero is never negative.'], ['sgn(' + x + ')', Math.sign(x), 'Signum gives 1 for positive, −1 for negative and 0 for zero.']]);
+      return {q: `Find ${t[0].replace('-', '−')}.`, kind: 'num', ans: t[1], why: t[2]}; }],
+    domain: ['Domain and range rules', () => pick([
+      () => { const a = riNZ(-6, 6); return mcq(`What is the domain of f(x) = 1/(x ${a < 0 ? '+' : '−'} ${Math.abs(a)})?`, `R − {${a}}`.replace('-', '−'), [`R − {${-a}}`.replace('-', '−'), 'R', `[${a}, ∞)`.replace('-', '−')], `The denominator is zero at x = ${a}, so remove it.`); },
+      () => { const a = ri(1, 9); return mcq(`What is the domain of f(x) = √(x − ${a})?`, `[${a}, ∞)`, [`(${a}, ∞)`, `R − {${a}}`, `(−∞, ${a}]`], `You need x − ${a} ≥ 0, so x ≥ ${a}. The endpoint is allowed since √0 = 0.`); },
+      () => { const t = pick([['f(x) = x²', '[0, ∞)'], ['f(x) = |x|', '[0, ∞)'], ['f(x) = sgn x', '{−1, 0, 1}'], ['f(x) = [x]', 'Z'], ['f(x) = 3', '{3}'], ['f(x) = 1/x', 'R − {0}']]);
+        return mcq(`What is the range of ${t[0]} on R?`, t[1], ['[0, ∞)', 'R', '{−1, 0, 1}', 'Z', 'R − {0}', '{3}'].filter(o => o !== t[1]).slice(0, 3), 'Look at every output the function can produce.'); }
+    ])()]
+  },
+  world: [
+    ['Code', 'Every function in a program is a mathematical function when it has no side effects: same input, same output. That makes it easy to test.'],
+    ['Databases', 'An SQL table is a relation, a set of tuples. A primary key makes it a function: each key maps to exactly one row.'],
+    ['Dictionaries', 'A Python dict or a JS Map stores a function as a table: each key has exactly one value.'],
+    ['Pricing', 'Tax slabs, postage and data plans are step functions, built from the greatest integer function.']
+  ],
+  init() {
+    buttons('fam', FAM.map(f => f[0]), i => { fi = i; drawF(); }, fi);
+    const get = sliders(['pa', 'ph', 'pk'], v => { P = v; drawF(); }); P = get();
+    draggable($('g2'), G2, x => { cx0 = Math.max(-6, Math.min(6, Math.round(x * 10) / 10)); drawF(); });
+    drawF();
+    const taxi = v => { const fare = km => v.tb + v.tp * Math.ceil(Math.max(km - 2, 0) - 1e-9);
+      const g = graph($('gTaxi'), [0, 12], [0, 520], 380); g.grid(100).axes(false);
+      for (let n = 0; n < 12; n++) { const a = n === 0 ? 0 : n + 1, b = n === 0 ? 2 : n + 2; if (a >= 12) break; const y = fare((a + b) / 2); g.line(a, y, Math.min(b, 12), y, 'var(--a)', 3.5); if (n) g.ring(a, y, 'var(--a)', 4); g.dot(Math.min(b, 12), y, 'var(--a)', 4); }
+      for (let x = 2; x <= 12; x += 2) g.text(x, -12, x + ' km', 'var(--mute)', 'middle', 13);
+      for (let y = 100; y <= 500; y += 100) g.text(0.15, y + 6, '₹' + y, 'var(--mute)', 'start', 13);
+      g.line(v.tk, 0, v.tk, 520, 'var(--b)', 2).dot(v.tk, fare(v.tk), 'var(--hit)', 8).draw();
+      $('tOut').textContent = `${v.tk} km costs ₹${fare(v.tk)}`; };
+    const gt = sliders(['tb', 'tp', 'tk'], taxi); taxi(gt());
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>

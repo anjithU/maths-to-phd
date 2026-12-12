@@ -1,0 +1,63 @@
+<!-- @meta {
+"title": "Lesson 2: Relations and functions",
+"search": "An interactive maths lesson on relations and functions: Cartesian products, domain and range, the vertical line test, and the textbook's special functions like modulus, signum and greatest integer. Drag a vertical line across live graphs, stretch and shift them with sliders, and answer endless generated practice questions. Includes a taxi-fare step function, code in Python, JavaScript and Rust, and Euler's original definition of a function.",
+"kicker": "Step 1, Foundations · Lesson 2 of 14 · NCERT Class 11, Chapter 2",
+"intro": "A function is a rule that gives exactly one output for every input. It's the idea behind every formula, every graph and every line of code you'll write. Pick a function, drag the red line across it, and stretch or shift it with the sliders.",
+"ideasTitle": "The ideas in this chapter",
+"answerHelp": "Type numbers like 3/4 or −2, pairs like (2, 5), and sets like {1, 2, 3}.",
+"exercises": "Exercises 2.1 to 2.3 and the Miscellaneous Exercise",
+"worldTitle": "Functions run the real world",
+"codeIntro": "In code, a function is literally a function. Python and JavaScript let you pass functions around and compose them; Rust shows that a HashMap is a function from keys to values.",
+"next": "<b>Next:</b> Lesson 3, Trigonometric functions. Before moving on, reach 80% on every practice topic."
+} -->
+<!-- @hero -->
+<div class="hero">
+<div>
+<svg id="g2" aria-label="Graph of the chosen function"></svg>
+<div class="ops" id="fam"></div>
+</div>
+<div>
+<div class="res" id="fName"></div>
+<p class="mute" id="fNote"></p>
+<div class="kv" id="fKv"></div>
+<div class="ctl">
+<label for="pa">Stretch a <output id="paO"></output></label><input type="range" id="pa" min="-3" max="3" step="0.5" value="1">
+<label for="ph">Shift right h <output id="phO"></output></label><input type="range" id="ph" min="-4" max="4" step="0.5" value="0">
+<label for="pk">Shift up k <output id="pkO"></output></label><input type="range" id="pk" min="-4" max="4" step="0.5" value="0">
+</div>
+<p class="mute" style="font-size:14px">Drag on the graph to move the red line. If a vertical line ever hits the curve twice, it isn't a function.</p>
+</div>
+</div>
+<!-- @world -->
+<div class="two">
+<div>
+<h3>A taxi fare is a function</h3>
+<p>The first 2 km cost a base fare, then every started kilometre adds a charge. That makes the fare a step function built from the ceiling of the distance, a cousin of the textbook's greatest integer function.</p>
+<div class="ctl">
+<label for="tb">Base fare (₹) <output id="tbO"></output></label><input type="range" id="tb" min="20" max="100" step="5" value="50">
+<label for="tp">Per started km (₹) <output id="tpO"></output></label><input type="range" id="tp" min="5" max="40" step="1" value="15">
+<label for="tk">Trip length (km) <output id="tkO"></output></label><input type="range" id="tk" min="0" max="12" step="0.1" value="5.4">
+</div>
+<p class="res" id="tOut"></p>
+</div>
+<div><svg id="gTaxi" aria-label="Taxi fare against distance"></svg></div>
+</div>
+<!-- @challenges -->
+<ol>
+<li>Write <code>is_one_one(rel)</code> and <code>is_onto(rel, codomain)</code> for a relation stored as a list of pairs.</li>
+<li>Print a table of values for <code>f(x) = |x − 2| + 1</code> from −3 to 5, then sketch it by hand from the table.</li>
+<li>Write <code>compose(f, g)</code> and show with an example that f∘g and g∘f are usually different.</li>
+<li>Build a mobile data plan function: the first 2 GB free, then ₹10 per started 500 MB. Plot it with your table.</li>
+</ol>
+<!-- @origin -->
+<div>
+<h2>From the original: Leonhard Euler, 1748</h2>
+<blockquote>"A function of a variable quantity is an analytic expression composed in any way whatsoever of the variable quantity and numbers or constant quantities."</blockquote>
+<p class="mute">Euler, <i>Introductio in analysin infinitorum</i>, Book 1, Chapter 1 (1748), in John Blanton's English translation. This book made the function the central object of mathematics.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Euler/">Euler's life and work at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Dirichlet/">Dirichlet at MacTutor</a></p>
+</div>
+<div>
+<h3>Read it like a mathematician</h3>
+<p>Euler's function had to be a formula. That turned out to be too narrow. In 1837 Peter Dirichlet gave the modern idea: y is a function of x if each value of x is matched with exactly one value of y, by any rule at all, even one with no formula. His famous example is 1 for rational x and 0 for irrational x, which is impossible to draw.</p>
+<p>Your textbook's definition goes one step further, the set-based version from the 1900s: a function is a special relation, a set of ordered pairs where no first element repeats. In 1970 Edgar Codd used exactly this idea of a relation to invent relational databases, which is why SQL tables are called relations.</p>
+</div>

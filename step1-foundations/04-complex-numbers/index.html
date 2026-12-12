@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: Complex numbers</title>
+<meta name="claude:search" content="An interactive maths lesson on complex numbers and quadratic equations: the imaginary unit i, adding, multiplying and dividing complex numbers, conjugates, modulus, argument and polar form, and quadratics with complex roots. Drag points on an Argand plane, watch multiplication rotate and stretch, solve quadratics with sliders, and zoom into the Mandelbrot set. Includes endless practice, code in Python, JavaScript and Rust, and Cardano's 1545 first use of square roots of negatives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11141a,#eef1f6);--mute:light-dark(#566070,#9aa4b4);--line:light-dark(#e3e6ec,#262c36);--card:light-dark(#f5f7fa,#161b23);
+--a:#0a5cff;--b:#e6261f;--hit:#ffb400;--ok:#00a05a;--bad:#e6261f;--aS:light-dark(#dbe7ff,#13284d);--bS:light-dark(#ffe0de,#45191a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+nav a:hover{border-color:var(--a)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg text{font:600 15px Figtree,sans-serif}
+#venn{width:100%;height:auto;display:block;border-radius:14px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}
+input[type=text]{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.res{font-size:22px;font-weight:800;margin:10px 0 2px;overflow-wrap:anywhere}
+.res small{font-weight:400;font-size:15px;color:var(--mute)}
+.chipA{color:var(--a);font-weight:800}.chipB{color:var(--b);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card .sym{font-size:26px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15.5px;margin:0}
+.dark{background:#0a5cff;color:#fff}
+.dark .mute{color:#d6e2ff}
+.dark .card{background:rgba(255,255,255,.1)}
+.dark button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.dark button.on{background:#fff;color:#0a5cff}
+.dark button.go{background:#ffb400;border-color:#ffb400;color:#11141a}
+.dark input[type=text]{background:#fff;color:#11141a;border-color:#fff}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 18px}
+.stats b{display:block;font-size:34px;line-height:1}
+.q{font-size:clamp(19px,2.3vw,24px);font-weight:600;margin:6px 0 14px;max-width:60ch}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 220px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;display:none;max-width:70ch}
+.fb.ok{display:block;background:#00a05a;color:#fff}
+.fb.no{display:block;background:#fff;color:#11141a}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
+.bars i span{display:block;height:100%;background:#ffb400}
+.stack3{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.stack3 span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+pre{background:#0e1116;color:#e6edf3;border-radius:12px;padding:16px;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+blockquote{margin:0 0 14px;font-size:clamp(20px,2.4vw,27px);line-height:1.35;font-weight:600;max-width:40ch;border-left:5px solid var(--hit);padding-left:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--a)}
+.dark a{color:#fff}
+ol li,ul li{margin-bottom:6px;max-width:70ch}
+@media(prefers-reduced-motion:no-preference){.reg{transition:fill .25s}}
+svg.plot{width:100%;height:auto;display:block;border-radius:14px;background:var(--bg);border:1px solid var(--line);touch-action:none}
+svg.plot text{font:600 13px Figtree,sans-serif}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:800}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.kv span{font-size:14px;color:var(--mute)}
+select{font:16px Figtree,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;width:100%}
+.mc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<p class="mute" style="margin:0">Step 1, Foundations · Lesson 4 of 14 · NCERT Class 11, Chapter 4</p>
+<h1>Lesson 4: Complex numbers</h1>
+<p>No real number squares to −1, so mathematicians invented one: i. A complex number a + bi is a point on a plane, and multiplying by i turns it 90°. Drag the points and pick an operation to see where the answer lands.</p>
+<nav><a href="#play">Explore</a><a href="#ideas">Key ideas</a><a href="#practice">Practice</a><a href="#world">Real world</a><a href="#code">Code</a><a href="#origin">The original</a></nav>
+<div id="play" style="margin-top:22px">
+<div class="hero">
+<div>
+<svg id="ga" aria-label="Argand plane with complex numbers z and w"></svg>
+<div class="ops" id="cop"></div>
+</div>
+<div>
+<div class="res" id="cRes"></div>
+<p class="mute" id="cNote"></p>
+<div class="kv" id="cKv"></div>
+<p class="mute" style="font-size:14px">Drag near <span class="chipA">z</span> or <span class="chipB">w</span> to move it. The yellow point is the result.</p>
+</div>
+</div>
+<div class="hero" style="margin-top:34px">
+<div><svg id="gq" aria-label="Graph of the quadratic"></svg></div>
+<div>
+<h3>Quadratics that never touch the axis</h3>
+<p>y = ax² + bx + c. When the discriminant D = b² − 4ac is negative, the parabola misses the x-axis and the roots are complex: (−b ± i√(−D)) / 2a.</p>
+<div class="ctl">
+<label for="qa">a <output id="qaO"></output></label><input type="range" id="qa" min="-3" max="3" step="0.5" value="1">
+<label for="qb">b <output id="qbO"></output></label><input type="range" id="qb" min="-6" max="6" step="0.5" value="2">
+<label for="qc">c <output id="qcO"></output></label><input type="range" id="qc" min="-6" max="8" step="0.5" value="5">
+</div>
+<div class="kv" id="qKv"></div>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band" id="ideas" style="background:var(--card)"><div class="wrap">
+<h2>The ideas in this chapter</h2>
+<div class="grid" id="ideaGrid" style="--card:var(--bg)"></div>
+</div></section>
+
+<section class="band dark" id="practice"><div class="wrap">
+<h2>Practice until it's automatic</h2>
+<p class="mute">Questions are generated fresh every time, so you can't run out. Type complex numbers like 3 + 4i, −2i or 3/25 − 4/25i, and plain numbers like 5 or π/4. Then do the exercises in your textbook: Exercises 4.1 and 4.2 and the Miscellaneous Exercise.</p>
+<div class="ops" id="topics"></div>
+<div class="two">
+<div>
+<div class="stats"><div><b id="sScore">0/0</b>correct</div><div><b id="sStreak">0</b>streak</div><div><b id="sBest">0</b>best streak</div></div>
+<div class="q" id="qText"></div>
+<form class="ans" id="ansForm" autocomplete="off">
+<input type="text" id="ansIn" aria-label="Your answer">
+<button class="go" type="submit">Check</button>
+<button type="button" id="skip">Next question</button>
+</form>
+<div id="mcBox" style="display:none"><div class="mc" id="mcOpts"></div><div class="ops"><button type="button" id="skip2">Next question</button></div></div>
+<div class="fb" id="fb"></div>
+</div>
+<div>
+<h3>Your mastery by topic</h3>
+<p class="mute" style="font-size:14px">Saved in this browser. Aim for 80% on every topic before the next lesson.</p>
+<div class="bars" id="bars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2>Complex numbers in the real world</h2>
+<div class="two">
+<div>
+<h3>The Mandelbrot set</h3>
+<p>Take a complex number c and repeat z → z² + c, starting from 0. If z stays small forever, c is in the set and drawn dark. The edge is infinitely detailed. Tap anywhere to zoom in.</p>
+<div class="ops"><button type="button" id="mReset">Reset zoom</button></div>
+<p class="mute" id="mInfo" style="font-size:14px"></p>
+</div>
+<div><canvas id="mand" width="600" height="420" style="width:100%;height:auto;border-radius:14px;display:block;cursor:zoom-in" aria-label="Mandelbrot set, tap to zoom"></canvas></div>
+</div>
+<div class="grid" style="margin-top:22px" id="worldGrid"></div>
+</div></section>
+
+<section class="band" id="code" style="background:var(--card)"><div class="wrap">
+<h2>Program it</h2>
+<p>Python has complex numbers built in (it writes i as j). In JavaScript you build a complex class yourself, which teaches you the rules. Rust's operator overloading lets you write z * w and compute the Mandelbrot set fast.</p>
+<div class="codehead"><div class="tabs" id="langTabs"></div><button type="button" id="copy">Copy code</button></div>
+<p class="mute" id="runCmd" style="font-size:14px"></p>
+<pre><code id="codeBox"></code></pre>
+<h3 style="margin-top:24px">Your coding challenges</h3>
+<ol>
+<li>Finish the JavaScript <code>C</code> class with <code>pow(n)</code> and check that i⁴ⁿ = 1 for n up to 20.</li>
+<li>Write a quadratic solver that prints roots exactly as p ± qi, not as decimals.</li>
+<li>Prove with code that |z·w| = |z|·|w| and arg(z·w) = arg z + arg w for 1,000 random pairs.</li>
+<li>Stretch, in Rust: render the Mandelbrot set to a PPM image file with colours by escape time.</li>
+</ol>
+</div></section>
+
+<section class="band" id="origin"><div class="wrap two">
+<div>
+<h2>From the original: Gerolamo Cardano, 1545</h2>
+<blockquote>"Putting aside the mental tortures involved, multiply 5 + √−15 by 5 − √−15 …"</blockquote>
+<p class="mute">Cardano, <i>Ars Magna</i>, Chapter 37 (1545), in T. Richard Witmer's English translation. The problem: divide 10 into two parts whose product is 40.</p>
+<p>Check it yourself: the parts add to 10, and the product is 25 − (√−15)² = 25 + 15 = 40. Cardano called the result "as refined as it is useless." Two centuries later it was neither.</p>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cardan/">Cardano at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Bombelli/">Bombelli at MacTutor</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Argand/">Argand at MacTutor</a></p>
+</div>
+<div>
+<h3>Read it like a mathematician</h3>
+<p>The two parts are the roots of x² − 10x + 40 = 0, whose discriminant is −60. Cardano could see the answer worked but had no meaning for it. Rafael Bombelli (1572) wrote down the rules for calculating with these numbers. Descartes called them "imaginary" in 1637, as an insult, and the name stuck.</p>
+<p>Euler introduced the symbol i in 1777. The breakthrough was the picture: Caspar Wessel in 1797 and Jean-Robert Argand in 1806 drew complex numbers as points on a plane, so multiplying became rotating and stretching. Gauss later said that if they had been called "lateral" numbers instead, nobody would have found them mysterious.</p>
+</div>
+</div></section>
+
+<footer class="band" style="background:var(--card)"><div class="wrap">
+<p style="margin:0"><b>Next:</b> Lesson 5, Linear inequalities. Before moving on, reach 80% on every practice topic.</p>
+</div></footer>
+
+<script>
+{
+const CODE = {"js": "// Lesson 4: Complex numbers, in JavaScript. Run: node complex.js\n// JS has no complex type, so we build one. This is a great way to understand the rules.\nclass C {\n  constructor(re, im = 0) { this.re = re; this.im = im; }\n  add(w) { return new C(this.re + w.re, this.im + w.im); }\n  sub(w) { return new C(this.re - w.re, this.im - w.im); }\n  // (a + bi)(c + di) = (ac − bd) + (ad + bc)i, because i² = −1\n  mul(w) { return new C(this.re * w.re - this.im * w.im, this.re * w.im + this.im * w.re); }\n  conj() { return new C(this.re, -this.im); }\n  abs() { return Math.hypot(this.re, this.im); }\n  arg() { return Math.atan2(this.im, this.re); }\n  // divide by multiplying top and bottom by the conjugate\n  div(w) { const d = w.re ** 2 + w.im ** 2, n = this.mul(w.conj()); return new C(n.re / d, n.im / d); }\n  toString() { const r = x => Math.round(x * 1000) / 1000; return `${r(this.re)} ${this.im < 0 ? \"−\" : \"+\"} ${r(Math.abs(this.im))}i`; }\n}\n\nconst z = new C(3, 4), w = new C(1, -2), i = new C(0, 1);\nconsole.log(\"z + w =\", `${z.add(w)}`, \"| z·w =\", `${z.mul(w)}`, \"| z/w =\", `${z.div(w)}`);\nconsole.log(\"|z| =\", z.abs(), \"| arg z =\", (z.arg() * 180 / Math.PI).toFixed(2) + \"°\");\n\n// Powers of i cycle with period 4\nlet p = new C(1);\nfor (let n = 1; n <= 8; n++) { p = p.mul(i); process.stdout.write(`i^${n} = ${p}   `); }\nconsole.log();\n\n// Quadratic with complex roots: x² + 2x + 5 = 0\nconst [a, b, c] = [1, 2, 5], D = b * b - 4 * a * c;\nconst roots = D >= 0 ? [new C((-b + Math.sqrt(D)) / (2 * a)), new C((-b - Math.sqrt(D)) / (2 * a))]\n                     : [new C(-b / (2 * a), Math.sqrt(-D) / (2 * a)), new C(-b / (2 * a), -Math.sqrt(-D) / (2 * a))];\nconsole.log(\"D =\", D, \"roots:\", roots.map(String).join(\" and \"));\n", "py": "# Lesson 4: Complex numbers and quadratic equations, in Python. Run: python3 complex.py\n# Python has complex numbers built in. Engineers write i as j.\nimport cmath\n\nz, w = 3 + 4j, 1 - 2j\nprint(\"z + w =\", z + w, \"| z·w =\", z * w, \"| z/w =\", z / w)\nprint(\"conjugate of z:\", z.conjugate(), \"| |z| =\", abs(z))\nprint(\"i² =\", 1j ** 2, \"| i^7 =\", 1j ** 7)\n\n# Polar form: z = r(cos θ + i sin θ)\nr, theta = cmath.polar(z)\nprint(f\"z = {r:.2f}(cos {theta:.4f} + i sin {theta:.4f})\")\nprint(\"multiplying by i rotates 90°:\", z * 1j)\n\ndef solve_quadratic(a, b, c):\n    \"\"\"Roots of ax² + bx + c = 0, real or complex.\"\"\"\n    d = b * b - 4 * a * c\n    s = cmath.sqrt(d)\n    return (-b + s) / (2 * a), (-b - s) / (2 * a), d\n\nfor a, b, c in [(1, -3, 2), (1, 2, 5), (1, -4, 4)]:\n    r1, r2, d = solve_quadratic(a, b, c)\n    kind = \"two real\" if d > 0 else \"one repeated real\" if d == 0 else \"two complex\"\n    print(f\"{a}x² {b:+}x {c:+} = 0 -> {r1:.3g}, {r2:.3g} ({kind} roots)\")\n\n# Real world: the Mandelbrot set, all c where z -> z² + c stays bounded\nfor y in range(12, -13, -2):\n    row = \"\"\n    for x in range(-40, 21):\n        c, z = complex(x / 20, y / 10), 0\n        for _ in range(30):\n            z = z * z + c\n            if abs(z) > 2:\n                row += \" \"\n                break\n        else:\n            row += \"#\"\n    print(row)\n", "rs": "// Lesson 4: Complex numbers, in Rust. Run: rustc complex.rs && ./complex\n// Operator overloading lets us write z * w just like maths.\nuse std::ops::{Add, Mul};\n\n#[derive(Clone, Copy, Debug)]\nstruct C { re: f64, im: f64 }\n\nimpl Add for C { type Output = C; fn add(self, w: C) -> C { C { re: self.re + w.re, im: self.im + w.im } } }\nimpl Mul for C {\n    type Output = C;\n    fn mul(self, w: C) -> C { C { re: self.re * w.re - self.im * w.im, im: self.re * w.im + self.im * w.re } }\n}\nimpl C { fn norm2(self) -> f64 { self.re * self.re + self.im * self.im } }\n\nfn main() {\n    let z = C { re: 3.0, im: 4.0 };\n    let w = C { re: 1.0, im: -2.0 };\n    println!(\"z + w = {:?}\", z + w);\n    println!(\"z * w = {:?}\", z * w);\n    println!(\"|z| = {}\", z.norm2().sqrt());\n\n    // Mandelbrot set: iterate z -> z² + c. Rust is fast enough to go deep.\n    for y in (-12..=12).rev().step_by(2) {\n        let row: String = (-40..=20).map(|x| {\n            let c = C { re: x as f64 / 20.0, im: y as f64 / 10.0 };\n            let mut z = C { re: 0.0, im: 0.0 };\n            for _ in 0..200 {\n                z = z * z + c;\n                if z.norm2() > 4.0 { return ' '; }\n            }\n            '#'\n        }).collect();\n        println!(\"{}\", row);\n    }\n}\n"};
+/* ---------- shared helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const riNZ = (a, b) => { let x = 0; while (x === 0) x = ri(a, b); return x; };
+const pick = a => a[ri(0, a.length - 1)];
+const sample = (pool, k) => { const p = [...pool], o = []; while (o.length < k && p.length) o.push(p.splice(ri(0, p.length - 1), 1)[0]); return o; };
+const shuffle = a => sample(a, a.length);
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const nPr = (n, r) => r > n ? 0 : fact(n) / fact(n - r);
+const nCr = (n, r) => r < 0 || r > n ? 0 : Math.round(fact(n) / (fact(r) * fact(n - r)));
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const r2 = x => Math.round(x * 100) / 100;
+const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? String(p) : `${p}/${q}`; };
+const sgn = (x, first) => x < 0 ? (first ? '−' : ' − ') + Math.abs(x) : (first ? '' : ' + ') + x;
+// polynomial term formatting: coef, power symbol; skips zero, hides 1
+const term = (c, v, first) => { if (c === 0) return ''; const a = Math.abs(c), s = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + '); return s + (a === 1 && v ? '' : a) + v; };
+const poly = parts => { let s = '', f = true; for (const [c, v] of parts) { const t = term(c, v, f); if (t) { s += t; f = false; } } return s || '0'; };
+const sortS = a => [...a].sort((x, y) => (isNaN(x) || isNaN(y)) ? String(x).localeCompare(String(y)) : x - y);
+const fmt = a => a.length ? '{' + sortS(a).join(', ') + '}' : '∅';
+const uni = (a, b) => [...new Set([...a, ...b])];
+const inter = (a, b) => a.filter(x => b.includes(x));
+const diff = (a, b) => a.filter(x => !b.includes(x));
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const deg = Math.PI / 180;
+const mm = s => String(s).replace(/(^|[\s(,{\[=:\/])-(?=[\d.(a-zπ√])/gi, '$1−');
+
+/* Safe numeric reader: 3/4, -2.5, √2, 2√3, π/6, 2^10, sqrt(5), 1e3 */
+function num(s) {
+  s = String(s).trim().toLowerCase().replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '')
+    .replace(/pi/g, 'π').replace(/sqrt/g, '√').replace(/°/g, '');
+  if (!s || !/^[0-9+\-*/^().π√e]*$/.test(s)) return NaN;
+  s = s.replace(/(\d|\))(?=[π√(])/g, '$1*').replace(/π(?=[\d(√π])/g, 'π*')
+    .replace(/√(\d+(\.\d+)?|π|\([^()]*\))/g, 'Math.sqrt($1)').replace(/π/g, 'Math.PI').replace(/\^/g, '**');
+  try { const v = Function('"use strict";return (' + s + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+}
+const close = (x, a) => Math.abs(x - a) <= 1e-3 * Math.max(1, Math.abs(a));
+const nums = s => String(s).replace(/[()\[\]{}⟨⟩]/g, ' ').split(/[,;]+|\s+(?=[^\s])/).map(t => t.trim()).filter(Boolean).map(num);
+const parseSet = s => { s = s.replace(/−/g, '-').replace(/[{}∅]/g, ' ').trim(); if (!s || /^empty$/i.test(s)) return []; return [...new Set(s.split(/[,;\s]+/).filter(Boolean).map(t => isNaN(t) ? t.toUpperCase() : String(Number(t))))]; };
+/* complex like 3+4i, -2i, 5, i */
+function cx(s) {
+  s = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/j/g, 'i');
+  if (!s) return null;
+  const m = s.match(/^([+-]?[\d.\/√π]*)(i?)([+-][\d.\/√π]*i)?$/);
+  if (!m) return null;
+  let re = 0, im = 0;
+  if (m[2]) { im = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : num(m[1]); } else re = m[1] ? num(m[1]) : 0;
+  if (m[3]) { const t = m[3].slice(0, -1); im = t === '+' ? 1 : t === '-' ? -1 : num(t); }
+  return [re, im];
+}
+const cxs = (a, b) => { a = r2(a); b = r2(b); if (!b) return String(a).replace('-', '−'); const bi = (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'i'; return a ? `${String(a).replace('-', '−')} ${b < 0 ? '−' : '+'} ${bi}` : (b < 0 ? '−' : '') + bi; };
+
+/* ---------- SVG graph helper (viewBox 600 x H) ---------- */
+function graph(svg, xr, yr, H = 400) {
+  const W = 600, P = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.classList.add('plot');
+  const X = x => P + (x - xr[0]) / (xr[1] - xr[0]) * (W - 2 * P), Y = y => H - P - (y - yr[0]) / (yr[1] - yr[0]) * (H - 2 * P);
+  const IX = px => xr[0] + (px - P) / (W - 2 * P) * (xr[1] - xr[0]), IY = py => yr[0] + (H - P - py) / (H - 2 * P) * (yr[1] - yr[0]);
+  let out = '';
+  const g = {
+    X, Y, IX, IY, W, H,
+    clear() { out = ''; return g; },
+    grid(step = 1) {
+      for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) out += `<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}" stroke="var(--line)"/>`;
+      for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) out += `<line y1="${Y(y)}" y2="${Y(y)}" x1="${X(xr[0])}" x2="${X(xr[1])}" stroke="var(--line)"/>`;
+      return g;
+    },
+    axes(label = true, step = 1) {
+      if (yr[0] <= 0 && yr[1] >= 0) out += `<line x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (xr[0] <= 0 && xr[1] >= 0) out += `<line y1="${Y(yr[0])}" y2="${Y(yr[1])}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)" stroke-width="1.5"/>`;
+      if (label) {
+        for (let x = Math.ceil(xr[0] / step) * step; x <= xr[1]; x += step) if (Math.abs(x) > 1e-9) out += `<text x="${X(x)}" y="${Math.min(H - 8, Math.max(14, Y(0) + 16))}" text-anchor="middle" fill="var(--mute)">${mm(r2(x))}</text>`;
+        for (let y = Math.ceil(yr[0] / step) * step; y <= yr[1]; y += step) if (Math.abs(y) > 1e-9) out += `<text x="${Math.min(W - 10, Math.max(16, X(0) - 6))}" y="${Y(y) + 4}" text-anchor="end" fill="var(--mute)">${mm(r2(y))}</text>`;
+      }
+      return g;
+    },
+    fn(f, color = 'var(--a)', w = 3, a = xr[0], b = xr[1], dash = '') {
+      let d = '', pen = false; const n = 400;
+      for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x);
+        if (!isFinite(y) || y > yr[1] + (yr[1] - yr[0]) || y < yr[0] - (yr[1] - yr[0])) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`; return g;
+    },
+    param(fx, fy, t0, t1, color = 'var(--a)', w = 3) {
+      let d = ''; for (let i = 0; i <= 400; i++) { const t = t0 + (t1 - t0) * i / 400; d += (i ? 'L' : 'M') + X(fx(t)).toFixed(1) + ' ' + Y(fy(t)).toFixed(1); }
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; return g;
+    },
+    line(x1, y1, x2, y2, color = 'var(--ink)', w = 2, dash = '') { out += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`; return g; },
+    dot(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}"/>`; return g; },
+    ring(x, y, color = 'var(--ink)', r = 6) { out += `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="var(--bg)" stroke="${color}" stroke-width="2.5"/>`; return g; },
+    circle(x, y, rad, color = 'var(--ink)', w = 2, fill = 'none') { out += `<ellipse cx="${X(x)}" cy="${Y(y)}" rx="${Math.abs(X(rad) - X(0))}" ry="${Math.abs(Y(rad) - Y(0))}" fill="${fill}" stroke="${color}" stroke-width="${w}"/>`; return g; },
+    poly(pts, fill = 'var(--aS)', stroke = 'none', op = 1) { out += `<polygon points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" opacity="${op}"/>`; return g; },
+    text(x, y, s, color = 'var(--ink)', anchor = 'middle', size = 15) { out += `<text x="${X(x)}" y="${Y(y)}" text-anchor="${anchor}" fill="${color}" style="font-size:${size}px;font-weight:700">${esc(s)}</text>`; return g; },
+    raw(s) { out += s; return g; },
+    draw() { svg.innerHTML = out; return g; }
+  };
+  return g;
+}
+/* drag a point on a graph: onMove(x, y) in graph coords */
+function draggable(svg, gget, onMove) {
+  let on = false;
+  const at = e => { const r = svg.getBoundingClientRect(), g = gget(); const px = (e.clientX - r.left) / r.width * g.W, py = (e.clientY - r.top) / r.height * g.H; return [g.IX(px), g.IY(py)]; };
+  svg.addEventListener('pointerdown', e => { on = true; svg.setPointerCapture(e.pointerId); onMove(...at(e)); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...at(e)); });
+  svg.addEventListener('pointerup', () => on = false);
+}
+/* bind range inputs with <output> mirrors; returns getter */
+function sliders(ids, cb) {
+  const get = () => Object.fromEntries(ids.map(id => [id, +$(id).value]));
+  ids.forEach(id => $(id).addEventListener('input', () => { const o = $(id + 'O'); if (o) o.textContent = $(id).value; cb(get()); }));
+  ids.forEach(id => { const o = $(id + 'O'); if (o) o.textContent = $(id).value; });
+  return get;
+}
+const kv = (el, items) => { $(el).innerHTML = items.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join(''); };
+const buttons = (el, labels, cb, on = 0) => { $(el).innerHTML = labels.map((l, i) => `<button type="button" data-i="${i}" class="${i === on ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(el).children].forEach(c => c.classList.toggle('on', c === b)); cb(+b.dataset.i); }); };
+
+/* ---------- boot: ideas, practice, world cards, code ---------- */
+function boot() {
+  $('ideaGrid').innerHTML = L.ideas.map(i => `<div class="card"><div class="sym">${esc(i[0])}</div><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></div>`).join('');
+  $('worldGrid').innerHTML = (L.world || []).map(w => `<div class="card"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+  const T = L.topics;
+  let topic = 'all', cur = null, tries = 0, st = {c: 0, n: 0, streak: 0, best: 0, by: {}};
+  try { const s = JSON.parse(localStorage.getItem(L.key)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(L.key, JSON.stringify(st)); } catch (e) {} };
+  $('topics').innerHTML = [['all', 'All topics'], ...Object.entries(T).map(([k, v]) => [k, v[0]])].map(([k, l]) => `<button type="button" data-t="${k}" class="${k === 'all' ? 'on' : ''}">${esc(l)}</button>`).join('');
+  $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.t; [...$('topics').children].forEach(c => c.classList.toggle('on', c === b)); next(); });
+  const stats = () => {
+    $('sScore').textContent = `${st.c}/${st.n}`; $('sStreak').textContent = st.streak; $('sBest').textContent = st.best;
+    $('bars').innerHTML = Object.entries(T).map(([k, v]) => { const b = st.by[k] || [0, 0], p = b[1] ? Math.round(100 * b[0] / b[1]) : 0; return `<div><span>${esc(v[0])}</span><i><span style="width:${p}%"></span></i><span>${b[1] ? p + '%' : '–'}</span></div>`; }).join('');
+  };
+  const show = a => cur.show ? cur.show : cur.kind === 'set' ? fmt(a) : cur.kind === 'tf' ? (a ? 'True' : 'False') : cur.kind === 'mc' ? cur.opts[a] : cur.kind === 'cx' ? cxs(a[0], a[1]) : cur.kind === 'tuple' ? '(' + a.map(r2).join(', ') + ')' : String(r2(a)).replace('-', '−');
+  function next() {
+    const k = topic === 'all' ? pick(Object.keys(T)) : topic;
+    cur = T[k][1](); cur.topic = k; tries = 0; window.__q = cur;
+    $('qText').textContent = mm(cur.q); $('fb').className = 'fb'; $('ansIn').value = '';
+    if (cur.kind === 'tf') { cur.kind = 'mc'; cur.opts = ['True', 'False']; cur.ans = cur.ans ? 0 : 1; }
+    const mc = cur.kind === 'mc';
+    $('ansForm').style.display = mc ? 'none' : 'flex'; $('mcBox').style.display = mc ? 'block' : 'none';
+    if (mc) $('mcOpts').innerHTML = cur.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('');
+    $('ansIn').placeholder = cur.ph || {num: 'A number, e.g. 3/4 or √2', set: 'e.g. {1, 2, 3}', cx: 'e.g. 3 + 4i', tuple: 'e.g. (2, −1)'}[cur.kind] || '';
+  }
+  function grade(ok) {
+    if (tries === 0) { st.n++; const b = st.by[cur.topic] || [0, 0]; b[1]++; if (ok) { st.c++; b[0]++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0; st.by[cur.topic] = b; save(); }
+    tries++;
+    $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fb').textContent = mm(ok ? `Correct. ${cur.why}` : (tries === 1 && cur.kind !== 'mc' ? 'Not quite. Have another go, or press Next question for a new one.' : `The answer is ${show(cur.ans)}. ${cur.why}`));
+    stats(); if (ok) setTimeout(next, 1700);
+  }
+  $('ansForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ansIn').value; if (!v.trim() && cur.kind !== 'set') return; let ok = false;
+    if (cur.kind === 'num') { const x = num(v); ok = !isNaN(x) && (Array.isArray(cur.ans) ? cur.ans.some(a => close(x, a)) : close(x, cur.ans)); }
+    else if (cur.kind === 'set') ok = same(parseSet(v), cur.ans.map(x => isNaN(x) ? String(x).toUpperCase() : String(Number(x))));
+    else if (cur.kind === 'cx') { const z = cx(v); ok = !!z && close(z[0], cur.ans[0]) && close(z[1], cur.ans[1]); }
+    else if (cur.kind === 'tuple') { const t = nums(v); ok = t.length === cur.ans.length && t.every((x, i) => close(x, cur.ans[i])); }
+    else if (cur.kind === 'text') ok = cur.ok(v);
+    grade(ok);
+  });
+  $('mcOpts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || tries) return; grade(+b.dataset.i === cur.ans); });
+  $('skip').addEventListener('click', next); $('skip2').addEventListener('click', next);
+  stats(); next();
+  let lang = 0;
+  const showCode = () => { $('codeBox').textContent = CODE[L.langs[lang][1]]; $('runCmd').textContent = 'Run it: ' + L.langs[lang][2]; [...$('langTabs').children].forEach((c, i) => c.classList.toggle('on', i === lang)); };
+  $('langTabs').innerHTML = L.langs.map((l, i) => `<button type="button" data-i="${i}">${l[0]}</button>`).join('');
+  $('langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lang = +b.dataset.i; showCode(); });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CODE[L.langs[lang][1]]); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the code to copy'; } setTimeout(() => $('copy').textContent = 'Copy code', 1800); });
+  showCode();
+  L.init();
+}
+/* mc helper: options with the right one shuffled in */
+function mcq(q, right, wrongs, why) { const opts = shuffle([right, ...wrongs.filter(w => w !== right)].slice(0, 4)); return {q, kind: 'mc', opts, ans: opts.indexOf(right), why}; }
+
+let Z = [2, 1], Wv = [1, 2], cop = 2;
+const GA = () => graph($('ga'), [-6, 6], [-6, 6], 600);
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const COPS = [
+  ['z + w', (z, w) => [z[0] + w[0], z[1] + w[1]], 'Add the parts separately, like moving along one arrow then the other.'],
+  ['z − w', (z, w) => [z[0] - w[0], z[1] - w[1]], 'Subtract real parts and imaginary parts.'],
+  ['z × w', cmul, 'Lengths multiply and angles add. That is why multiplying spins the point.'],
+  ['z ÷ w', (z, w) => { const d = w[0] ** 2 + w[1] ** 2; if (!d) return [NaN, NaN]; const n = cmul(z, [w[0], -w[1]]); return [n[0] / d, n[1] / d]; }, 'Multiply top and bottom by the conjugate of w, so the bottom becomes real.'],
+  ['i × z', (z) => [-z[1], z[0]], 'Multiplying by i turns z a quarter turn anticlockwise.'],
+  ['z̄', (z) => [z[0], -z[1]], 'The conjugate reflects z in the real axis.'],
+  ['z²', (z) => cmul(z, z), 'Squaring doubles the angle and squares the length.'],
+  ['1/z', (z) => { const d = z[0] ** 2 + z[1] ** 2; return d ? [z[0] / d, -z[1] / d] : [NaN, NaN]; }, 'The inverse has length 1/|z| and the opposite angle.']
+];
+const argD = z => r2(Math.atan2(z[1], z[0]) / deg);
+function drawC() {
+  const g = GA(), R = COPS[cop][1](Z, Wv);
+  g.grid().axes(true, 2).text(5.8, 0.3, 'Re', 'var(--mute)', 'end').text(0.2, 5.6, 'Im', 'var(--mute)', 'start');
+  const arrow = (p, col, w = 3) => g.line(0, 0, p[0], p[1], col, w);
+  const usesW = [0, 1, 2, 3].includes(cop);
+  arrow(Z, 'var(--a)'); if (usesW) arrow(Wv, 'var(--b)');
+  if (isFinite(R[0])) { if (Math.abs(R[0]) < 6.5 && Math.abs(R[1]) < 6.5) { arrow(R, 'var(--hit)', 4); g.dot(R[0], R[1], 'var(--hit)', 9); } }
+  g.circle(0, 0, Math.hypot(...Z), 'var(--a)', 1, 'none');
+  g.dot(Z[0], Z[1], 'var(--a)', 9).text(Z[0] + 0.3, Z[1] + 0.3, 'z', 'var(--a)', 'start', 18);
+  if (usesW) g.dot(Wv[0], Wv[1], 'var(--b)', 9).text(Wv[0] + 0.3, Wv[1] + 0.3, 'w', 'var(--b)', 'start', 18);
+  g.draw();
+  $('cRes').textContent = isFinite(R[0]) ? mm(`${COPS[cop][0]} = ${cxs(R[0], R[1])}`) : 'Undefined: you can\'t divide by 0';
+  $('cNote').textContent = COPS[cop][2] + (isFinite(R[0]) && (Math.abs(R[0]) > 6 || Math.abs(R[1]) > 6) ? ' The result is off the edge of the plane.' : '');
+  kv('cKv', [['z', mm(cxs(...Z))], ['w', mm(cxs(...Wv))], ['|z|', r2(Math.hypot(...Z))], ['arg z', argD(Z) + '°']]);
+}
+let view = [-2.2, 0.8, -1.05, 1.05], depth = 0;
+function mandel() {
+  const cv = $('mand'), ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return;
+  const W = cv.width, H = cv.height, img = ctx.createImageData(W, H), it = 80 + depth * 40;
+  for (let py = 0; py < H; py++) for (let px = 0; px < W; px++) {
+    const cr = view[0] + (view[1] - view[0]) * px / W, ci = view[3] - (view[3] - view[2]) * py / H;
+    let x = 0, y = 0, n = 0; while (x * x + y * y <= 4 && n < it) { const t = x * x - y * y + cr; y = 2 * x * y + ci; x = t; n++; }
+    const k = (py * W + px) * 4, f = n / it;
+    if (n === it) { img.data[k] = 14; img.data[k + 1] = 17; img.data[k + 2] = 22; }
+    else { img.data[k] = 10 + 245 * f ** 0.4; img.data[k + 1] = 92 + 108 * f ** 0.5; img.data[k + 2] = 255 * (1 - f ** 0.8); }
+    img.data[k + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  $('mInfo').textContent = `Zoom ×${2 ** depth}, ${it} iterations per point.`;
+}
+const L = {
+  key: 'mtp-l4',
+  langs: [['Python', 'py', 'python3 complex.py'], ['JavaScript', 'js', 'node complex.js'], ['Rust', 'rs', 'rustc complex.rs && ./complex']],
+  ideas: [
+    ['i', 'Imaginary unit', 'i² = −1. Then √−4 = 2i, and every negative number has square roots.'],
+    ['a + bi', 'Complex number', 'Real part a, imaginary part b. Two complex numbers are equal only if both parts match.'],
+    ['iⁿ', 'Powers of i', 'i, −1, −i, 1, then it repeats. Divide n by 4 and use the remainder.'],
+    ['×', 'Multiplying', '(a + bi)(c + di) = (ac − bd) + (ad + bc)i, using i² = −1.'],
+    ['z̄', 'Conjugate', 'a − bi. z · z̄ = a² + b², always a real number.'],
+    ['÷', 'Dividing', 'Multiply top and bottom by the conjugate of the bottom to make it real.'],
+    ['|z|', 'Modulus', '|a + bi| = √(a² + b²), the distance from 0 on the Argand plane.'],
+    ['arg', 'Argument', 'The angle from the positive real axis. Its principal value lies in (−π, π].'],
+    ['r(cos θ + i sin θ)', 'Polar form', 'Write z by length and angle. Products multiply lengths and add angles.'],
+    ['D < 0', 'Complex roots', 'If b² − 4ac < 0, ax² + bx + c = 0 has roots (−b ± i√(4ac − b²)) / 2a, a conjugate pair.']
+  ],
+  topics: {
+    arith: ['Adding and multiplying', () => { const a = [ri(-6, 6), riNZ(-6, 6)], b = [ri(-6, 6), riNZ(-6, 6)], op = pick(['+', '−', '×']);
+      const ans = op === '+' ? [a[0] + b[0], a[1] + b[1]] : op === '−' ? [a[0] - b[0], a[1] - b[1]] : cmul(a, b);
+      return {q: `Simplify (${cxs(...a)}) ${op} (${cxs(...b)}).`, kind: 'cx', ans, why: op === '×' ? 'Expand like brackets, then replace i² with −1 and collect real and imaginary parts.' : 'Combine real parts and imaginary parts separately.'}; }],
+    powers: ['Powers of i', () => { const n = ri(5, 120), r = n % 4, ans = [[1, 0], [0, 1], [-1, 0], [0, -1]][r], neg = Math.random() < 0.3;
+      return neg ? {q: `Simplify i^(−${n % 12 + 1}).`, kind: 'cx', ans: [[1, 0], [0, -1], [-1, 0], [0, 1]][(n % 12 + 1) % 4], why: 'i⁻¹ = 1/i = −i. Use the cycle backwards: i⁻¹ = −i, i⁻² = −1, i⁻³ = i, i⁻⁴ = 1.'}
+                 : {q: `Simplify i^${n}.`, kind: 'cx', ans, why: `${n} = 4 × ${Math.floor(n / 4)} + ${r}, so i^${n} = i^${r} = ${['1', 'i', '−1', '−i'][r]}.`}; }],
+    conj: ['Conjugate, modulus, inverse', () => pick([
+      () => { const [a, b, c] = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [1, 1, Math.SQRT2], [2, 2, 2 * Math.SQRT2]]), s1 = pick([1, -1]), s2 = pick([1, -1]); return {q: `Find |${cxs(s1 * a, s2 * b)}|.`, kind: 'num', ans: c, why: `√(${a}² + ${b}²) = ${r2(c)}.`}; },
+      () => { const z = [ri(-8, 8), riNZ(-8, 8)]; return {q: `Write the conjugate of ${cxs(...z)}.`, kind: 'cx', ans: [z[0], -z[1]], why: 'Flip the sign of the imaginary part only.'}; },
+      () => { const z = [riNZ(-5, 5), riNZ(-5, 5)], d = z[0] ** 2 + z[1] ** 2; return {q: `Find the multiplicative inverse of ${cxs(...z)}.`, kind: 'cx', ans: [z[0] / d, -z[1] / d], show: `${fr(z[0], d)} ${z[1] > 0 ? '−' : '+'} ${fr(Math.abs(z[1]), d)}i`, why: `1/z = z̄ / |z|² = (${cxs(z[0], -z[1])}) / ${d}.`}; }
+    ])()],
+    div: ['Dividing', () => { const q = [ri(-4, 4), riNZ(-4, 4)], w = [riNZ(-4, 4), riNZ(-4, 4)], z = cmul(q, w);
+      return {q: `Simplify (${cxs(...z)}) ÷ (${cxs(...w)}).`, kind: 'cx', ans: q, why: `Multiply top and bottom by ${cxs(w[0], -w[1])}; the bottom becomes ${w[0] ** 2 + w[1] ** 2}.`}; }],
+    quad: ['Quadratic equations', () => pick([
+      () => { const p = ri(-5, 5), q = ri(1, 5); return {q: `Solve x² ${p ? (p > 0 ? '− ' + 2 * p + 'x' : '+ ' + (-2 * p) + 'x') : ''} + ${p * p + q * q} = 0. Give the root with positive imaginary part.`.replace('  ', ' '), kind: 'cx', ans: [p, q], why: `D = ${4 * p * p} − ${4 * (p * p + q * q)} = ${-4 * q * q}, so x = ${p} ± ${q}i.`}; },
+      () => { const k = ri(1, 10); return {q: `Solve x² + ${k * k} = 0. Give the root with positive imaginary part.`, kind: 'cx', ans: [0, k], why: `x² = −${k * k}, so x = ±${k}i.`}; },
+      () => { const a = ri(1, 3), b = ri(-8, 8), c = ri(-6, 9), D = b * b - 4 * a * c; return mcq(`What kind of roots does ${poly([[a, 'x²'], [b, 'x'], [c, '']])} = 0 have?`, D > 0 ? 'Two different real roots' : D === 0 ? 'One repeated real root' : 'Two complex conjugate roots', ['Two different real roots', 'One repeated real root', 'Two complex conjugate roots'], `D = b² − 4ac = ${D}.`); }
+    ])()],
+    polar: ['Argument and polar form', () => { const t = pick([[[1, 1], 45], [[-1, 1], 135], [[1, -1], -45], [[-1, -1], -135], [[Math.sqrt(3), 1], 30], [[1, Math.sqrt(3)], 60], [[-1, Math.sqrt(3)], 120], [[-Math.sqrt(3), -1], -150], [[0, 2], 90], [[-3, 0], 180]]);
+      const lab = z => z.map(v => Math.abs(Math.abs(v) - Math.sqrt(3)) < 1e-9 ? (v < 0 ? '−√3' : '√3') : String(v)); const [a, b] = lab(t[0]);
+      const z = `${a === '0' ? '' : a}${b.startsWith('−') ? ' − ' + (b.slice(1) === '1' ? '' : b.slice(1)) : (a === '0' ? '' : ' + ') + (b === '1' ? '' : b === '0' ? '' : b)}${b === '0' ? '' : 'i'}`;
+      return pick([{q: `Find the principal argument of ${z}, in radians.`, kind: 'num', ans: t[1] * deg, why: `It lies in quadrant ${t[1] > 90 ? 'II' : t[1] > 0 ? 'I' : t[1] > -90 ? 'IV' : 'III'} at ${t[1]}°. Principal values are between −π and π.`, ph: 'e.g. 3π/4'}, {q: `Find the modulus of ${z}.`, kind: 'num', ans: Math.hypot(...t[0]), why: `√(a² + b²) = ${r2(Math.hypot(...t[0]))}.`}]); }]
+  },
+  world: [
+    ['Electrical engineering', 'Engineers write impedance as Z = R + iX: resistance plus reactance. AC circuit maths becomes simple complex arithmetic.'],
+    ['Signals and music', 'The Fourier transform, behind MP3, JPEG and Wi-Fi, splits any signal into rotating complex numbers.'],
+    ['Quantum physics', 'The state of a quantum particle is a list of complex numbers. Quantum computers are built on them.'],
+    ['Rotations', 'Multiplying by cos θ + i sin θ rotates a point by θ. Game engines and robots use the 4D version, quaternions.']
+  ],
+  init() {
+    buttons('cop', COPS.map(c => c[0]), i => { cop = i; drawC(); }, cop);
+    draggable($('ga'), GA, (x, y) => { const p = [Math.round(x * 2) / 2, Math.round(y * 2) / 2].map(v => Math.max(-5.5, Math.min(5.5, v))); const dz = Math.hypot(x - Z[0], y - Z[1]), dw = Math.hypot(x - Wv[0], y - Wv[1]);
+      if (dz <= dw || ![0, 1, 2, 3].includes(cop)) Z = p; else Wv = p; drawC(); });
+    drawC();
+    const quad = v => { const {qa: a, qb: b, qc: c} = v, g = graph($('gq'), [-6, 6], [-6, 10], 420), D = b * b - 4 * a * c;
+      g.grid().axes(true, 2); if (a) g.fn(x => a * x * x + b * x + c, 'var(--a)', 3.5); else g.fn(x => b * x + c, 'var(--a)', 3.5);
+      let roots = '';
+      if (!a) roots = b ? `x = ${r2(-c / b)} (a straight line, not a quadratic)` : 'No x term at all';
+      else if (D >= 0) { const r1 = (-b + Math.sqrt(D)) / (2 * a), r2_ = (-b - Math.sqrt(D)) / (2 * a); g.dot(r1, 0, 'var(--hit)', 8).dot(r2_, 0, 'var(--hit)', 8); roots = D ? `${r2(r1)} and ${r2(r2_)}` : `${r2(r1)}, repeated`; }
+      else { const p = -b / (2 * a), q = Math.sqrt(-D) / (2 * Math.abs(a)); roots = `${cxs(p, q)} and ${cxs(p, -q)}`; }
+      g.draw(); kv('qKv', [['D = b² − 4ac', mm(r2(D))], ['Roots', mm(roots)]]); };
+    const gq = sliders(['qa', 'qb', 'qc'], quad); quad(gq());
+    $('mand').addEventListener('click', e => { const r = e.target.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      const cr = view[0] + (view[1] - view[0]) * fx, ci = view[3] - (view[3] - view[2]) * fy, w = (view[1] - view[0]) / 4, h = (view[3] - view[2]) / 4;
+      view = [cr - w, cr + w, ci - h, ci + h]; depth++; mandel(); });
+    $('mReset').addEventListener('click', () => { view = [-2.2, 0.8, -1.05, 1.05]; depth = 0; mandel(); });
+    mandel();
+  }
+};
+
+boot();
+}
+</script>
+</body>
+</html>
