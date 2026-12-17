@@ -5,6 +5,10 @@ a live Venn diagram, endless generated practice, real-world uses, and Cantor's o
 
 Live version: https://claude.ai/artifact/GkA5Fhe8jDVMLmstuEQPgk
 
+## Textbook exercise practice
+
+- `practice/exercise-1-3.html`: Exercise 1.3 (subsets, intervals, universal sets) with checked answers, hints, worked solutions, a subset builder and an interval explorer.
+
 ## Code
 
 | Language | File | Run |

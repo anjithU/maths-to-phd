@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercise 1.3 practice: Subsets</title>
+<style>:root{--text-primary:#1d1d1f;--text-secondary:#555;--text-muted:#888;--text-success:#1a7f37;--text-warning:#9a6700;--text-danger:#cf222e;--text-accent:#0969da;--surface-1:#f6f8fa;--border:#d0d7de}
+@media(prefers-color-scheme:dark){:root{--text-primary:#e6edf3;--text-secondary:#aab;--text-muted:#8b949e;--text-success:#3fb950;--text-warning:#d29922;--text-danger:#f85149;--text-accent:#58a6ff;--surface-1:#161b22;--border:#30363d}body{background:#0d1117}}
+body{margin:20px}.arr{stroke:var(--text-muted)}.ts{fill:var(--text-secondary);font-size:12px}</style></head><body>
+<style>
+.ex{font-family:system-ui,sans-serif;color:var(--text-primary);max-width:760px}
+.ex h2{font-size:20px;margin:0 0 2px}.ex .sub{color:var(--text-secondary);font-size:13px;margin-bottom:10px}
+.bar{position:sticky;top:0;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:8px 12px;display:flex;gap:14px;align-items:center;font-size:13px;z-index:2}
+.meter{flex:1;height:8px;border:1px solid var(--border);border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--text-success);transition:width .3s}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button,.opt,.sm{font:inherit;font-size:13px;border:1px solid var(--border);background:transparent;color:var(--text-primary);border-radius:8px;padding:5px 10px;cursor:pointer}
+.tabs button.on{border-color:var(--text-accent);color:var(--text-accent);font-weight:600}
+.tabs button .d{font-size:11px;color:var(--text-muted)}
+.card{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0}
+.intro{font-size:13px;color:var(--text-secondary);margin:4px 0 8px;line-height:1.5}
+.q{font-size:15px;margin-bottom:8px}.q b{color:var(--text-muted);font-weight:600;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt.ok{border-color:var(--text-success);color:var(--text-success);font-weight:600}
+.opt.no{border-color:var(--text-danger);color:var(--text-danger);text-decoration:line-through}
+.sm{font-size:12px;padding:3px 8px;color:var(--text-secondary)}
+.fb{font-size:13px;margin-top:8px;line-height:1.5}.fb.hint{color:var(--text-warning)}.fb.sol{color:var(--text-secondary);border-left:3px solid var(--text-success);padding-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font:inherit;font-size:14px;border:1px solid var(--border);border-radius:16px;padding:3px 12px;cursor:pointer;background:transparent;color:var(--text-primary)}
+.chip.sel{border-color:var(--text-accent);color:var(--text-accent);font-weight:600}
+.found{font-family:ui-monospace,monospace;font-size:13px;color:var(--text-success)}
+.panel{background:var(--surface-1);border-radius:10px;padding:12px;margin-top:10px}
+.mono{font-family:ui-monospace,monospace}
+.nl{width:100%;height:70px}
+label.r{font-size:13px;color:var(--text-secondary);display:inline-flex;gap:6px;align-items:center;margin-right:12px}
+input[type=range]{width:150px}
+</style>
+<div class="ex" id="ex13">
+<h2>Lesson 1 · Sets — Exercise 1.3: Subsets, intervals &amp; universal sets</h2>
+<div class="sub">NCERT Class 11, Chapter 1. Tap an answer to check it. Wrong? Take the hint and try again. Solutions open after a correct answer, or on demand.</div>
+<div class="bar"><span id="sc">0 / 0 first-try</span><div class="meter"><i id="mt"></i></div><span id="dn">0 done</span></div>
+<div class="tabs" id="tabs"></div>
+<div id="body"></div>
+</div>
+<script>
+(()=>{
+const S=[
+{t:"Q1 ⊂ or ⊄",intro:"Key test: A ⊂ B means <i>every</i> element of A is also in B. One element of A missing from B is enough to make A ⊄ B.",items:[
+["{2, 3, 4} ___ {1, 2, 3, 4, 5}",["⊂","⊄"],0,"Check 2, 3 and 4 one by one: are they all on the right?","2, 3, 4 all appear in {1,2,3,4,5}, so {2,3,4} ⊂ {1,2,3,4,5}."],
+["{a, b, c} ___ {b, c, d}",["⊂","⊄"],1,"Look for an element on the left that the right side doesn't have.","a ∈ {a,b,c} but a ∉ {b,c,d}, so ⊄."],
+["{Class XI students of your school} ___ {students of your school}",["⊂","⊄"],0,"Is every Class XI student of your school also a student of your school?","Every Class XI student of the school is a student of the school, so ⊂."],
+["{circles in a plane} ___ {circles in that plane with radius 1}",["⊂","⊄"],1,"Think of a circle of radius 2.","A circle of radius 2 is in the left set but not the right one, so ⊄. (The reverse is true: radius-1 circles ⊂ all circles.)"],
+["{triangles in a plane} ___ {rectangles in the plane}",["⊂","⊄"],1,"Is any triangle a rectangle?","No triangle is a rectangle, so ⊄ (in fact the two sets share no elements)."],
+["{equilateral triangles in a plane} ___ {triangles in that plane}",["⊂","⊄"],0,"An equilateral triangle is still a triangle.","Every equilateral triangle is a triangle, so ⊂."],
+["{even natural numbers} ___ {integers}",["⊂","⊄"],0,"2, 4, 6, … are they integers?","Every even natural number (2, 4, 6, …) is an integer, so ⊂."]]},
+{t:"Q2 True / false",intro:"Watch the difference between ∈ (is an element of) and ⊂ (is a subset of). ∈ links an <i>element</i> to a set; ⊂ links a <i>set</i> to a set.",items:[
+["{a, b} ⊄ {b, c, a}",["True","False"],1,"Order inside a set doesn't matter. Are a and b both in {b,c,a}?","a and b are both in {b,c,a}, so {a,b} ⊂ {b,c,a}. The statement says ⊄, so it is False."],
+["{a, e} ⊂ {vowels of the English alphabet}",["True","False"],0,"The vowels are a, e, i, o, u.","a and e are vowels, so True."],
+["{1, 2, 3} ⊂ {1, 3, 5}",["True","False"],1,"Is 2 in {1,3,5}?","2 ∉ {1,3,5}, so False."],
+["{a} ⊂ {a, b, c}",["True","False"],0,"The only element of {a} is a.","a ∈ {a,b,c}, so {a} ⊂ {a,b,c}: True."],
+["{a} ∈ {a, b, c}",["True","False"],1,"The elements of {a,b,c} are a, b and c. Is the set {a} one of them?","{a,b,c} has elements a, b, c, not the set {a}. Correct forms: a ∈ {a,b,c} or {a} ⊂ {a,b,c}. False."],
+["{even natural numbers < 6} ⊂ {natural numbers that divide 36}",["True","False"],0,"Left side is {2, 4}. Does 4 divide 36?","Left = {2,4}. Divisors of 36 = {1,2,3,4,6,9,12,18,36}. 2 and 4 are both there: True."]]},
+{t:"Q3 Element or subset?",intro:"A = {1, 2, {3, 4}, 5}. A has exactly <b>four</b> elements: 1, 2, the set {3,4}, and 5. Note that 3 and 4 by themselves are <i>not</i> elements of A.",items:[
+["{3, 4} ⊂ A",["Correct","Incorrect"],1,"For ⊂ you need 3 ∈ A and 4 ∈ A.","Incorrect: 3 ∉ A (3 lives inside the element {3,4}, not in A directly)."],
+["{3, 4} ∈ A",["Correct","Incorrect"],0,"Is {3,4} one of the four listed elements?","Correct: {3,4} is one of A's elements."],
+["{{3, 4}} ⊂ A",["Correct","Incorrect"],0,"{{3,4}} is a set with one element, namely {3,4}.","Correct: the only element of {{3,4}} is {3,4}, which is in A."],
+["1 ∈ A",["Correct","Incorrect"],0,"Is 1 listed in A?","Correct: 1 is an element of A."],
+["1 ⊂ A",["Correct","Incorrect"],1,"⊂ needs a set on the left. Is 1 a set?","Incorrect: 1 is an element, not a set. Write 1 ∈ A or {1} ⊂ A."],
+["{1, 2, 5} ⊂ A",["Correct","Incorrect"],0,"Are 1, 2, 5 all elements of A?","Correct: 1, 2 and 5 are all in A."],
+["{1, 2, 5} ∈ A",["Correct","Incorrect"],1,"Is the set {1,2,5} itself one of the four elements?","Incorrect: {1,2,5} is not one of A's elements. It is a subset, so write {1,2,5} ⊂ A."],
+["{1, 2, 3} ⊂ A",["Correct","Incorrect"],1,"Check 3.","Incorrect: 3 ∉ A."],
+["φ ∈ A",["Correct","Incorrect"],1,"Is the empty set listed as an element of A?","Incorrect: φ is not one of A's four elements."],
+["φ ⊂ A",["Correct","Incorrect"],0,"The empty set has no elements that could fail the test.","Correct: φ is a subset of every set."],
+["{φ} ⊂ A",["Correct","Incorrect"],1,"{φ} has one element: φ. Is φ ∈ A?","Incorrect: the element of {φ} is φ, and φ ∉ A."]]},
+{t:"Q4 List all subsets",intro:"Build every subset by tapping elements, then <i>Add subset</i>. A set with n elements has 2ⁿ subsets, because each element is either in or out.",sub:[["{a}",["a"]],["{a, b}",["a","b"]],["{1, 2, 3}",["1","2","3"]]],items:[
+["How many subsets does φ have?",["0","1","2"],1,"Every set is a subset of itself, and φ is a set.","Exactly one: φ itself. 2⁰ = 1."]]},
+{t:"Q5 Write as intervals",intro:"( ) means the endpoint is <b>excluded</b> (&lt;), [ ] means <b>included</b> (≤). Use the interval explorer at the bottom to see it on a number line.",items:[
+["{x ∈ R : −4 < x ≤ 6}",["(−4, 6)","[−4, 6]","(−4, 6]","[−4, 6)"],2,"−4 is excluded (<), 6 is included (≤).","(−4, 6]"],
+["{x ∈ R : −12 < x < −10}",["(−12, −10)","[−12, −10]","(−12, −10]","[−12, −10)"],0,"Both inequalities are strict.","(−12, −10)"],
+["{x ∈ R : 0 ≤ x < 7}",["(0, 7)","[0, 7]","(0, 7]","[0, 7)"],3,"0 included, 7 excluded.","[0, 7)"],
+["{x ∈ R : 3 ≤ x ≤ 4}",["(3, 4)","[3, 4]","(3, 4]","[3, 4)"],1,"Both ends included.","[3, 4]"]]},
+{t:"Q6 Set-builder form",intro:"Turn each bracket back into an inequality.",items:[
+["(−3, 0)",["{x ∈ R : −3 < x < 0}","{x ∈ R : −3 ≤ x ≤ 0}","{x ∈ R : −3 ≤ x < 0}"],0,"Round brackets on both sides.","{x : x ∈ R, −3 < x < 0}"],
+["[6, 12]",["{x ∈ R : 6 < x < 12}","{x ∈ R : 6 ≤ x ≤ 12}","{x ∈ R : 6 < x ≤ 12}"],1,"Square brackets on both sides.","{x : x ∈ R, 6 ≤ x ≤ 12}"],
+["(6, 12]",["{x ∈ R : 6 < x ≤ 12}","{x ∈ R : 6 ≤ x < 12}","{x ∈ R : 6 ≤ x ≤ 12}"],0,"Left open, right closed.","{x : x ∈ R, 6 < x ≤ 12}"],
+["[−23, 5)",["{x ∈ R : −23 < x < 5}","{x ∈ R : −23 ≤ x ≤ 5}","{x ∈ R : −23 ≤ x < 5}"],2,"Left closed, right open.","{x : x ∈ R, −23 ≤ x < 5}"]]},
+{t:"Q7–8 Universal sets",intro:"A universal set must <b>contain every set</b> in the discussion as a subset. There is usually more than one good choice.",items:[
+["A sensible universal set for {right triangles}:",["{isosceles triangles}","{all triangles in the plane}","{right angles}"],1,"It must contain every right triangle.","The set of all triangles (or even all polygons) in the plane. Not isosceles triangles: most right triangles aren't isosceles."],
+["A sensible universal set for {isosceles triangles}:",["{equilateral triangles}","{right triangles}","{all triangles in the plane}"],2,"It must contain every isosceles triangle.","All triangles (or all polygons) in the plane. Equilateral is too small: an isosceles triangle with sides 5, 5, 8 isn't equilateral."],
+["A={1,3,5}, B={2,4,6}, C={0,2,4,6,8}. Can {0,1,2,3,4,5,6} be the universal set?",["Yes","No"],1,"Does it contain every element of C?","No: 8 ∈ C but 8 is missing."],
+["Same A, B, C. Can φ be the universal set?",["Yes","No"],1,"φ contains nothing.","No: φ has no elements, so it can't contain A, B or C."],
+["Same A, B, C. Can {0,1,2,…,10} be the universal set?",["Yes","No"],0,"Check 0 and 8 from C.","Yes: every element of A, B and C (0–8) is in {0,…,10}."],
+["Same A, B, C. Can {1,2,…,8} be the universal set?",["Yes","No"],1,"Check 0.","No: 0 ∈ C is missing."]]}
+];
+const st={};let first=0,tried=0,done=0;
+const total=S.reduce((n,s)=>n+s.items.length+(s.sub?s.sub.length:0),0);
+const $=id=>document.getElementById(id);
+function upd(){$("sc").textContent=first+" / "+tried+" first-try";$("dn").textContent=done+" of "+total+" done";$("mt").style.width=(100*done/total)+"%";renderTabs();}
+let cur=0;
+function secDone(i){const s=S[i];let d=0,t=s.items.length+(s.sub?s.sub.length:0);s.items.forEach((_,j)=>{if(st[i+"-"+j]&&st[i+"-"+j].ok)d++});(s.sub||[]).forEach((_,j)=>{if(st["s"+i+"-"+j]&&st["s"+i+"-"+j].ok)d++});return d+"/"+t}
+function renderTabs(){$("tabs").innerHTML=S.map((s,i)=>`<button class="${i==cur?'on':''}" data-i="${i}">${s.t} <span class="d">${secDone(i)}</span></button>`).join("")+`<button class="${cur==S.length?'on':''}" data-i="${S.length}">Real world + code</button>`;
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render();renderTabs();});}
+function render(){const B=$("body");if(cur==S.length){realWorld(B);return}const s=S[cur];let h=`<div class="intro">${s.intro}</div>`;
+(s.sub||[]).forEach((sb,j)=>{h+=`<div class="card" id="sb${j}"></div>`});
+s.items.forEach((it,j)=>{h+=`<div class="card" id="c${j}"></div>`});B.innerHTML=h;
+(s.sub||[]).forEach((sb,j)=>subsetCard(cur,j,sb));s.items.forEach((it,j)=>card(cur,j,it));}
+function card(i,j,it){const k=i+"-"+j,s=st[k]||(st[k]={wrong:[],ok:false,hint:false,sol:false});const el=$("c"+j);
+const roman=["i","ii","iii","iv","v","vi","vii","viii","ix","x","xi"][j];
+let h=`<div class="q"><b>(${roman})</b>${it[0]}</div><div class="opts">`+it[1].map((o,x)=>`<button class="opt ${s.ok&&x==it[2]?'ok':''} ${s.wrong.includes(x)?'no':''}" data-x="${x}">${o}</button>`).join("")+`</div>`;
+h+=`<div style="margin-top:6px">${!s.ok?`<button class="sm" data-a="h">Hint</button> `:''}<button class="sm" data-a="s">${s.sol?'Hide':'Show'} solution</button></div>`;
+if(s.hint&&!s.ok)h+=`<div class="fb hint">💡 ${it[3]}</div>`;
+if(s.wrong.length&&!s.ok)h+=`<div class="fb" style="color:var(--text-danger)">Not quite. Try again.</div>`;
+if(s.sol||s.ok)h+=`<div class="fb sol">✓ ${it[4]}</div>`;el.innerHTML=h;
+el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(s.ok)return;const x=+b.dataset.x;if(x==it[2]){s.ok=true;done++;if(!s.wrong.length&&!s.sol){first++}tried++;}else if(!s.wrong.includes(x)){s.wrong.push(x)}card(i,j,it);upd();});
+el.querySelectorAll(".sm").forEach(b=>b.onclick=()=>{if(b.dataset.a=="h")s.hint=true;else s.sol=!s.sol;card(i,j,it);});}
+function show(arr){return arr.length?"{"+arr.join(", ")+"}":"φ"}
+function subsetCard(i,j,sb){const k="s"+i+"-"+j,s=st[k]||(st[k]={sel:[],found:[],ok:false,sol:false});const el=$("sb"+j),n=sb[1].length,need=1<<n;
+const roman=["i","ii","iii"][j];
+let h=`<div class="q"><b>(${roman})</b>All subsets of ${sb[0]} &nbsp;<span style="color:var(--text-muted);font-size:13px">found ${s.found.length} / ${need}</span></div>`;
+h+=`<div class="chips">`+sb[1].map(e=>`<button class="chip ${s.sel.includes(e)?'sel':''}" data-e="${e}">${e}</button>`).join("")+`<button class="sm" data-a="add">Add subset ${show(sb[1].filter(e=>s.sel.includes(e)))}</button></div>`;
+h+=`<div class="found">${s.found.map(f=>show(f.split(",").filter(Boolean))).join("  ")}</div>`;
+if(s.msg)h+=`<div class="fb">${s.msg}</div>`;
+h+=`<div style="margin-top:6px"><button class="sm" data-a="sol">${s.sol?'Hide':'Show'} solution</button></div>`;
+if(s.sol||s.ok){const all=[];for(let m=0;m<need;m++)all.push(show(sb[1].filter((_,b)=>m>>b&1)));h+=`<div class="fb sol">✓ ${need} subsets (2<sup>${n}</sup>): ${all.join(", ")}. Don't forget φ and the set itself.</div>`}
+el.innerHTML=h;
+el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const e=b.dataset.e;s.sel=s.sel.includes(e)?s.sel.filter(x=>x!=e):[...s.sel,e];s.msg="";subsetCard(i,j,sb)});
+el.querySelector('[data-a=add]').onclick=()=>{const key=sb[1].filter(e=>s.sel.includes(e)).join(",");if(s.found.includes(key))s.msg="You already have that one.";else{s.found.push(key);s.msg=s.sel.length==0?"Nice, the empty set counts!":"";if(s.found.length==need&&!s.ok){s.ok=true;done++;tried++;if(!s.sol)first++;s.msg="🎉 All "+need+" found!"}}s.sel=[];subsetCard(i,j,sb);upd()};
+el.querySelector('[data-a=sol]').onclick=()=>{s.sol=!s.sol;subsetCard(i,j,sb)};}
+function realWorld(B){B.innerHTML=`<div class="card"><div class="q"><b>Interval explorer</b> Real rules are intervals: a child fare for ages 5 ≤ age &lt; 12 is [5, 12).</div>
+<label class="r">a <input type=range id=ra min=-20 max=20 value=5><span id=va></span></label><label class="r"><input type=checkbox id=ca checked> include a</label><br>
+<label class="r">b <input type=range id=rb min=-20 max=20 value=12><span id=vb></span></label><label class="r"><input type=checkbox id=cb> include b</label>
+<svg class="nl" viewBox="0 0 600 70" id="nl"></svg>
+<div class="mono" id="out" style="font-size:14px"></div></div>
+<div class="card"><div class="q"><b>Where subsets show up</b></div><div class="intro">
+• <b>Search filters</b>: every result of “laptops under ₹50,000 with 16 GB RAM” is in the set of “laptops under ₹50,000”. Adding a filter always gives a subset.<br>
+• <b>Permissions</b>: an app may only run if its requested permissions ⊂ the permissions you granted.<br>
+• <b>Recipes</b>: you can cook a dish exactly when its ingredient set ⊂ what's in your kitchen. Try it below.</div>
+<div class="chips" id="pan"></div><div id="rec" class="intro"></div></div>
+<div class="panel"><div class="q"><b>In code</b> Python has subset tests built in</div><pre class="mono" style="font-size:13px;margin:0;white-space:pre-wrap">A = {1, 2, frozenset({3, 4}), 5}
+print({3, 4} &lt;= A)              # False  (3 is not in A)
+print(frozenset({3, 4}) in A)    # True   ({3,4} is an element)
+print(set() &lt;= A)                # True   (φ ⊂ every set)
+
+from itertools import combinations
+def subsets(s):
+    s = list(s)
+    return [set(c) for r in range(len(s)+1) for c in combinations(s, r)]
+print(subsets({1, 2, 3}))        # 8 subsets = 2**3</pre></div>`;
+const ra=$("ra"),rb=$("rb"),ca=$("ca"),cb=$("cb");
+function draw(){let a=+ra.value,b=+rb.value;if(a>b){[a,b]=[b,a]}$("va").textContent=a;$("vb").textContent=b;const X=v=>30+(v+20)*13.5;let g=`<line x1="20" y1="35" x2="580" y2="35" class="arr"/>`;
+for(let v=-20;v<=20;v+=5)g+=`<line x1="${X(v)}" y1="30" x2="${X(v)}" y2="40" class="arr"/><text class="ts" x="${X(v)}" y="60" text-anchor="middle">${v}</text>`;
+g+=`<line x1="${X(a)}" y1="35" x2="${X(b)}" y2="35" stroke="currentColor" stroke-width="5" style="color:var(--text-accent)"/>`;
+[[a,ca.checked],[b,cb.checked]].forEach(([v,inc])=>g+=`<circle cx="${X(v)}" cy="35" r="6" style="stroke:var(--text-accent);fill:${inc?'var(--text-accent)':'var(--surface-1)'}" stroke-width="2"/>`);
+$("nl").innerHTML=g;$("out").innerHTML=`${ca.checked?'[':'('}${a}, ${b}${cb.checked?']':')'} &nbsp;=&nbsp; {x ∈ R : ${a} ${ca.checked?'≤':'&lt;'} x ${cb.checked?'≤':'&lt;'} ${b}}`;}
+[ra,rb,ca,cb].forEach(e=>e.oninput=draw);draw();
+const pantry=["rice","dal","onion","tomato","egg","milk","flour","sugar"],recipes={"Dal rice":["rice","dal","onion"],"Omelette":["egg","onion","tomato"],"Pancakes":["flour","milk","egg","sugar"],"Kheer":["rice","milk","sugar"]};const have=new Set(["rice","dal","onion","egg"]);
+function pr(){$("pan").innerHTML=pantry.map(p=>`<button class="chip ${have.has(p)?'sel':''}" data-p="${p}">${p}</button>`).join("");$("pan").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const p=b.dataset.p;have.has(p)?have.delete(p):have.add(p);pr()});
+$("rec").innerHTML="Your kitchen = {"+[...have].join(", ")+"}<br>"+Object.entries(recipes).map(([n,r])=>{const miss=r.filter(x=>!have.has(x));return miss.length?`✗ ${n}: {${r.join(", ")}} ⊄ kitchen (missing ${miss.join(", ")})`:`<span style="color:var(--text-success)">✓ ${n}: {${r.join(", ")}} ⊂ kitchen</span>`}).join("<br>")}
+pr();}
+render();upd();
+})();
+</script>
+
+</body></html>
